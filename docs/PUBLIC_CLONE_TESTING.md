@@ -15,6 +15,17 @@ python -m pytest --collect-only -q
 
 A clean public clone collected 932 tests on 2026-12-07. Collection confirms that test modules can be discovered; it does not establish that evidence-dependent tests can execute.
 
+## Self-contained test subset
+
+A deliberately selected subset of import-safety, denominator-semantics, boundary-integrity, and wording tests was run in the public clone:
+
+```powershell
+$env:PYTEST_DISABLE_PLUGIN_AUTOLOAD = "1"
+python -m pytest -q --tb=short tests/test_additional_closure_scripts_import_safety.py tests/test_inspect_boundaries_import_safety.py tests/test_qa_num_cross_tab_spatial_import_safety.py tests/test_reconcile_snow_summaries_import_safety.py tests/test_viirs_spatial_pilot_parity_import_safety.py tests/test_project_monthly_inventory_import_safety.py tests/test_pip_sensitivity_denominator_semantics.py tests/test_boundary_hash_report_wording.py tests/test_tile_boundary_spatial_integrity.py
+```
+
+Observed on 2026-12-07: **14 passed**, with one third-party Python 3.13 deprecation warning. Ruff checks on these nine test modules also passed. This is a useful portable subset, not a substitute for the complete data-dependent suite.
+
 ## Full-suite observation
 
 On the public verification clone, after the portability updates through commit `7094d36`:
