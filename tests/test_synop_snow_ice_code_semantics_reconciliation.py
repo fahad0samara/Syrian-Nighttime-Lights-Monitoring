@@ -1,4 +1,6 @@
 import json
+
+import pytest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,6 +15,8 @@ EVIDENCE = (
 
 
 def load():
+    if not EVIDENCE.is_file():
+        pytest.skip("local SYNOP evidence is not published in the source clone")
     return json.loads(EVIDENCE.read_text(encoding="utf-8-sig"))
 
 

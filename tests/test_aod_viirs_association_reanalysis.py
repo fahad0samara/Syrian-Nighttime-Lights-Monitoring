@@ -2,6 +2,7 @@ import importlib.util
 from pathlib import Path
 
 import pandas as pd
+import pytest
 
 SCRIPT = (
     Path(__file__).resolve().parents[1]
@@ -16,7 +17,10 @@ SPEC.loader.exec_module(MODULE)
 
 
 def test_existing_evidence_directory_blocks_before_source_read(monkeypatch):
-    assert MODULE.OUTPUT.is_dir()
+    if not MODULE.OUTPUT.is_dir():
+        pytest.skip(
+            "local evidence output directory is not published in the source clone"
+        )
 
     def fail_if_source_read(*args, **kwargs):
         raise AssertionError(
@@ -33,6 +37,8 @@ def test_existing_evidence_directory_blocks_before_source_read(monkeypatch):
 
 
 def test_full_and_restricted_temporal_coverage_are_explicit():
+    if not MODULE.SOURCE.is_file():
+        pytest.skip("local source CSV is not published in the source clone")
     source = pd.read_csv(MODULE.SOURCE, dtype={"month": str, "adm1_pcode": str})
     result = MODULE.build_results(source)
     assert len(result) == 60
@@ -85,6 +91,8 @@ def test_full_and_restricted_temporal_coverage_are_explicit():
 
 
 def test_two_way_rank_residualization_is_finite_for_full_period():
+    if not MODULE.SOURCE.is_file():
+        pytest.skip("local source CSV is not published in the source clone")
     source = pd.read_csv(MODULE.SOURCE, dtype={"month": str, "adm1_pcode": str})
     value = MODULE.two_way_residualized_rank_spearman(
         source, "mean_aod055_strict", "mean_radiance"
