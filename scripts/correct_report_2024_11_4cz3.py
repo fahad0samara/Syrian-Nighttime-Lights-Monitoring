@@ -42,16 +42,19 @@ ORIG_4CZ_REPORT_DISK_SHA256 = (
     "95d1baf165e31f20b59fe49b943568cd2dc8c040f7b8c319bb955debd2ae73c1"
 )
 
+LEGACY_BRAIN_ARTIFACT_DIR = os.environ.get(
+    "NTL_BRAIN_ARTIFACT_DIR",
+    os.path.join(WORKSPACE, "outputs", "brain_artifacts"),
+)
 ORIG_4CZ_BRAIN_ARTIFACT = os.path.join(
-    r"C:\Users\fahad\.gemini\antigravity\brain\a1be6082-b98e-4ceb-95d2-480a183bc795",
-    "vnp46a3_phase_4cz_production_report.md",
+    LEGACY_BRAIN_ARTIFACT_DIR, "vnp46a3_phase_4cz_production_report.md"
 )
 ORIG_4CZ_BRAIN_ARTIFACT_SHA256 = (
     "9c2b55153ebe930132ec3acc825fef458755cf94be0105cdfef7b5d7b394a3b3"
 )
 
 CORRECTED_BRAIN_ARTIFACT = os.path.join(
-    r"C:\Users\fahad\.gemini\antigravity\brain\a1be6082-b98e-4ceb-95d2-480a183bc795",
+    LEGACY_BRAIN_ARTIFACT_DIR,
     "vnp46a3_phase_4cz_production_report_corrected.md",
 )
 

@@ -39,8 +39,16 @@ WORKSPACE = r"."
 TARGET_DIR = os.path.join(WORKSPACE, "data", "readiness", "2024_12", "phase_4dc_1")
 RAW_DIR = os.path.join(WORKSPACE, "data", "raw", "rasters")
 
-BRAIN_ARTIFACT_DIR = (
-    r"C:\Users\fahad\.gemini\antigravity\brain\a1be6082-b98e-4ceb-95d2-480a183bc795"
+BRAIN_ARTIFACT_DIR = os.path.join(
+    os.environ.get(
+        "NTL_BRAIN_ARTIFACT_DIR",
+        os.path.join(
+            os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            if os.path.basename(os.path.dirname(os.path.abspath(__file__))) == "release_candidate_2026_11"
+            else os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+            "outputs", "brain_artifacts",
+        ),
+    )
 )
 BRAIN_ARTIFACT_PATH = os.path.join(
     BRAIN_ARTIFACT_DIR, "vnp46a3_phase_4dc1_independent_audit_report.md"
@@ -1931,6 +1939,7 @@ Explicit Confirmations:
     log("Wrote phase_4dc_1_independent_audit_report.md (PASS).")
 
     # Write byte-identical copy to brain artifacts directory
+    os.makedirs(BRAIN_ARTIFACT_DIR, exist_ok=True)
     with open(BRAIN_ARTIFACT_PATH, "w", encoding="utf-8") as f:
         f.write(audit_rep_content)
     log(f"Wrote brain artifact copy to {BRAIN_ARTIFACT_PATH} (PASS).")
