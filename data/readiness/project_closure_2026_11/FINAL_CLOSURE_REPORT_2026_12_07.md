@@ -10,9 +10,9 @@ The project has passed the recorded software, artifact-integrity, and reproducib
 
 ## Verified technical state
 
-- Latest recorded full repository test run before this report: **942 passed, 0 failed, 0 errors, 16 warnings** in 143.64 seconds; Ruff and Ruff format checks passed. This report is documentation-only; the full suite is not claimed to have been rerun after it.
-- Latest focused closure-sync suite: **13 passed, 0 failed, 0 errors**.
-- At report preparation, the active parent artifact manifest was v395 (**4,708/4,708** entries SHA-256 verified, zero bad hashes); its sidecar and closure-status pointers were verified before this report. A subsequent local-only closure checkpoint produced v396 (**4,713/4,713** entries verified; SHA-256 `1906e1416df2365e6cc4ad4accbee30387560ee2f30998e2f9b0fd8b28b1b3bb`). The v396 manifest and `closure_status.json` are intentionally excluded from the public GitHub repository; they remain in the private local evidence copy.
+- Latest recorded full repository test run in the complete local workspace after the v403 manifest-pointer repair: **944 passed, 0 failed, 0 errors, 16 warnings** in 129.24 seconds. Repository-wide Ruff remains non-clean locally: 195 lint findings and 45 files require formatting.
+- Latest focused closure-pointer/SOP suite after v404 publication: **10 passed, 0 failed, 0 errors**.
+- Latest private local closure artifact manifest: **v404 (4,760/4,760 entries SHA-256 verified; zero bad hashes; valid sidecar)**. Its SHA-256 is `8775e2781268b66ceb794698c99889dd48ae64d1f64fd93d27703bf36de0b338`. The v404 manifest and `closure_status.json` are intentionally excluded from the public GitHub repository; they remain in the private local evidence copy.
 - Production/raw scientific outputs were not modified by the closure checkpoint; no scientific correction was applied.
 
 ## Scientific findings and release decisions
