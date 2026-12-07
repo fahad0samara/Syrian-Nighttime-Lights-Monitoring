@@ -1,6 +1,8 @@
 # Controlled Pilot Methodology & Pre-Acquisition Audit Report
 ## Syrian Nighttime Lights Monitoring — Phase 2
 
+> **Historical Phase 2 pre-acquisition report — superseded for current project status.** This report documents an earlier pilot checkpoint before raster acquisition. Its statements that raster acquisition had not started and pixel-level findings were unverified are historical, not current. Use the 7 December 2026 closure report and release-candidate reproducibility SOP for current status.
+
 **Project**: Syrian Nighttime Lights Monitoring  
 **Phase**: Phase 2 Controlled Pilot Pipeline & Boundary Harmonization (Pre-Acquisition Stage)  
 **Status**: Pre-Acquisition Audit Completed — Raster Acquisition Paused Awaiting User Authorization  
