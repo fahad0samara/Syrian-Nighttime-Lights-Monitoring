@@ -29,6 +29,13 @@ def _sha256(path: Path) -> str:
 
 
 def test_ims_source_manifest_has_expected_sample_design_and_no_license_acceptance():
+    missing = [
+        str(path.relative_to(ROOT))
+        for path in (MANIFEST, DAILY, MONTHLY, AUDIT, STATUS)
+        if not path.is_file()
+    ]
+    if missing:
+        pytest.skip("private/local evidence is not published: " + ", ".join(missing))
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     files = manifest["files"]
     roles = pd.Series([item["sample_role"] for item in files]).value_counts().to_dict()
@@ -48,6 +55,13 @@ def test_ims_source_manifest_has_expected_sample_design_and_no_license_acceptanc
 
 
 def test_all_ims_raw_files_match_recorded_size_and_sha256():
+    missing = [
+        str(path.relative_to(ROOT))
+        for path in (MANIFEST, DAILY, MONTHLY, AUDIT, STATUS)
+        if not path.is_file()
+    ]
+    if missing:
+        pytest.skip("private/local evidence is not published: " + ", ".join(missing))
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     assert len(manifest["files"]) == 120
 
@@ -59,6 +73,13 @@ def test_all_ims_raw_files_match_recorded_size_and_sha256():
 
 
 def test_systematic_ims_outputs_have_complete_29_month_14_governorate_coverage():
+    missing = [
+        str(path.relative_to(ROOT))
+        for path in (MANIFEST, DAILY, MONTHLY, AUDIT, STATUS)
+        if not path.is_file()
+    ]
+    if missing:
+        pytest.skip("private/local evidence is not published: " + ", ".join(missing))
     daily = pd.read_csv(DAILY)
     monthly = pd.read_csv(MONTHLY)
 
@@ -76,6 +97,13 @@ def test_systematic_ims_outputs_have_complete_29_month_14_governorate_coverage()
 
 
 def test_four_mod10a1f_zero_direct_dates_are_reconciled_without_snow_imputation():
+    missing = [
+        str(path.relative_to(ROOT))
+        for path in (MANIFEST, DAILY, MONTHLY, AUDIT, STATUS)
+        if not path.is_file()
+    ]
+    if missing:
+        pytest.skip("private/local evidence is not published: " + ", ".join(missing))
     targeted = pd.read_csv(TARGETED)
     assert len(targeted) == 4 * 14
     assert set(targeted["date"]) == {
@@ -95,6 +123,13 @@ def test_four_mod10a1f_zero_direct_dates_are_reconciled_without_snow_imputation(
 
 
 def test_ims_is_documented_as_multisensor_consistency_screen_not_independent_validation():
+    missing = [
+        str(path.relative_to(ROOT))
+        for path in (MANIFEST, DAILY, MONTHLY, AUDIT, STATUS)
+        if not path.is_file()
+    ]
+    if missing:
+        pytest.skip("private/local evidence is not published: " + ", ".join(missing))
     audit = json.loads(AUDIT.read_text(encoding="utf-8"))
     status = json.loads(STATUS.read_text(encoding="utf-8"))
     gate = status["scientific_release_gate_reconciliation_2026_12_05"]["gates"][

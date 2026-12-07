@@ -1,11 +1,23 @@
 import json
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "data" / "readiness" / "project_closure_2026_11"
 
 
 def test_local_dust_inventory_keeps_independent_validation_open():
+    missing = [
+        str(path.relative_to(ROOT))
+        for path in (
+            BASE / "independent_dust_evidence_local_inventory_2026_12_03.json",
+            BASE / "closure_status.json",
+        )
+        if not path.is_file()
+    ]
+    if missing:
+        pytest.skip("private/local evidence is not published: " + ", ".join(missing))
     audit = json.loads(
         (BASE / "independent_dust_evidence_local_inventory_2026_12_03.json").read_text(
             encoding="utf-8"
