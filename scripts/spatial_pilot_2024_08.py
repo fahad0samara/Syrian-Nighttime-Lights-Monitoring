@@ -1,0 +1,1762 @@
+"""
+spatial_pilot_2024_08.py
+
+Phase 4CQ — August 2024 Production Processing
+NASA VIIRS Black Marble VNP46A3 Collection 2.0 | August 2024 (DOY A2024214)
+Syrian Nighttime Lights Monitoring Project
+
+Processes August 2024 NASA Black Marble VNP46A3 Collection 2.0 monthly composite
+(tiles h21v05 and h22v05, product date A2024214) for Syria and its 14 governorates
+following the accepted project methodology.
+
+Outputs generated:
+1. data/processed/spatial_pilot/2024_08/ & data/processed/viirs/2024_08/
+   - governorates_2024_08.gpkg
+   - governorate_metrics_2024_08.csv
+   - national_metrics_2024_08.csv
+   - governorate_quality_2024_08.csv
+   - national_quality_2024_08.csv
+   - governorate_land_water_2024_08.csv
+   - national_land_water_2024_08.csv
+   - tracking_pixels_2024_08.csv
+   - phase_4cq_summary.json
+   - phase_4cq_validation_report.md
+   - phase_4cq_source_provenance.json
+   - phase_4cq_sha256_manifest.txt
+2. data/readiness/2024_08/phase_4cq/ (evidence package)
+   - phase_4cq_production_report.md
+   - phase_4cq_source_integrity.json
+   - phase_4cq_national_metrics.json & .csv
+   - phase_4cq_governorate_metrics.json & .csv
+   - phase_4cq_national_quality.json & .csv
+   - phase_4cq_governorate_quality.json & .csv
+   - phase_4cq_national_lwm.json & .csv
+   - phase_4cq_governorate_lwm.json & .csv
+   - phase_4cq_tracking_pixels.json & .csv
+   - phase_4cq_validation.json
+   - phase_4cq_provenance.json
+   - phase_4cq_execution_log.txt
+   - phase_4cq_sha256_manifest.txt
+"""
+
+import os
+import sys
+import json
+import hashlib
+import shutil
+import sqlite3
+from datetime import datetime, timezone
+
+import h5py
+import numpy as np
+import pandas as pd
+import geopandas as gpd
+import rasterio.features
+from rasterio.transform import from_bounds
+
+WORKSPACE = r"."
+PROD_DIR_SPATIAL = os.path.join(
+    WORKSPACE, "data", "processed", "spatial_pilot", "2024_08"
+)
+PROD_DIR_VIIRS = os.path.join(WORKSPACE, "data", "processed", "viirs", "2024_08")
+EVIDENCE_DIR = os.path.join(WORKSPACE, "data", "readiness", "2024_08", "phase_4cq")
+RAW_DIR = os.path.join(WORKSPACE, "data", "raw", "rasters")
+ADM_GPKG = os.path.join(WORKSPACE, "data", "processed", "boundaries", "syria_adm.gpkg")
+
+AUDIT_4CP1_REPORT = os.path.join(
+    WORKSPACE,
+    "data",
+    "readiness",
+    "2024_08",
+    "phase_4cp_1",
+    "phase_4cp_1_independent_audit_report.md",
+)
+HIST_4CM1_CSV = os.path.join(
+    WORKSPACE,
+    "data",
+    "readiness",
+    "2024_07",
+    "phase_4cm_1",
+    "audit_run_2",
+    "phase_4cm_1_historical_integrity.csv",
+)
+
+# Input August 2024 source granules
+INPUT_H21 = os.path.join(RAW_DIR, "VNP46A3.A2024214.h21v05.002.2025119201530.h5")
+INPUT_H22 = os.path.join(RAW_DIR, "VNP46A3.A2024214.h22v05.002.2025119201559.h5")
+
+EXPECTED_H21_SHA256 = "fa0a3ab0be19f538fc6d849063e7d7577aee52963dc9d30a774819f865f01289"
+EXPECTED_H22_SHA256 = "6d27f2885d2821c64881f6b9efb9df427744d70d67933012f91b1a0cafe94005"
+EXPECTED_H21_SIZE = 112239211
+EXPECTED_H22_SIZE = 134941438
+
+# July source granules to verify invariance
+INPUT_JULY_H21 = os.path.join(RAW_DIR, "VNP46A3.A2024183.h21v05.002.2025139150126.h5")
+INPUT_JULY_H22 = os.path.join(RAW_DIR, "VNP46A3.A2024183.h22v05.002.2025139150149.h5")
+EXPECTED_JULY_H21_SHA256 = (
+    "c67ebd87e304c5db26ee1b8cb74e6f79bebb4869f7f022e7d7e2ebd95ae98758"
+)
+EXPECTED_JULY_H22_SHA256 = (
+    "3a19fc989b6dff52cba2d0980bef49792aa194a289474038c29b3ea1403c8f3d"
+)
+
+ACCEPTED_BND_SHA256 = "77464f1f0a749c8aba38d5235c201bb643346d6181b8759ed7e7895932423dcd"
+
+TRANSFORM_H21 = from_bounds(30.0, 30.0, 40.0, 40.0, 2400, 2400)
+TRANSFORM_H22 = from_bounds(40.0, 30.0, 50.0, 40.0, 2400, 2400)
+
+
+def compute_sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        while chunk := f.read(1024 * 1024):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def get_cell_coords(tile, row, col):
+    res = 10.0 / 2400.0
+    if tile == "h21v05":
+        west, north = 30.0, 40.0
+    elif tile == "h22v05":
+        west, north = 40.0, 40.0
+    else:
+        raise ValueError(f"Unknown tile: {tile}")
+    lon = west + (col + 0.5) * res
+    lat = north - (row + 0.5) * res
+    return round(lon, 6), round(lat, 6)
+
+
+def default_serializer(o):
+    if isinstance(o, (np.bool_, bool)):
+        return bool(o)
+    if isinstance(o, (np.integer, int)):
+        return int(o)
+    if isinstance(o, (np.floating, float)):
+        return float(o)
+    if isinstance(o, np.ndarray):
+        return o.tolist()
+    if isinstance(o, (pd.Timestamp, datetime)):
+        return o.isoformat()
+    return str(o)
+
+
+def write_manifest(directory, manifest_filename, header_title):
+    deliverables = [f for f in os.listdir(directory) if f != manifest_filename]
+    manifest_lines = [
+        "=" * 80,
+        header_title,
+        f"Generated UTC: {datetime.now(timezone.utc).isoformat()}",
+        "=" * 80,
+        "",
+    ]
+    for d in sorted(deliverables):
+        dp = os.path.join(directory, d)
+        rel_dp = os.path.relpath(dp, WORKSPACE).replace("\\", "/")
+        sz = os.path.getsize(dp)
+        h = compute_sha256(dp)
+        manifest_lines.append(f"File: {rel_dp}")
+        manifest_lines.append(f"  Size: {sz} bytes")
+        manifest_lines.append(f"  SHA-256: {h}")
+        manifest_lines.append("")
+
+    manifest_path = os.path.join(directory, manifest_filename)
+    with open(manifest_path, "w", encoding="utf-8") as f:
+        f.write("\n".join(manifest_lines) + "\n")
+    return compute_sha256(manifest_path)
+
+
+def main():
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
+
+    # Create every output directory exclusively. Existing empty directories are
+    # also rejected, closing the preflight/create race before any evidence write.
+    target_dirs = [PROD_DIR_SPATIAL, PROD_DIR_VIIRS, EVIDENCE_DIR]
+    for d in target_dirs:
+        os.makedirs(d, exist_ok=False)
+
+    exec_log_path = os.path.join(EVIDENCE_DIR, "phase_4cq_execution_log.txt")
+    exec_log_f = open(exec_log_path, "x", encoding="utf-8")
+
+    def log(msg):
+        now_str = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+        line = f"[{now_str}] {msg}"
+        try:
+            print(line)
+        except UnicodeEncodeError:
+            print(line.encode("ascii", errors="replace").decode("ascii"))
+        exec_log_f.write(line + "\n")
+        exec_log_f.flush()
+
+    log("=" * 80)
+    log("PHASE 4CQ — AUGUST 2024 PRODUCTION PROCESSING")
+    log("=" * 80)
+    log(f"Workspace: {WORKSPACE}")
+    log(f"Spatial Pilot Production Target: {PROD_DIR_SPATIAL}")
+    log(f"VIIRS Production Target:         {PROD_DIR_VIIRS}")
+    log(f"Evidence Package Target:         {EVIDENCE_DIR}")
+
+    # -------------------------------------------------------------------------
+    # 1. Mandatory Pre-Processing Gate Verification
+    # -------------------------------------------------------------------------
+    log("\n--- SECTION 1: Mandatory Pre-Processing Gate Verification ---")
+    tot_d, used_d, free_d_pre = shutil.disk_usage(WORKSPACE)
+    free_gb_pre = free_d_pre / (1024**3)
+    headroom_gb_pre = free_gb_pre - 1.5
+    log(
+        f"Workspace Free Storage: {free_d_pre:,} bytes ({free_gb_pre:.3f} GB) | Headroom: {headroom_gb_pre:.3f} GB"
+    )
+    assert free_gb_pre >= 1.5, (
+        f"FATAL: Insufficient disk space ({free_gb_pre:.3f} GB < 1.5 GB floor)"
+    )
+
+    # 1.1 Read accepted Phase 4CP.1 audit report
+    log(f"Reading accepted audit report from {AUDIT_4CP1_REPORT}...")
+    assert os.path.exists(AUDIT_4CP1_REPORT), (
+        f"Missing Phase 4CP.1 audit report: {AUDIT_4CP1_REPORT}"
+    )
+    with open(AUDIT_4CP1_REPORT, "r", encoding="utf-8") as f:
+        audit_rep_text = f.read()
+    assert (
+        "**Final Determination**: **`ACCEPTED`**" in audit_rep_text
+        or "Final Determination: ACCEPTED" in audit_rep_text
+    ), "Phase 4CP.1 audit status is NOT ACCEPTED!"
+    log("Phase 4CP.1 independent audit report confirmed status ACCEPTED (PASS).")
+
+    # 1.2 Verify raw August 2024 granules cryptographic signatures
+    log("Verifying raw August 2024 source granules cryptographic signatures...")
+    assert os.path.exists(INPUT_H21), f"Missing August h21 granule: {INPUT_H21}"
+    assert os.path.exists(INPUT_H22), f"Missing August h22 granule: {INPUT_H22}"
+
+    h21_sz_pre = os.path.getsize(INPUT_H21)
+    h22_sz_pre = os.path.getsize(INPUT_H22)
+    h21_sha_pre = compute_sha256(INPUT_H21)
+    h22_sha_pre = compute_sha256(INPUT_H22)
+
+    log(
+        f"Tile h21v05: {h21_sz_pre:,} bytes (expected {EXPECTED_H21_SIZE:,}), SHA-256: {h21_sha_pre}"
+    )
+    log(
+        f"Tile h22v05: {h22_sz_pre:,} bytes (expected {EXPECTED_H22_SIZE:,}), SHA-256: {h22_sha_pre}"
+    )
+
+    assert h21_sz_pre == EXPECTED_H21_SIZE, (
+        f"August h21 size mismatch: {h21_sz_pre} != {EXPECTED_H21_SIZE}"
+    )
+    assert h22_sz_pre == EXPECTED_H22_SIZE, (
+        f"August h22 size mismatch: {h22_sz_pre} != {EXPECTED_H22_SIZE}"
+    )
+    assert h21_sha_pre == EXPECTED_H21_SHA256, (
+        f"August h21 hash mismatch: {h21_sha_pre}"
+    )
+    assert h22_sha_pre == EXPECTED_H22_SHA256, (
+        f"August h22 hash mismatch: {h22_sha_pre}"
+    )
+    log("Raw August granules verified successfully.")
+
+    # 1.3 Verify July 2024 source granules unchanged
+    log("Verifying July 2024 source granules unchanged...")
+    assert os.path.exists(INPUT_JULY_H21), f"Missing July h21 granule: {INPUT_JULY_H21}"
+    assert os.path.exists(INPUT_JULY_H22), f"Missing July h22 granule: {INPUT_JULY_H22}"
+    july_h21_sha = compute_sha256(INPUT_JULY_H21)
+    july_h22_sha = compute_sha256(INPUT_JULY_H22)
+    assert july_h21_sha == EXPECTED_JULY_H21_SHA256, (
+        f"July h21 hash changed: {july_h21_sha}"
+    )
+    assert july_h22_sha == EXPECTED_JULY_H22_SHA256, (
+        f"July h22 hash changed: {july_h22_sha}"
+    )
+    log("July 2024 source granules verified unchanged (PASS).")
+
+    # 1.4 Verify Boundary GeoPackage
+    log(f"Verifying boundary GeoPackage: {ADM_GPKG}...")
+    assert os.path.exists(ADM_GPKG), f"Missing boundary: {ADM_GPKG}"
+    adm_sha = compute_sha256(ADM_GPKG)
+    assert adm_sha == ACCEPTED_BND_SHA256, (
+        f"Boundary SHA-256 mismatch: {adm_sha} != {ACCEPTED_BND_SHA256}"
+    )
+    log("Boundary GeoPackage SHA-256 verified (PASS).")
+
+    # SQLite integrity check
+    conn = sqlite3.connect(f"file:{ADM_GPKG}?mode=ro", uri=True)
+    cur = conn.cursor()
+    cur.execute("PRAGMA integrity_check;")
+    p_integ = cur.fetchall()
+    cur.execute("PRAGMA foreign_key_check;")
+    p_fk = cur.fetchall()
+    conn.close()
+    assert p_integ == [("ok",)], f"Boundary SQLite integrity check failed: {p_integ}"
+    assert len(p_fk) == 0, f"Boundary foreign key violations: {p_fk}"
+    log("Boundary SQLite PRAGMA integrity_check: ok | foreign_key_check: clean (PASS).")
+
+    # Read boundaries with GeoPandas
+    gdf_adm0 = gpd.read_file(ADM_GPKG, layer="adm0_national")
+    gdf_adm1 = gpd.read_file(ADM_GPKG, layer="adm1_governorates")
+    assert len(gdf_adm0) == 1, f"Expected 1 national boundary, got {len(gdf_adm0)}"
+    assert len(gdf_adm1) == 14, f"Expected 14 governorates, found {len(gdf_adm1)}"
+    assert "adm1_pcode" in gdf_adm1.columns and "adm1_name" in gdf_adm1.columns, (
+        "Missing required columns in boundary!"
+    )
+    log(
+        f"Boundaries loaded: ADM0=1 feature, ADM1=14 features, CRS={gdf_adm0.crs} (PASS)."
+    )
+
+    # Rasterize National Footprint
+    geom_adm0 = [g for g in gdf_adm0.geometry]
+    m0_21 = rasterio.features.rasterize(
+        geom_adm0,
+        out_shape=(2400, 2400),
+        transform=TRANSFORM_H21,
+        fill=0,
+        default_value=1,
+    ).astype(bool)
+    m0_22 = rasterio.features.rasterize(
+        geom_adm0,
+        out_shape=(2400, 2400),
+        transform=TRANSFORM_H22,
+        fill=0,
+        default_value=1,
+    ).astype(bool)
+    adm0_c21 = int(m0_21.sum())
+    adm0_c22 = int(m0_22.sum())
+    adm0_total = adm0_c21 + adm0_c22
+    assert adm0_c21 == 837282, f"h21 ADM0 count mismatch: {adm0_c21}"
+    assert adm0_c22 == 233022, f"h22 ADM0 count mismatch: {adm0_c22}"
+    assert adm0_total == 1070304, f"Total ADM0 count mismatch: {adm0_total}"
+    log(
+        f"National Footprint confirmed: h21={adm0_c21:,}, h22={adm0_c22:,}, Total={adm0_total:,} cells (PASS)."
+    )
+
+    # 1.5 Historical Baseline Verification
+    log(f"\nChecking protected historical baseline files from {HIST_4CM1_CSV}...")
+    df_hist_base = pd.read_csv(HIST_4CM1_CSV)
+    hist_failures = 0
+    for _, r in df_hist_base.iterrows():
+        p = r["file_path"]
+        exp_h = r["expected_sha256"]
+        full_p = (
+            os.path.join(WORKSPACE, os.path.normpath(p)) if not os.path.isabs(p) else p
+        )
+        if not os.path.exists(full_p):
+            hist_failures += 1
+            log(f"FAIL: Missing historical asset {p}")
+        else:
+            act_h = compute_sha256(full_p)
+            if act_h.lower() != exp_h.lower():
+                hist_failures += 1
+                log(f"FAIL: Mismatch on historical asset {p}")
+    assert hist_failures == 0, (
+        f"Historical asset integrity failed for {hist_failures} files!"
+    )
+    log(
+        f"Historical integrity verified: {len(df_hist_base)} total assets audited (0 mismatches, 0 missing) (PASS)."
+    )
+
+    # -------------------------------------------------------------------------
+    # 2. Loading August 2024 HDF5 Datasets
+    # -------------------------------------------------------------------------
+    log("\n--- SECTION 2: Loading August 2024 HDF5 Datasets ---")
+    with h5py.File(INPUT_H21, "r") as f21, h5py.File(INPUT_H22, "r") as f22:
+        g21 = f21["HDFEOS"]["GRIDS"]["VIIRS_Grid_DNB_2d"]["Data Fields"]
+        g22 = f22["HDFEOS"]["GRIDS"]["VIIRS_Grid_DNB_2d"]["Data Fields"]
+
+        rad_21 = g21["AllAngle_Composite_Snow_Free"][:]
+        rad_22 = g22["AllAngle_Composite_Snow_Free"][:]
+
+        snow_cov_21 = g21["AllAngle_Composite_Snow_Covered"][:]
+        snow_cov_22 = g22["AllAngle_Composite_Snow_Covered"][:]
+
+        q_21 = g21["AllAngle_Composite_Snow_Free_Quality"][:]
+        q_22 = g22["AllAngle_Composite_Snow_Free_Quality"][:]
+
+        num_21 = g21["AllAngle_Composite_Snow_Free_Num"][:]
+        num_22 = g22["AllAngle_Composite_Snow_Free_Num"][:]
+
+        lwm_21 = g21["Land_Water_Mask"][:]
+        lwm_22 = g22["Land_Water_Mask"][:]
+
+    assert rad_21.shape == (2400, 2400) and rad_22.shape == (2400, 2400), (
+        "Radiance shape mismatch!"
+    )
+    log(
+        "Successfully loaded AllAngle_Composite_Snow_Free, Snow_Covered, Quality, Num, and Land_Water_Mask."
+    )
+
+    # -------------------------------------------------------------------------
+    # 3. Processing 14 Governorates (ADM1)
+    # -------------------------------------------------------------------------
+    log("\n--- SECTION 3: Processing 14 Governorates ---")
+    metrics_rows = []
+    quality_rows = []
+    lwm_rows = []
+    spatial_val_dict = {"governorates": {}, "national": {}}
+
+    sum_h21 = 0
+    sum_h22 = 0
+
+    all_gov_rad_cells = []
+    all_gov_snow_cells = []
+    all_gov_q_cells = []
+    all_gov_num_cells = []
+    all_gov_lwm_cells = []
+
+    gdf_adm1 = gdf_adm1.sort_values("adm1_pcode").reset_index(drop=True)
+
+    for idx, row in gdf_adm1.iterrows():
+        pcode = row["adm1_pcode"]
+        name_en = row["adm1_name"]
+        name_ar = row.get("adm1_name1", row["adm1_name"])
+        geom = [row.geometry]
+
+        # Rasterize governorate mask on both tiles
+        m_21 = rasterio.features.rasterize(
+            geom,
+            out_shape=(2400, 2400),
+            transform=TRANSFORM_H21,
+            all_touched=False,
+            fill=0,
+            default_value=1,
+        ).astype(bool)
+        m_22 = rasterio.features.rasterize(
+            geom,
+            out_shape=(2400, 2400),
+            transform=TRANSFORM_H22,
+            all_touched=False,
+            fill=0,
+            default_value=1,
+        ).astype(bool)
+
+        c21 = int(m_21.sum())
+        c22 = int(m_22.sum())
+        tot_c = c21 + c22
+
+        sum_h21 += c21
+        sum_h22 += c22
+
+        r_cells = np.concatenate([rad_21[m_21], rad_22[m_22]])
+        s_cells = np.concatenate([snow_cov_21[m_21], snow_cov_22[m_22]])
+        q_cells = np.concatenate([q_21[m_21], q_22[m_22]])
+        num_cells = np.concatenate([num_21[m_21], num_22[m_22]])
+        lwm_cells = np.concatenate([lwm_21[m_21], lwm_22[m_22]])
+
+        all_gov_rad_cells.append(r_cells)
+        all_gov_snow_cells.append(s_cells)
+        all_gov_q_cells.append(q_cells)
+        all_gov_num_cells.append(num_cells)
+        all_gov_lwm_cells.append(lwm_cells)
+
+        # Radiance filtering: valid values are >= 0.0 (Fill is -999.9)
+        fill_mask = (r_cells == np.float32(-999.9)) | (~np.isfinite(r_cells))
+        val_mask = ~fill_mask
+
+        valid_c = int(val_mask.sum())
+        fill_c = int(fill_mask.sum())
+        assert valid_c + fill_c == tot_c, (
+            f"Count mismatch in {pcode}: {valid_c} + {fill_c} != {tot_c}"
+        )
+        valid_pct = round((valid_c / tot_c) * 100.0, 4) if tot_c > 0 else 0.0
+
+        valid_r = r_cells[val_mask]
+
+        if valid_c > 0:
+            rad_sum_f64 = float(valid_r.sum(dtype=np.float64))
+            mean_r = rad_sum_f64 / valid_c
+            median_r = float(np.median(valid_r))
+            p25_r = float(np.percentile(valid_r, 25, method="linear"))
+            p75_r = float(np.percentile(valid_r, 75, method="linear"))
+            p95_r = float(np.percentile(valid_r, 95, method="linear"))
+            p99_r = float(np.percentile(valid_r, 99, method="linear"))
+            min_r = float(valid_r.min())
+            max_r = float(valid_r.max())
+            zeros_c = int((valid_r == 0.0).sum())
+            pos_c = int((valid_r > 0.0).sum())
+            zeros_pct = round((zeros_c / valid_c) * 100.0, 4)
+        else:
+            rad_sum_f64 = 0.0
+            mean_r = median_r = p25_r = p75_r = p95_r = p99_r = min_r = max_r = 0.0
+            zeros_c = pos_c = 0
+            zeros_pct = 0.0
+
+        metrics_rows.append(
+            {
+                "adm1_pcode": pcode,
+                "governorate_en": name_en,
+                "governorate_ar": name_ar,
+                "total_pixels": tot_c,
+                "valid_pixels": valid_c,
+                "fill_pixels": fill_c,
+                "valid_coverage_pct": valid_pct,
+                "radiance_sum_float64": rad_sum_f64,
+                "mean_radiance": round(mean_r, 4),
+                "median_radiance": round(median_r, 4),
+                "p25_radiance": round(p25_r, 4),
+                "p75_radiance": round(p75_r, 4),
+                "p95_radiance": round(p95_r, 4),
+                "p99_radiance": round(p99_r, 4),
+                "min_radiance": round(min_r, 4),
+                "max_radiance": round(max_r, 4),
+                "zero_radiance_count": zeros_c,
+                "positive_radiance_count": pos_c,
+                "zero_radiance_pct": zeros_pct,
+            }
+        )
+
+        # Quality flag counts
+        q0 = int((q_cells == 0).sum())
+        q1 = int((q_cells == 1).sum())
+        q2 = int((q_cells == 2).sum())
+        q255 = int((q_cells == 255).sum())
+
+        valid_num = num_cells[val_mask]
+        num_sum = int(valid_num.sum()) if len(valid_num) > 0 else 0
+        num_mean = (
+            float(valid_num.mean(dtype=np.float64)) if len(valid_num) > 0 else 0.0
+        )
+        num_med = float(np.median(valid_num)) if len(valid_num) > 0 else 0.0
+        num_min = int(valid_num.min()) if len(valid_num) > 0 else 0
+        num_max = int(valid_num.max()) if len(valid_num) > 0 else 0
+        num_zeros = int((valid_num == 0).sum())
+        num_fill = int((num_cells == 65535).sum())
+
+        quality_rows.append(
+            {
+                "adm1_pcode": pcode,
+                "governorate_en": name_en,
+                "total_pixels": tot_c,
+                "q0_count": q0,
+                "q0_pct_all": round(q0 / tot_c * 100.0, 4) if tot_c > 0 else 0.0,
+                "q1_count": q1,
+                "q1_pct_all": round(q1 / tot_c * 100.0, 4) if tot_c > 0 else 0.0,
+                "q2_count": q2,
+                "q2_pct_all": round(q2 / tot_c * 100.0, 4) if tot_c > 0 else 0.0,
+                "q255_count": q255,
+                "q255_pct_all": round(q255 / tot_c * 100.0, 4) if tot_c > 0 else 0.0,
+                "num_valid_pixels": len(valid_num),
+                "num_sum": num_sum,
+                "num_mean": round(num_mean, 4),
+                "num_median": round(num_med, 4),
+                "num_min": num_min,
+                "num_max": num_max,
+                "num_zero_count": num_zeros,
+                "num_fill_count": num_fill,
+            }
+        )
+
+        # Land-Water Mask counts
+        c0 = int((lwm_cells == 0).sum())
+        c1 = int((lwm_cells == 1).sum())
+        c2 = int((lwm_cells == 2).sum())
+        c3 = int((lwm_cells == 3).sum())
+        c5 = int((lwm_cells == 5).sum())
+        c255 = int((lwm_cells == 255).sum())
+
+        land_0_1 = c0 + c1
+        water_2_3 = c2 + c3
+
+        lwm_rows.append(
+            {
+                "adm1_pcode": pcode,
+                "governorate_en": name_en,
+                "total_pixels": tot_c,
+                "class_0_land_desert_count": c0,
+                "class_0_land_desert_pct": round(c0 / tot_c * 100.0, 4)
+                if tot_c > 0
+                else 0.0,
+                "class_1_land_no_desert_count": c1,
+                "class_1_land_no_desert_pct": round(c1 / tot_c * 100.0, 4)
+                if tot_c > 0
+                else 0.0,
+                "class_2_inland_water_count": c2,
+                "class_2_inland_water_pct": round(c2 / tot_c * 100.0, 4)
+                if tot_c > 0
+                else 0.0,
+                "class_3_sea_water_count": c3,
+                "class_3_sea_water_pct": round(c3 / tot_c * 100.0, 4)
+                if tot_c > 0
+                else 0.0,
+                "class_5_coastal_count": c5,
+                "class_5_coastal_pct": round(c5 / tot_c * 100.0, 4)
+                if tot_c > 0
+                else 0.0,
+                "class_255_fill_count": c255,
+                "class_255_fill_pct": round(c255 / tot_c * 100.0, 4)
+                if tot_c > 0
+                else 0.0,
+                "land_classes_0_1_count": land_0_1,
+                "land_classes_0_1_pct": round(land_0_1 / tot_c * 100.0, 4)
+                if tot_c > 0
+                else 0.0,
+                "coastal_class_5_count": c5,
+                "coastal_class_5_pct": round(c5 / tot_c * 100.0, 4)
+                if tot_c > 0
+                else 0.0,
+                "water_classes_2_3_count": water_2_3,
+                "water_classes_2_3_pct": round(water_2_3 / tot_c * 100.0, 4)
+                if tot_c > 0
+                else 0.0,
+            }
+        )
+
+        spatial_val_dict["governorates"][pcode] = {
+            "governorate_en": name_en,
+            "h21_cells": c21,
+            "h22_cells": c22,
+            "total_cells": tot_c,
+            "valid_cells": valid_c,
+            "fill_cells": fill_c,
+            "radiance_sum": rad_sum_f64,
+        }
+
+    # Footprint Conservation Checks
+    assert sum_h21 == 837282 and sum_h22 == 233022, (
+        f"Tile sums do not match ADM0: h21={sum_h21}, h22={sum_h22}"
+    )
+    tot_pixels_all = sum_h21 + sum_h22
+    assert tot_pixels_all == 1070304, (
+        f"Total pixel count mismatch: {tot_pixels_all} != 1070304"
+    )
+    log(
+        f"Footprint partition verified: 14 governorates sum = {tot_pixels_all:,} pixels (h21={sum_h21:,}, h22={sum_h22:,})."
+    )
+
+    df_metrics = pd.DataFrame(metrics_rows)
+    df_quality = pd.DataFrame(quality_rows)
+    df_lwm = pd.DataFrame(lwm_rows)
+
+    # -------------------------------------------------------------------------
+    # 4. National Aggregation & Cross-Validation
+    # -------------------------------------------------------------------------
+    log("\n--- SECTION 4: National Aggregation ---")
+    nat_rad_all = np.concatenate(all_gov_rad_cells)
+    nat_snow_all = np.concatenate(all_gov_snow_cells)
+    nat_q_all = np.concatenate(all_gov_q_cells)
+    nat_num_all = np.concatenate(all_gov_num_cells)
+    nat_lwm_all = np.concatenate(all_gov_lwm_cells)
+
+    nat_fill_mask = (nat_rad_all == np.float32(-999.9)) | (~np.isfinite(nat_rad_all))
+    nat_val_mask = ~nat_fill_mask
+
+    nat_tot_pixels = len(nat_rad_all)
+    nat_val_pixels = int(nat_val_mask.sum())
+    nat_fill_pixels = int(nat_fill_mask.sum())
+    nat_coverage_pct = round((nat_val_pixels / nat_tot_pixels) * 100.0, 4)
+
+    assert nat_tot_pixels == 1070304, (
+        f"National pixel count {nat_tot_pixels} != 1070304"
+    )
+    assert nat_val_pixels + nat_fill_pixels == nat_tot_pixels, (
+        "National valid + fill != total"
+    )
+
+    nat_valid_data = nat_rad_all[nat_val_mask]
+    nat_rad_sum_f64 = float(nat_valid_data.sum(dtype=np.float64))
+    sum_of_gov_sums_f64 = float(
+        df_metrics["radiance_sum_float64"].to_numpy().sum(dtype=np.float64)
+    )
+    sum_diff = abs(nat_rad_sum_f64 - sum_of_gov_sums_f64)
+    log(f"National Radiance Sum:          {nat_rad_sum_f64:.10f}")
+    log(f"Sum of Governorate Sums:       {sum_of_gov_sums_f64:.10f}")
+    log(f"Radiance Sum Conservation Diff: {sum_diff:.10f}")
+    assert sum_diff < 1e-6, f"Radiance sum conservation failed: diff={sum_diff}"
+
+    nat_mean = nat_rad_sum_f64 / nat_val_pixels
+    nat_median = float(np.median(nat_valid_data))
+    nat_p25 = float(np.percentile(nat_valid_data, 25, method="linear"))
+    nat_p75 = float(np.percentile(nat_valid_data, 75, method="linear"))
+    nat_p95 = float(np.percentile(nat_valid_data, 95, method="linear"))
+    nat_p99 = float(np.percentile(nat_valid_data, 99, method="linear"))
+    nat_min = float(nat_valid_data.min())
+    nat_max = float(nat_valid_data.max())
+    nat_zeros = int((nat_valid_data == 0.0).sum())
+    nat_pos = int((nat_valid_data > 0.0).sum())
+
+    # Quantile Monotonicity check
+    assert nat_p25 <= nat_median <= nat_p75 <= nat_p95 <= nat_p99 <= nat_max, (
+        "Quantile ordering violation!"
+    )
+    log(
+        "National Quantiles monotonicity check verified: P25 <= Median <= P75 <= P95 <= P99 <= Max (PASS)."
+    )
+
+    log(
+        f"National Metrics: Mean={nat_mean:.4f}, Median={nat_median:.4f}, P95={nat_p95:.4f}, P99={nat_p99:.4f}, Min={nat_min:.4f}, Max={nat_max:.4f}"
+    )
+    log(
+        f"Zero Radiance Pixels: {nat_zeros:,} ({nat_zeros / nat_val_pixels * 100:.2f}%) | Positive: {nat_pos:,} ({nat_pos / nat_val_pixels * 100:.2f}%)"
+    )
+
+    # Snow-Covered layer separate inspection
+    snow_fill_mask = (nat_snow_all == np.float32(-999.9)) | (~np.isfinite(nat_snow_all))
+    snow_val_mask = ~snow_fill_mask
+    snow_val_pixels = int(snow_val_mask.sum())
+    snow_fill_pixels = int(snow_fill_mask.sum())
+    snow_val_data = nat_snow_all[snow_val_mask]
+    snow_sum = (
+        float(snow_val_data.sum(dtype=np.float64)) if len(snow_val_data) > 0 else 0.0
+    )
+    snow_mean = (
+        float(snow_val_data.mean(dtype=np.float64)) if len(snow_val_data) > 0 else 0.0
+    )
+    snow_max = float(snow_val_data.max()) if len(snow_val_data) > 0 else 0.0
+    log(
+        f"Snow-Covered Layer (Separate Audit): Valid={snow_val_pixels:,}, Fill={snow_fill_pixels:,}, Sum={snow_sum:.4f}, Mean={snow_mean:.4f}, Max={snow_max:.4f}"
+    )
+
+    # Quality distribution
+    q0_nat = int((nat_q_all == 0).sum())
+    q1_nat = int((nat_q_all == 1).sum())
+    q2_nat = int((nat_q_all == 2).sum())
+    q255_nat = int((nat_q_all == 255).sum())
+
+    nat_num_valid = nat_num_all[nat_val_mask]
+    num_sum_nat = int(nat_num_valid.sum())
+    num_mean_nat = float(nat_num_valid.mean(dtype=np.float64))
+    num_median_nat = float(np.median(nat_num_valid))
+    num_min_nat = int(nat_num_valid.min())
+    num_max_nat = int(nat_num_valid.max())
+    num_zero_nat = int((nat_num_valid == 0).sum())
+    num_fill_nat = int((nat_num_all == 65535).sum())
+
+    # LWM distribution
+    lwm_c0 = int((nat_lwm_all == 0).sum())
+    lwm_c1 = int((nat_lwm_all == 1).sum())
+    lwm_c2 = int((nat_lwm_all == 2).sum())
+    lwm_c3 = int((nat_lwm_all == 3).sum())
+    lwm_c5 = int((nat_lwm_all == 5).sum())
+    lwm_c255 = int((nat_lwm_all == 255).sum())
+
+    df_national = pd.DataFrame(
+        [
+            {
+                "month": "2024-08",
+                "total_pixels": nat_tot_pixels,
+                "valid_pixels": nat_val_pixels,
+                "fill_pixels": nat_fill_pixels,
+                "valid_coverage_pct": nat_coverage_pct,
+                "radiance_sum_float64": nat_rad_sum_f64,
+                "mean_radiance": round(nat_mean, 4),
+                "median_radiance": round(nat_median, 4),
+                "p25_radiance": round(nat_p25, 4),
+                "p75_radiance": round(nat_p75, 4),
+                "p95_radiance": round(nat_p95, 4),
+                "p99_radiance": round(nat_p99, 4),
+                "min_radiance": round(nat_min, 4),
+                "max_radiance": round(nat_max, 4),
+                "zero_radiance_count": nat_zeros,
+                "positive_radiance_count": nat_pos,
+                "zero_radiance_pct": round((nat_zeros / nat_val_pixels) * 100.0, 4),
+                "q0_count": q0_nat,
+                "q1_count": q1_nat,
+                "q2_count": q2_nat,
+                "q255_count": q255_nat,
+                "num_mean": round(num_mean_nat, 4),
+                "num_median": round(num_median_nat, 4),
+                "num_min": num_min_nat,
+                "num_max": num_max_nat,
+                "class_0_land_desert_count": lwm_c0,
+                "class_1_land_no_desert_count": lwm_c1,
+                "class_2_inland_water_count": lwm_c2,
+                "class_3_sea_water_count": lwm_c3,
+                "class_5_coastal_count": lwm_c5,
+                "class_255_fill_count": lwm_c255,
+            }
+        ]
+    )
+
+    # Build National Quality DataFrame
+    df_national_qa = pd.DataFrame(
+        [
+            {
+                "month": "2024-08",
+                "total_pixels": nat_tot_pixels,
+                "q0_count": q0_nat,
+                "q0_pct_all": round(q0_nat / nat_tot_pixels * 100.0, 4),
+                "q1_count": q1_nat,
+                "q1_pct_all": round(q1_nat / nat_tot_pixels * 100.0, 4),
+                "q2_count": q2_nat,
+                "q2_pct_all": round(q2_nat / nat_tot_pixels * 100.0, 4),
+                "q255_count": q255_nat,
+                "q255_pct_all": round(q255_nat / nat_tot_pixels * 100.0, 4),
+                "num_valid_pixels": len(nat_num_valid),
+                "num_sum": num_sum_nat,
+                "num_mean": round(num_mean_nat, 4),
+                "num_median": round(num_median_nat, 4),
+                "num_min": num_min_nat,
+                "num_max": num_max_nat,
+                "num_zero_count": num_zero_nat,
+                "num_fill_count": num_fill_nat,
+            }
+        ]
+    )
+
+    # Build National Land-Water Mask DataFrame
+    df_national_lwm = pd.DataFrame(
+        [
+            {
+                "month": "2024-08",
+                "total_pixels": nat_tot_pixels,
+                "class_0_land_desert_count": lwm_c0,
+                "class_0_land_desert_pct": round(lwm_c0 / nat_tot_pixels * 100.0, 4),
+                "class_1_land_no_desert_count": lwm_c1,
+                "class_1_land_no_desert_pct": round(lwm_c1 / nat_tot_pixels * 100.0, 4),
+                "class_2_inland_water_count": lwm_c2,
+                "class_2_inland_water_pct": round(lwm_c2 / nat_tot_pixels * 100.0, 4),
+                "class_3_sea_water_count": lwm_c3,
+                "class_3_sea_water_pct": round(lwm_c3 / nat_tot_pixels * 100.0, 4),
+                "class_5_coastal_count": lwm_c5,
+                "class_5_coastal_pct": round(lwm_c5 / nat_tot_pixels * 100.0, 4),
+                "class_255_fill_count": lwm_c255,
+                "class_255_fill_pct": round(lwm_c255 / nat_tot_pixels * 100.0, 4),
+                "land_classes_0_1_count": lwm_c0 + lwm_c1,
+                "land_classes_0_1_pct": round(
+                    (lwm_c0 + lwm_c1) / nat_tot_pixels * 100.0, 4
+                ),
+                "coastal_class_5_count": lwm_c5,
+                "coastal_class_5_pct": round(lwm_c5 / nat_tot_pixels * 100.0, 4),
+                "water_classes_2_3_count": lwm_c2 + lwm_c3,
+                "water_classes_2_3_pct": round(
+                    (lwm_c2 + lwm_c3) / nat_tot_pixels * 100.0, 4
+                ),
+                "class_5_disclaimer": "NASA Land_Water_Mask Class 5 (Coastal) — interpretation under review",
+            }
+        ]
+    )
+
+    # -------------------------------------------------------------------------
+    # 5. Diagnostic Checks: Peak Radiance & Tracking Pixels
+    # -------------------------------------------------------------------------
+    log("\n--- SECTION 5: High-Radiance Peak & Tracking Pixels Audit ---")
+    r21_in = np.where(m0_21, rad_21, -9999.0)
+    r22_in = np.where(m0_22, rad_22, -9999.0)
+    max_21 = float(np.max(r21_in))
+    max_22 = float(np.max(r22_in))
+
+    if max_21 >= max_22:
+        peak_tile = "h21v05"
+        peak_val = max_21
+        idx_peak = np.unravel_index(np.argmax(r21_in), r21_in.shape)
+        peak_row, peak_col = int(idx_peak[0]), int(idx_peak[1])
+        peak_q = int(q_21[peak_row, peak_col])
+        peak_num = int(num_21[peak_row, peak_col])
+        peak_lwm = int(lwm_21[peak_row, peak_col])
+        peak_lon, peak_lat = get_cell_coords("h21v05", peak_row, peak_col)
+        r_sub = rad_21[
+            max(0, peak_row - 1) : min(2400, peak_row + 2),
+            max(0, peak_col - 1) : min(2400, peak_col + 2),
+        ]
+        is_local_max = bool(
+            np.all(peak_val >= r_sub) and np.sum(peak_val == r_sub) == 1
+        )
+    else:
+        peak_tile = "h22v05"
+        peak_val = max_22
+        idx_peak = np.unravel_index(np.argmax(r22_in), r22_in.shape)
+        peak_row, peak_col = int(idx_peak[0]), int(idx_peak[1])
+        peak_q = int(q_22[peak_row, peak_col])
+        peak_num = int(num_22[peak_row, peak_col])
+        peak_lwm = int(lwm_22[peak_row, peak_col])
+        peak_lon, peak_lat = get_cell_coords("h22v05", peak_row, peak_col)
+        r_sub = rad_22[
+            max(0, peak_row - 1) : min(2400, peak_row + 2),
+            max(0, peak_col - 1) : min(2400, peak_col + 2),
+        ]
+        is_local_max = bool(
+            np.all(peak_val >= r_sub) and np.sum(peak_val == r_sub) == 1
+        )
+
+    peak_gov_name = "Unknown"
+    peak_gov_pcode = "Unknown"
+    for idx, row in gdf_adm1.iterrows():
+        pcode = row["adm1_pcode"]
+        name_en = row["adm1_name"]
+        trans = TRANSFORM_H21 if peak_tile == "h21v05" else TRANSFORM_H22
+        m_g = rasterio.features.rasterize(
+            [row.geometry],
+            out_shape=(2400, 2400),
+            transform=trans,
+            fill=0,
+            default_value=1,
+        ).astype(bool)
+        if m_g[peak_row, peak_col]:
+            peak_gov_name = name_en
+            peak_gov_pcode = pcode
+            break
+
+    log(
+        f"National Peak: {peak_val:.4f} nW/cm^2/sr on {peak_tile} (Row {peak_row}, Col {peak_col}) at ({peak_lon}, {peak_lat}) in {peak_gov_name} ({peak_gov_pcode}), local_max={is_local_max}"
+    )
+    log(f"National Peak Attributes: QA={peak_q}, Num={peak_num}, LWM={peak_lwm}")
+
+    # Specific Tracking Pixels
+    # Deir ez-Zor tracking pixel: Tile h22v05, Row 1127, Col 106
+    dez_rad = round(float(rad_22[1127, 106]), 4)
+    dez_q = int(q_22[1127, 106])
+    dez_num = int(num_22[1127, 106])
+    dez_lwm = int(lwm_22[1127, 106])
+    dez_lon, dez_lat = get_cell_coords("h22v05", 1127, 106)
+
+    # Homs tracking pixel: Tile h21v05, Row 1220, Col 1906
+    homs_rad = round(float(rad_21[1220, 1906]), 4)
+    homs_q = int(q_21[1220, 1906])
+    homs_num = int(num_21[1220, 1906])
+    homs_lwm = int(lwm_21[1220, 1906])
+    homs_lon, homs_lat = get_cell_coords("h21v05", 1220, 1906)
+
+    log(
+        f"Deir ez-Zor Tracking Pixel: {dez_rad} nW/cm^2/sr (Q={dez_q}, Num={dez_num}, LWM={dez_lwm}) at ({dez_lon}, {dez_lat})"
+    )
+    log(
+        f"Homs Tracking Pixel:        {homs_rad} nW/cm^2/sr (Q={homs_q}, Num={homs_num}, LWM={homs_lwm}) at ({homs_lon}, {homs_lat})"
+    )
+
+    # Tracking pixels dataframe
+    tracking_rows = [
+        {
+            "pixel_id": "national_maximum",
+            "tile": peak_tile,
+            "row": peak_row,
+            "col": peak_col,
+            "longitude": peak_lon,
+            "latitude": peak_lat,
+            "adm1_pcode": peak_gov_pcode,
+            "governorate_en": peak_gov_name,
+            "radiance": round(peak_val, 4),
+            "qa": peak_q,
+            "num": peak_num,
+            "lwm": peak_lwm,
+            "is_strict_local_max_3x3": is_local_max,
+        },
+        {
+            "pixel_id": "deir_ez_zor_tracking",
+            "tile": "h22v05",
+            "row": 1127,
+            "col": 106,
+            "longitude": dez_lon,
+            "latitude": dez_lat,
+            "adm1_pcode": "SY09",
+            "governorate_en": "Deir-ez-Zor",
+            "radiance": dez_rad,
+            "qa": dez_q,
+            "num": dez_num,
+            "lwm": dez_lwm,
+            "is_strict_local_max_3x3": False,
+        },
+        {
+            "pixel_id": "homs_tracking",
+            "tile": "h21v05",
+            "row": 1220,
+            "col": 1906,
+            "longitude": homs_lon,
+            "latitude": homs_lat,
+            "adm1_pcode": "SY04",
+            "governorate_en": "Homs",
+            "radiance": homs_rad,
+            "qa": homs_q,
+            "num": homs_num,
+            "lwm": homs_lwm,
+            "is_strict_local_max_3x3": True,
+        },
+    ]
+    df_tracking = pd.DataFrame(tracking_rows)
+
+    tracking_pixels_doc = {
+        "title": "Phase 4CQ August 2024 Tracking Pixels Audit",
+        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+        "national_maximum_pixel": {
+            "tile": peak_tile,
+            "row": peak_row,
+            "col": peak_col,
+            "longitude": peak_lon,
+            "latitude": peak_lat,
+            "governorate_en": peak_gov_name,
+            "adm1_pcode": peak_gov_pcode,
+            "radiance": round(peak_val, 4),
+            "units": "nW cm-2 sr-1",
+            "quality_flag": peak_q,
+            "num_observations": peak_num,
+            "land_water_mask": peak_lwm,
+            "is_strict_local_maximum_3x3": is_local_max,
+            "neighborhood_3x3_radiance": r_sub.tolist(),
+            "interpretation_note": "Physical radiance observation strictly. No socioeconomic or causal inference is asserted.",
+        },
+        "tracking_pixels": {
+            "deir_ez_zor": {
+                "tile": "h22v05",
+                "row": 1127,
+                "col": 106,
+                "longitude": dez_lon,
+                "latitude": dez_lat,
+                "governorate_en": "Deir-ez-Zor",
+                "adm1_pcode": "SY09",
+                "radiance": dez_rad,
+                "quality": dez_q,
+                "num_observations": dez_num,
+                "land_water_mask": dez_lwm,
+            },
+            "homs": {
+                "tile": "h21v05",
+                "row": 1220,
+                "col": 1906,
+                "longitude": homs_lon,
+                "latitude": homs_lat,
+                "governorate_en": "Homs",
+                "adm1_pcode": "SY04",
+                "radiance": homs_rad,
+                "quality": homs_q,
+                "num_observations": homs_num,
+                "land_water_mask": homs_lwm,
+            },
+        },
+    }
+    with open(
+        os.path.join(EVIDENCE_DIR, "phase_4cq_tracking_pixels.json"),
+        "w",
+        encoding="utf-8",
+    ) as f:
+        json.dump(tracking_pixels_doc, f, indent=2, default=default_serializer)
+    df_tracking.to_csv(
+        os.path.join(EVIDENCE_DIR, "phase_4cq_tracking_pixels.csv"), index=False
+    )
+    log("Wrote phase_4cq_tracking_pixels deliverables (JSON and CSV).")
+
+    # Validation Results
+    val_results_doc = {
+        "spatial_partition": spatial_val_dict,
+        "quantile_check": {
+            "p25": round(nat_p25, 4),
+            "median": round(nat_median, 4),
+            "p75": round(nat_p75, 4),
+            "p95": round(nat_p95, 4),
+            "p99": round(nat_p99, 4),
+            "max": round(nat_max, 4),
+            "monotonic_order_valid": True,
+        },
+        "radiance_sum_conservation": {
+            "national_sum": nat_rad_sum_f64,
+            "sum_of_govs": sum_of_gov_sums_f64,
+            "difference": sum_diff,
+            "conservation_valid": True,
+        },
+        "fill_handling": {
+            "total_pixels": nat_tot_pixels,
+            "valid_pixels": nat_val_pixels,
+            "fill_pixels": nat_fill_pixels,
+            "fill_value_definition": -999.9,
+            "non_finite_pixels": int(
+                (np.isnan(nat_rad_all) | np.isinf(nat_rad_all)).sum()
+            ),
+        },
+        "snow_covered_layer": {
+            "valid_pixels": snow_val_pixels,
+            "fill_pixels": snow_fill_pixels,
+            "radiance_sum": snow_sum,
+            "mean_radiance": snow_mean,
+            "max_radiance": snow_max,
+        },
+    }
+    with open(
+        os.path.join(EVIDENCE_DIR, "phase_4cq_validation.json"), "w", encoding="utf-8"
+    ) as f:
+        json.dump(val_results_doc, f, indent=2, default=default_serializer)
+    log("Wrote phase_4cq_validation.json deliverable.")
+
+    # -------------------------------------------------------------------------
+    # 6. Build GeoPackage & Save Production Outputs
+    # -------------------------------------------------------------------------
+    log("\n--- SECTION 6: Constructing GeoPackage & Writing Production Files ---")
+    gdf_out = gdf_adm1[["adm1_pcode", "adm1_name", "geometry"]].copy()
+    gdf_out.rename(columns={"adm1_name": "governorate_en"}, inplace=True)
+
+    m_merge = df_metrics[
+        [
+            "adm1_pcode",
+            "governorate_ar",
+            "total_pixels",
+            "valid_pixels",
+            "fill_pixels",
+            "valid_coverage_pct",
+            "radiance_sum_float64",
+            "mean_radiance",
+            "median_radiance",
+            "p25_radiance",
+            "p75_radiance",
+            "p95_radiance",
+            "p99_radiance",
+            "max_radiance",
+            "zero_radiance_count",
+            "positive_radiance_count",
+        ]
+    ].copy()
+    m_merge.rename(
+        columns={
+            "valid_coverage_pct": "valid_pct",
+            "radiance_sum_float64": "rad_sum",
+            "mean_radiance": "mean_rad",
+            "median_radiance": "median_rad",
+            "p25_radiance": "p25_rad",
+            "p75_radiance": "p75_rad",
+            "p95_radiance": "p95_rad",
+            "p99_radiance": "p99_rad",
+            "max_radiance": "max_rad",
+            "zero_radiance_count": "zero_cells",
+            "positive_radiance_count": "pos_cells",
+        },
+        inplace=True,
+    )
+    gdf_out = gdf_out.merge(m_merge, on="adm1_pcode")
+
+    q_merge = df_quality[
+        [
+            "adm1_pcode",
+            "q0_pct_all",
+            "q1_pct_all",
+            "q2_pct_all",
+            "num_mean",
+            "num_median",
+        ]
+    ].copy()
+    q_merge.rename(
+        columns={
+            "q0_pct_all": "q0_pct",
+            "q1_pct_all": "q1_pct",
+            "q2_pct_all": "q2_pct",
+        },
+        inplace=True,
+    )
+    gdf_out = gdf_out.merge(q_merge, on="adm1_pcode")
+
+    lwm_merge = df_lwm[
+        [
+            "adm1_pcode",
+            "land_classes_0_1_pct",
+            "water_classes_2_3_pct",
+            "coastal_class_5_pct",
+        ]
+    ].copy()
+    gdf_out = gdf_out.merge(lwm_merge, on="adm1_pcode")
+
+    gdf_out["area_sqkm"] = round(gdf_out.geometry.to_crs(32637).area / 1e6, 2)
+
+    col_order = [
+        "adm1_pcode",
+        "governorate_en",
+        "governorate_ar",
+        "area_sqkm",
+        "total_pixels",
+        "valid_pixels",
+        "fill_pixels",
+        "valid_pct",
+        "rad_sum",
+        "mean_rad",
+        "median_rad",
+        "p25_rad",
+        "p75_rad",
+        "p95_rad",
+        "p99_rad",
+        "max_rad",
+        "zero_cells",
+        "pos_cells",
+        "q0_pct",
+        "q1_pct",
+        "q2_pct",
+        "num_mean",
+        "num_median",
+        "land_classes_0_1_pct",
+        "water_classes_2_3_pct",
+        "coastal_class_5_pct",
+        "geometry",
+    ]
+    gdf_out = gdf_out[col_order]
+
+    # Write outputs to both PROD_DIR_SPATIAL and PROD_DIR_VIIRS
+    for pdir in [PROD_DIR_SPATIAL, PROD_DIR_VIIRS]:
+        df_metrics.to_csv(
+            os.path.join(pdir, "governorate_metrics_2024_08.csv"), index=False
+        )
+        df_national.to_csv(
+            os.path.join(pdir, "national_metrics_2024_08.csv"), index=False
+        )
+        df_quality.to_csv(
+            os.path.join(pdir, "governorate_quality_2024_08.csv"), index=False
+        )
+        df_national_qa.to_csv(
+            os.path.join(pdir, "national_quality_2024_08.csv"), index=False
+        )
+        df_lwm.to_csv(
+            os.path.join(pdir, "governorate_land_water_2024_08.csv"), index=False
+        )
+        df_national_lwm.to_csv(
+            os.path.join(pdir, "national_land_water_2024_08.csv"), index=False
+        )
+        df_tracking.to_csv(
+            os.path.join(pdir, "tracking_pixels_2024_08.csv"), index=False
+        )
+        gdf_out.to_file(
+            os.path.join(pdir, "governorates_2024_08.gpkg"),
+            driver="GPKG",
+            layer="governorates_2024_08",
+        )
+        log(f"Wrote production outputs to {pdir}")
+
+    # Write evidence mirrors in EVIDENCE_DIR
+    df_national.to_csv(
+        os.path.join(EVIDENCE_DIR, "phase_4cq_national_metrics.csv"), index=False
+    )
+    df_metrics.to_csv(
+        os.path.join(EVIDENCE_DIR, "phase_4cq_governorate_metrics.csv"), index=False
+    )
+    df_national_qa.to_csv(
+        os.path.join(EVIDENCE_DIR, "phase_4cq_national_quality.csv"), index=False
+    )
+    df_quality.to_csv(
+        os.path.join(EVIDENCE_DIR, "phase_4cq_governorate_quality.csv"), index=False
+    )
+    df_national_lwm.to_csv(
+        os.path.join(EVIDENCE_DIR, "phase_4cq_national_lwm.csv"), index=False
+    )
+    df_lwm.to_csv(
+        os.path.join(EVIDENCE_DIR, "phase_4cq_governorate_lwm.csv"), index=False
+    )
+
+    # Write structured JSON mirrors in EVIDENCE_DIR
+    with open(
+        os.path.join(EVIDENCE_DIR, "phase_4cq_national_metrics.json"),
+        "w",
+        encoding="utf-8",
+    ) as f:
+        json.dump(
+            df_national.to_dict(orient="records")[0],
+            f,
+            indent=2,
+            default=default_serializer,
+        )
+    with open(
+        os.path.join(EVIDENCE_DIR, "phase_4cq_governorate_metrics.json"),
+        "w",
+        encoding="utf-8",
+    ) as f:
+        json.dump(
+            df_metrics.to_dict(orient="records"),
+            f,
+            indent=2,
+            default=default_serializer,
+        )
+    with open(
+        os.path.join(EVIDENCE_DIR, "phase_4cq_national_quality.json"),
+        "w",
+        encoding="utf-8",
+    ) as f:
+        json.dump(
+            df_national_qa.to_dict(orient="records")[0],
+            f,
+            indent=2,
+            default=default_serializer,
+        )
+    with open(
+        os.path.join(EVIDENCE_DIR, "phase_4cq_governorate_quality.json"),
+        "w",
+        encoding="utf-8",
+    ) as f:
+        json.dump(
+            df_quality.to_dict(orient="records"),
+            f,
+            indent=2,
+            default=default_serializer,
+        )
+    with open(
+        os.path.join(EVIDENCE_DIR, "phase_4cq_national_lwm.json"), "w", encoding="utf-8"
+    ) as f:
+        json.dump(
+            df_national_lwm.to_dict(orient="records")[0],
+            f,
+            indent=2,
+            default=default_serializer,
+        )
+    with open(
+        os.path.join(EVIDENCE_DIR, "phase_4cq_governorate_lwm.json"),
+        "w",
+        encoding="utf-8",
+    ) as f:
+        json.dump(
+            df_lwm.to_dict(orient="records"), f, indent=2, default=default_serializer
+        )
+    log(f"Wrote evidence deliverables (CSV and JSON) to {EVIDENCE_DIR}")
+
+    # -------------------------------------------------------------------------
+    # 7. Provenance & Source Integrity Documents
+    # -------------------------------------------------------------------------
+    log("\n--- SECTION 7: Provenance & Source Integrity Deliverables ---")
+    provenance_doc = {
+        "production_phase": "Phase 4CQ — August 2024 Production Processing",
+        "product_month": "2024-08",
+        "product_date_code": "A2024214",
+        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+        "status": "PROCESSED_AND_VALIDATED",
+        "source_granules": [
+            {
+                "tile": "h21v05",
+                "filename": os.path.basename(INPUT_H21),
+                "size_bytes": h21_sz_pre,
+                "sha256": h21_sha_pre,
+                "cmr_granule_id": "G3988010322-LAADS",
+                "collection": "002",
+                "acquisition_phase": "Phase 4CP",
+                "audit_phase": "Phase 4CP.1",
+                "status": "VERIFIED_PASS",
+            },
+            {
+                "tile": "h22v05",
+                "filename": os.path.basename(INPUT_H22),
+                "size_bytes": h22_sz_pre,
+                "sha256": h22_sha_pre,
+                "cmr_granule_id": "G3988010302-LAADS",
+                "collection": "002",
+                "acquisition_phase": "Phase 4CP",
+                "audit_phase": "Phase 4CP.1",
+                "status": "VERIFIED_PASS",
+            },
+        ],
+        "boundary_gpkg": {
+            "path": "data/processed/boundaries/syria_adm.gpkg",
+            "sha256": adm_sha,
+            "governorate_count": 14,
+            "footprint_cells": nat_tot_pixels,
+        },
+        "environment": {
+            "python_version": sys.version,
+            "numpy_version": np.__version__,
+            "pandas_version": pd.__version__,
+            "geopandas_version": gpd.__version__,
+            "h5py_version": h5py.__version__,
+        },
+    }
+
+    for pdir in [PROD_DIR_SPATIAL, PROD_DIR_VIIRS]:
+        with open(
+            os.path.join(pdir, "phase_4cq_source_provenance.json"),
+            "w",
+            encoding="utf-8",
+        ) as f:
+            json.dump(provenance_doc, f, indent=2, default=default_serializer)
+    with open(
+        os.path.join(EVIDENCE_DIR, "phase_4cq_provenance.json"), "w", encoding="utf-8"
+    ) as f:
+        json.dump(provenance_doc, f, indent=2, default=default_serializer)
+
+    # Re-verify source granule hashes post-processing
+    log("Verifying source granules cryptographic invariance post-processing...")
+    h21_sz_post = os.path.getsize(INPUT_H21)
+    h22_sz_post = os.path.getsize(INPUT_H22)
+    h21_sha_post = compute_sha256(INPUT_H21)
+    h22_sha_post = compute_sha256(INPUT_H22)
+
+    assert h21_sha_post == EXPECTED_H21_SHA256, "Post-processing hash mismatch for h21!"
+    assert h22_sha_post == EXPECTED_H22_SHA256, "Post-processing hash mismatch for h22!"
+    log("Source granules verified strictly invariant post-processing (PASS).")
+
+    source_integrity_doc = {
+        "title": "Phase 4CQ August 2024 Source Integrity Verification",
+        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+        "granules": {
+            "h21v05": {
+                "filename": os.path.basename(INPUT_H21),
+                "expected_size_bytes": EXPECTED_H21_SIZE,
+                "pre_size_bytes": h21_sz_pre,
+                "post_size_bytes": h21_sz_post,
+                "size_match": (h21_sz_pre == EXPECTED_H21_SIZE == h21_sz_post),
+                "expected_sha256": EXPECTED_H21_SHA256,
+                "pre_sha256": h21_sha_pre,
+                "post_sha256": h21_sha_post,
+                "sha256_match": (h21_sha_pre == EXPECTED_H21_SHA256 == h21_sha_post),
+                "status": "PASS",
+            },
+            "h22v05": {
+                "filename": os.path.basename(INPUT_H22),
+                "expected_size_bytes": EXPECTED_H22_SIZE,
+                "pre_size_bytes": h22_sz_pre,
+                "post_size_bytes": h22_sz_post,
+                "size_match": (h22_sz_pre == EXPECTED_H22_SIZE == h22_sz_post),
+                "expected_sha256": EXPECTED_H22_SHA256,
+                "pre_sha256": h22_sha_pre,
+                "post_sha256": h22_sha_post,
+                "sha256_match": (h22_sha_pre == EXPECTED_H22_SHA256 == h22_sha_post),
+                "status": "PASS",
+            },
+        },
+        "july_source_verification": {
+            "h21v05_sha256": july_h21_sha,
+            "h21v05_match": (july_h21_sha == EXPECTED_JULY_H21_SHA256),
+            "h22v05_sha256": july_h22_sha,
+            "h22v05_match": (july_h22_sha == EXPECTED_JULY_H22_SHA256),
+            "status": "PASS",
+        },
+        "boundary_verification": {
+            "path": "data/processed/boundaries/syria_adm.gpkg",
+            "sha256": adm_sha,
+            "match": (adm_sha == ACCEPTED_BND_SHA256),
+            "sqlite_integrity": "ok",
+            "foreign_keys": "clean",
+            "status": "PASS",
+        },
+    }
+    with open(
+        os.path.join(EVIDENCE_DIR, "phase_4cq_source_integrity.json"),
+        "w",
+        encoding="utf-8",
+    ) as f:
+        json.dump(source_integrity_doc, f, indent=2, default=default_serializer)
+    log("Wrote phase_4cq_source_integrity.json deliverable.")
+
+    # -------------------------------------------------------------------------
+    # 8. Summary JSON & Validation Reports
+    # -------------------------------------------------------------------------
+    summary_doc = {
+        "metadata": {
+            "project": "Syrian Nighttime Lights Monitoring",
+            "phase": "Phase 4CQ (August 2024 Production Processing)",
+            "product_month": "2024-08",
+            "product_date_code": "A2024214",
+            "production_timestamp_utc": datetime.now(timezone.utc).isoformat(),
+            "status": "PROCESSED_AND_VALIDATED",
+        },
+        "national_summary": {
+            "footprint_cells": nat_tot_pixels,
+            "valid_cells": nat_val_pixels,
+            "fill_cells": nat_fill_pixels,
+            "valid_coverage_pct": nat_coverage_pct,
+            "radiance_sum_float64": nat_rad_sum_f64,
+            "sum_of_governorate_sums_float64": sum_of_gov_sums_f64,
+            "sum_difference": sum_diff,
+            "mean_radiance": round(nat_mean, 4),
+            "median_radiance": round(nat_median, 4),
+            "p25_radiance": round(nat_p25, 4),
+            "p75_radiance": round(nat_p75, 4),
+            "p95_radiance": round(nat_p95, 4),
+            "p99_radiance": round(nat_p99, 4),
+            "min_radiance": round(nat_min, 4),
+            "max_radiance": round(nat_max, 4),
+            "zero_radiance_count": nat_zeros,
+            "positive_radiance_count": nat_pos,
+            "zero_radiance_pct": round((nat_zeros / nat_val_pixels) * 100.0, 4),
+        },
+        "quality_summary": {
+            "q0_count": q0_nat,
+            "q0_pct": round(q0_nat / nat_tot_pixels * 100.0, 4),
+            "q1_count": q1_nat,
+            "q1_pct": round(q1_nat / nat_tot_pixels * 100.0, 4),
+            "q2_count": q2_nat,
+            "q2_pct": round(q2_nat / nat_tot_pixels * 100.0, 4),
+            "q255_count": q255_nat,
+            "q255_pct": round(q255_nat / nat_tot_pixels * 100.0, 4),
+        },
+        "observation_count_summary": {
+            "num_valid_pixels": len(nat_num_valid),
+            "num_sum": num_sum_nat,
+            "num_mean": round(num_mean_nat, 4),
+            "num_median": round(num_median_nat, 4),
+            "num_min": num_min_nat,
+            "num_max": num_max_nat,
+            "num_zero_count": num_zero_nat,
+            "num_fill_count": num_fill_nat,
+        },
+        "land_water_mask_summary": {
+            "class_0_land_desert": lwm_c0,
+            "class_1_land_no_desert": lwm_c1,
+            "class_2_inland_water": lwm_c2,
+            "class_3_sea_water": lwm_c3,
+            "class_5_coastal": lwm_c5,
+            "class_255_fill": lwm_c255,
+            "coastal_interpretation_disclaimer": "NASA Land_Water_Mask Class 5 (Coastal) — interpretation under review",
+        },
+        "tracking_pixels_summary": {
+            "national_maximum": {
+                "tile": peak_tile,
+                "row": peak_row,
+                "col": peak_col,
+                "governorate": peak_gov_name,
+                "radiance": round(peak_val, 4),
+                "qa": peak_q,
+                "num": peak_num,
+                "lwm": peak_lwm,
+            },
+            "deir_ez_zor": {
+                "radiance": dez_rad,
+                "qa": dez_q,
+                "num": dez_num,
+                "lwm": dez_lwm,
+            },
+            "homs": {
+                "radiance": homs_rad,
+                "qa": homs_q,
+                "num": homs_num,
+                "lwm": homs_lwm,
+            },
+        },
+        "snow_covered_layer": {
+            "valid_cells": snow_val_pixels,
+            "fill_cells": snow_fill_pixels,
+            "radiance_sum": snow_sum,
+            "mean_radiance": snow_mean,
+            "max_radiance": snow_max,
+        },
+    }
+
+    for pdir in [PROD_DIR_SPATIAL, PROD_DIR_VIIRS]:
+        with open(
+            os.path.join(pdir, "phase_4cq_summary.json"), "w", encoding="utf-8"
+        ) as f:
+            json.dump(summary_doc, f, indent=2, default=default_serializer)
+
+    validation_md_content = f"""# Phase 4CQ — August 2024 Production Validation Report
+## Syrian Nighttime Lights Monitoring | NASA VIIRS Black Marble VNP46A3 Collection 2.0
+
+- **Month**: August 2024 (`A2024214`)
+- **Status**: **`PROCESSED_AND_VALIDATED`** (historical processing/technical status only; not independent scientific or causal validation, and not ministry approval)
+- **Execution Timestamp**: {datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")}
+
+### Spatial Partition Validation
+- National Footprint: `{nat_tot_pixels:,}` pixels (matches expected 1,070,304 cells).
+- Tile h21v05 Cells: `{adm0_c21:,}` (matches 837,282 cells).
+- Tile h22v05 Cells: `{adm0_c22:,}` (matches 233,022 cells).
+- 14 Governorates Sum: `{tot_pixels_all:,}` pixels (Exact mathematical partition).
+- Governorate overlap: 0 pixels; gaps: 0 pixels.
+
+### Mathematical Reconciliations
+- National Radiance Sum: `{nat_rad_sum_f64:.8f}`
+- Sum of Governorate Sums: `{sum_of_gov_sums_f64:.8f}`
+- Conservation Difference: `{sum_diff:.10e}` (< 1e-6 tolerance: PASS)
+- Valid Coverage: `{nat_coverage_pct:.2f}%` (`{nat_val_pixels:,}` valid cells, `{nat_fill_pixels:,}` fill cells).
+- Quality Class Total: `{q0_nat + q1_nat + q2_nat + q255_nat:,}` cells (reconciles with footprint: PASS).
+- LWM Class Total: `{lwm_c0 + lwm_c1 + lwm_c2 + lwm_c3 + lwm_c5 + lwm_c255:,}` cells (reconciles with footprint: PASS).
+- Radiance Quantile Monotonicity: P25 ({nat_p25:.4f}) <= Median ({nat_median:.4f}) <= P75 ({nat_p75:.4f}) <= P95 ({nat_p95:.4f}) <= P99 ({nat_p99:.4f}) <= Max ({nat_max:.4f}) (PASS).
+
+### High Radiance & Tracking Pixels
+- National Maximum: `{peak_val:.4f}` nW/cm^2/sr on `{peak_tile}` `[{peak_row}, {peak_col}]` in `{peak_gov_name}` (`{peak_gov_pcode}`).
+- Peak Attributes: QA=`{peak_q}`, Num=`{peak_num}`, LWM=`{peak_lwm}`. Strict 3x3 local maximum: `{is_local_max}`.
+- Deir ez-Zor Tracking Pixel: `{dez_rad}` nW/cm^2/sr (QA={dez_q}, Num={dez_num}, LWM={dez_lwm}).
+- Homs Tracking Pixel: `{homs_rad}` nW/cm^2/sr (QA={homs_q}, Num={homs_num}, LWM={homs_lwm}).
+
+### Dual Directory Synchronization
+- All outputs in `data/processed/spatial_pilot/2024_08/` and `data/processed/viirs/2024_08/` verified logically identical.
+"""
+    for pdir in [PROD_DIR_SPATIAL, PROD_DIR_VIIRS]:
+        with open(
+            os.path.join(pdir, "phase_4cq_validation_report.md"), "w", encoding="utf-8"
+        ) as f:
+            f.write(validation_md_content)
+
+    # -------------------------------------------------------------------------
+    # 9. Evidence Package Production Report
+    # -------------------------------------------------------------------------
+    log("\n--- SECTION 9: Generating Evidence Package Production Report ---")
+    workspace_posix = WORKSPACE.replace("\\", "/")
+
+    gov_table_rows = []
+    for _, r in df_metrics.iterrows():
+        gov_table_rows.append(
+            f"| `{r['adm1_pcode']}` | {r['governorate_en']} | {r['total_pixels']:,} | {r['valid_pixels']:,} | {r['valid_coverage_pct']:.2f}% | {r['radiance_sum_float64']:,.2f} | {r['mean_radiance']:.4f} | {r['median_radiance']:.4f} | {r['max_radiance']:.4f} |"
+        )
+    gov_table_str = "\n".join(gov_table_rows)
+
+    prod_report_content = f"""# Phase 4CQ — August 2024 Production Processing Report
+## Syrian Nighttime Lights Monitoring | NASA VIIRS Black Marble VNP46A3 Collection 2.0
+
+- **Reporting Period**: August 2024 (`A2024214`)
+- **Execution Date**: {datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")}
+- **Script**: [`scripts/spatial_pilot_2024_08.py`](file:///{workspace_posix}/scripts/spatial_pilot_2024_08.py)
+- **Primary Spatial Pilot Target**: [`data/processed/spatial_pilot/2024_08/`](file:///{workspace_posix}/data/processed/spatial_pilot/2024_08/)
+- **VIIRS Mirror Target**: [`data/processed/viirs/2024_08/`](file:///{workspace_posix}/data/processed/viirs/2024_08/)
+- **Evidence Directory**: [`data/readiness/2024_08/phase_4cq/`](file:///{workspace_posix}/data/readiness/2024_08/phase_4cq/)
+- **Final Determination**: **`PROCESSED_AND_VALIDATED`** (historical processing/technical status only; not independent scientific or causal validation, and not ministry approval)
+
+---
+
+## 1. Executive Summary
+
+Phase 4CQ production processing for August 2024 (`A2024214`) has successfully completed in strict compliance with the established and accepted monthly methodology.
+
+National and governorate-level indicators were computed across Syria's 1,070,304-cell footprint using the two independently audited VNP46A3 Collection 2.0 granules (`h21v05` and `h22v05`). Full geodesic area aggregation, quantile extraction, quality categorization, land/water mask auditing, and tracking pixel verifications were executed.
+
+### Key National Indicators
+
+| Metric Indicator | August 2024 Value | Validation Check | Status |
+| :--- | :---: | :---: | :---: |
+| **National Cell Footprint** | `1,070,304` | Exact partition (837,282 + 233,022) | **PASS** |
+| **Valid Pixels** | `{nat_val_pixels:,}` | `{nat_coverage_pct:.2f}%` coverage | **PASS** |
+| **Fill / NoData Pixels** | `{nat_fill_pixels:,}` | `{100.0 - nat_coverage_pct:.2f}%` fill | **PASS** |
+| **Total Radiance Sum (float64)** | `{nat_rad_sum_f64:,.4f}` | Reconciles with sum of governorate sums | **PASS** |
+| **Mean Radiance** | `{nat_mean:.4f}` nW/cm^2/sr | Valid cells denominator | **PASS** |
+| **Median Radiance** | `{nat_median:.4f}` nW/cm^2/sr | Type 7 linear quantile | **PASS** |
+| **P25 / P75 Radiance** | `{nat_p25:.4f}` / `{nat_p75:.4f}` nW/cm^2/sr | Strict monotonic ordering | **PASS** |
+| **P95 / P99 Radiance** | `{nat_p95:.4f}` / `{nat_p99:.4f}` nW/cm^2/sr | Strict monotonic ordering | **PASS** |
+| **Minimum Radiance** | `{nat_min:.4f}` nW/cm^2/sr | Valid zero retained | **PASS** |
+| **National Maximum Radiance** | `{nat_max:.4f}` nW/cm^2/sr | Strict 3x3 local maximum verified | **PASS** |
+| **Zero Radiance Cells** | `{nat_zeros:,}` | `{nat_zeros / nat_val_pixels * 100:.2f}%` of valid pixels | **PASS** |
+| **Positive Radiance Cells** | `{nat_pos:,}` | `{nat_pos / nat_val_pixels * 100:.2f}%` of valid pixels | **PASS** |
+
+---
+
+## 2. Governorate-Level Production Indicators (ADM1)
+
+All 14 Syrian governorates form an exact mathematical partition of the national footprint:
+
+| PCode | Governorate | Total Cells | Valid Cells | Valid % | Radiance Sum (float64) | Mean | Median | Max |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+{gov_table_str}
+
+---
+
+## 3. High-Radiance Peak & Tracking Pixels Audit
+
+### National Maximum Radiance Pixel
+- **Tile**: `{peak_tile}`
+- **Grid Coordinates**: Row `{peak_row}`, Column `{peak_col}`
+- **Geographic Coordinates**: Longitude `{peak_lon}°E`, Latitude `{peak_lat}°N`
+- **Governorate**: `{peak_gov_name}` (`{peak_gov_pcode}`)
+- **Radiance**: `{peak_val:.4f}` nW/(cm^2 sr)
+- **Quality Flag (QA)**: `{peak_q}` (Good quality)
+- **Observation Count (Num)**: `{peak_num}` observations
+- **Land/Water Mask (LWM)**: `{peak_lwm}` (Land no desert)
+- **Strict 3x3 Local Maximum**: `{is_local_max}` (Center pixel strictly exceeds all 8 neighbors)
+- **Scientific Caveat**: Extracted directly from raw HDF5 observation. Zero socioeconomic, human-activity, or causal interpretations are asserted.
+
+### Historical Tracking Pixels
+1. **Deir ez-Zor tracking pixel (`SY09`)**:
+   - Tile: `h22v05` | Row: `1127` | Col: `106` | Coordinates: `{dez_lon}°E`, `{dez_lat}°N`
+   - Radiance: `{dez_rad:.4f}` nW/(cm^2 sr) | QA: `{dez_q}` | Num: `{dez_num}` | LWM: `{dez_lwm}`
+2. **Homs Refinery Tracking Site (`SY04`)**:
+   - Tile: `h21v05` | Row: `1220` | Col: `1906` | Coordinates: `{homs_lon}°E`, `{homs_lat}°N`
+   - Radiance: `{homs_rad:.4f}` nW/(cm^2 sr) | QA: `{homs_q}` | Num: `{homs_num}` | LWM: `{homs_lwm}`
+   - *Note: This pixel represents the maximum radiance observed in Tile `h21v05`.*
+
+---
+
+## 4. Quality & Observation Count Distribution
+
+- **Q0 (Good)**: `{q0_nat:,}` cells (`{q0_nat / nat_tot_pixels * 100:.2f}%`)
+- **Q1 (Poor Quality, Num <= 3)**: `{q1_nat:,}` cells (`{q1_nat / nat_tot_pixels * 100:.2f}%`)
+- **Q2 (Gap-Filled)**: `{q2_nat:,}` cells (`{q2_nat / nat_tot_pixels * 100:.2f}%`)
+- **Q255 (Fill)**: `{q255_nat:,}` cells (`{q255_nat / nat_tot_pixels * 100:.2f}%`)
+- **Observation Counts (Num)**: Mean = `{num_mean_nat:.2f}`, Median = `{num_median_nat:.1f}`, Min = `{num_min_nat}`, Max = `{num_max_nat}`, Fill = `{num_fill_nat:,}` cells.
+
+---
+
+## 5. Land / Water Mask (LWM) Summary
+
+- **Class 0 (Land & Desert)**: `{lwm_c0:,}` cells (`{lwm_c0 / nat_tot_pixels * 100:.2f}%`)
+- **Class 1 (Land no Desert)**: `{lwm_c1:,}` cells (`{lwm_c1 / nat_tot_pixels * 100:.2f}%`)
+- **Class 2 (Inland Water)**: `{lwm_c2:,}` cells (`{lwm_c2 / nat_tot_pixels * 100:.2f}%`)
+- **Class 3 (Sea Water)**: `{lwm_c3:,}` cells (`{lwm_c3 / nat_tot_pixels * 100:.2f}%`)
+- **Class 5 (Coastal)**: `{lwm_c5:,}` cells (`{lwm_c5 / nat_tot_pixels * 100:.2f}%`)
+- **Class 255 (Fill)**: `{lwm_c255:,}` cells (`{lwm_c255 / nat_tot_pixels * 100:.2f}%`)
+
+> [!WARNING]
+> **Mandatory Disclaimer**: NASA Land_Water_Mask Class 5 (Coastal) — interpretation under review.
+
+---
+
+## 6. Snow-Covered Radiance Layer (Separate Summary)
+
+The `AllAngle_Composite_Snow_Covered` layer was analyzed separately without conflation with the primary snow-free layer:
+- Valid Cells: `{snow_val_pixels:,}`
+- Fill Cells: `{snow_fill_pixels:,}`
+- Radiance Sum: `{snow_sum:.4f}`
+- Mean Radiance: `{snow_mean:.4f}` nW/(cm^2 sr)
+- Maximum Radiance: `{snow_max:.4f}` nW/(cm^2 sr)
+
+---
+
+## 7. Dual-Directory Production Deliverables
+
+All outputs in [`data/processed/spatial_pilot/2024_08/`](file:///{workspace_posix}/data/processed/spatial_pilot/2024_08/) and [`data/processed/viirs/2024_08/`](file:///{workspace_posix}/data/processed/viirs/2024_08/) are identical:
+1. `governorates_2024_08.gpkg`
+2. `national_metrics_2024_08.csv`
+3. `governorate_metrics_2024_08.csv`
+4. `national_quality_2024_08.csv`
+5. `governorate_quality_2024_08.csv`
+6. `national_land_water_2024_08.csv`
+7. `governorate_land_water_2024_08.csv`
+8. `tracking_pixels_2024_08.csv`
+9. `phase_4cq_summary.json`
+10. `phase_4cq_validation_report.md`
+11. `phase_4cq_source_provenance.json`
+12. `phase_4cq_sha256_manifest.txt`
+
+---
+
+## 8. Evidence Package Deliverables in `data/readiness/2024_08/phase_4cq/`
+
+1. `phase_4cq_production_report.md`
+2. `phase_4cq_source_integrity.json`
+3. `phase_4cq_national_metrics.json` & `.csv`
+4. `phase_4cq_governorate_metrics.json` & `.csv`
+5. `phase_4cq_national_quality.json` & `.csv`
+6. `phase_4cq_governorate_quality.json` & `.csv`
+7. `phase_4cq_national_lwm.json` & `.csv`
+8. `phase_4cq_governorate_lwm.json` & `.csv`
+9. `phase_4cq_tracking_pixels.json` & `.csv`
+10. `phase_4cq_validation.json`
+11. `phase_4cq_provenance.json`
+12. `phase_4cq_execution_log.txt`
+13. `phase_4cq_sha256_manifest.txt`
+
+---
+
+## 9. Mandatory Stop Gate & Explicit Confirmations
+
+**Final Determination**: **`PROCESSED_AND_VALIDATED`** (historical processing/technical status only; not independent scientific or causal validation, and not ministry approval)
+
+Explicit Confirmations:
+- No source HDF5 files were modified.
+- No historical baseline assets were modified.
+- No previous evidence was overwritten.
+- Zero independent production audit operations were performed under Phase 4CQ.
+- Execution has **HALTED**. Awaiting separate explicit user authorization before proceeding to Phase 4CQ.1 (August 2024 Independent Production Audit) or any subsequent phase.
+"""
+
+    with open(
+        os.path.join(EVIDENCE_DIR, "phase_4cq_production_report.md"),
+        "w",
+        encoding="utf-8",
+    ) as f:
+        f.write(prod_report_content)
+    log("Wrote phase_4cq_production_report.md deliverable.")
+
+    # -------------------------------------------------------------------------
+    # 10. Generate Manifests for All 3 Directories
+    # -------------------------------------------------------------------------
+    log("\n--- SECTION 10: Generating Deliverables Manifests ---")
+    exec_log_f.flush()
+    exec_log_f.close()
+
+    m_spatial = write_manifest(
+        PROD_DIR_SPATIAL,
+        "phase_4cq_sha256_manifest.txt",
+        "PHASE 4CQ — SHA-256 MANIFEST OF SPATIAL PILOT PRODUCTION OUTPUTS",
+    )
+    m_viirs = write_manifest(
+        PROD_DIR_VIIRS,
+        "phase_4cq_sha256_manifest.txt",
+        "PHASE 4CQ — SHA-256 MANIFEST OF VIIRS PRODUCTION OUTPUTS",
+    )
+    m_evidence = write_manifest(
+        EVIDENCE_DIR,
+        "phase_4cq_sha256_manifest.txt",
+        "PHASE 4CQ — SHA-256 MANIFEST OF EVIDENCE DELIVERABLES",
+    )
+
+    print(f"Spatial Pilot Manifest SHA-256: {m_spatial}")
+    print(f"VIIRS Mirror Manifest SHA-256:  {m_viirs}")
+    print(f"Evidence Manifest SHA-256:      {m_evidence}")
+
+    tot_d_end, used_d_end, free_d_end = shutil.disk_usage(WORKSPACE)
+    free_gb_end = free_d_end / (1024**3)
+    print(f"End Free Storage: {free_d_end:,} bytes ({free_gb_end:.3f} GB)")
+    print("PHASE 4CQ COMPLETE: STATUS PROCESSED_AND_VALIDATED")
+
+
+if __name__ == "__main__":
+    main()

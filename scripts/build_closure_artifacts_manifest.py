@@ -1,0 +1,326 @@
+from pathlib import Path
+import hashlib
+import json
+import datetime
+
+ROOT = Path(r".")
+
+
+def main() -> None:
+    destination = (
+        ROOT / "data/readiness/project_closure_2026_11/closure_artifacts_manifest.json"
+    )
+    if destination.exists():
+        raise FileExistsError(
+            f"Refusing to overwrite legacy closure manifest: {destination}"
+        )
+    files = set()
+
+    def add(rel):
+        p = ROOT / rel
+        if not p.is_file():
+            raise SystemExit("MISSING: " + rel)
+        files.add(rel.replace("\\", "/"))
+
+    # Current source, test and audit scripts
+    for p in (ROOT / "scripts").glob("spatial_pilot_20*.py"):
+        add(str(p.relative_to(ROOT)))
+    for rel in [
+        "README.md",
+        ".gitignore",
+        "docs/DATA_SOURCES.md",
+        "docs/DATA_QUALITY.md",
+        "docs/METHODOLOGY.md",
+        "docs/PROJECT_ROADMAP.md",
+        "docs/REPRODUCIBILITY.md",
+        "scripts/process_pilot_pipeline.py",
+        "scripts/test_indicators_semantics.py",
+        "scripts/test_downloader_integrity.py",
+        "scripts/verify_earthdata_access.py",
+        "tests/test_verify_earthdata_access.py",
+        "scripts/audit_project_monthly_inventory.py",
+        "scripts/audit_monthly_output_structure.py",
+        "scripts/audit_monthly_semantic_reconciliation.py",
+        "scripts/audit_all_months_raw_raster_recalculation.py",
+        "scripts/audit_national_raw_raster_recalculation.py",
+        "scripts/audit_viirs_spatial_pilot_parity.py",
+        "scripts/audit_snow_covered_layer_29_months.py",
+        "scripts/reconcile_snow_covered_summaries.py",
+        "scripts/build_corrected_monthly_reports.py",
+        "scripts/build_schema_harmonized_tables.py",
+        "scripts/validate_schema_harmonized_tables.py",
+        "scripts/audit_national_governorate_reconciliation.py",
+        "tests/test_national_governorate_reconciliation.py",
+        "data/readiness/project_closure_2026_11/national_governorate_reconciliation_audit.csv",
+        "data/readiness/project_closure_2026_11/national_governorate_reconciliation_audit.json",
+        "scripts/audit_mask_rounding_semantics.py",
+        "scripts/audit_raw_granule_mask_integrity.py",
+        "scripts/audit_monthly_source_semantics.py",
+        "scripts/audit_national_temporal_metric_consistency.py",
+        "scripts/audit_radiance_tail_influence.py",
+        "scripts/audit_quality_strata_temporal_stability.py",
+        "scripts/audit_temporal_quality_confounding.py",
+        "scripts/audit_jan2024_qa1_spatial_concentration.py",
+        "scripts/audit_jan2024_qa_snow_landwater_intersections.py",
+        "scripts/audit_jan2024_qa_num_lwm_governorate.py",
+        "scripts/audit_qa_num_metadata_distribution_29_months.py",
+        "scripts/audit_raw_qa_num_radiance_harmonized_reconciliation.py",
+        "scripts/audit_release_candidate_temporal_coverage.py",
+        "scripts/audit_national_governorate_aggregation_comparability.py",
+        "scripts/audit_tile_boundary_spatial_integrity.py",
+        "scripts/audit_hdf_subdataset_georeferencing_mosaic_grid.py",
+        "tests/test_hdf_subdataset_georeferencing_mosaic_grid.py",
+        "tests/test_geotiff_optional_band_integrity.py",
+        "data/readiness/project_closure_2026_11/hdf_subdataset_georeferencing_58_granules.csv",
+        "data/readiness/project_closure_2026_11/hdf_subdataset_georeferencing_mosaic_grid.json",
+        "tests/test_tile_boundary_spatial_integrity.py",
+        "data/readiness/project_closure_2026_11/tile_boundary_governorate_split_29_months.csv",
+        "data/readiness/project_closure_2026_11/tile_boundary_governorate_geometry_footprint.csv",
+        "data/readiness/project_closure_2026_11/tile_boundary_hdf_metadata_checks.csv",
+        "data/readiness/project_closure_2026_11/tile_boundary_spatial_audit.json",
+        "tests/test_jan2024_qa1_spatial_concentration.py",
+        "tests/test_jan2024_qa_snow_landwater_intersections.py",
+        "tests/test_jan2024_qa_num_lwm_governorate.py",
+        "tests/test_qa_num_metadata_distribution_29_months.py",
+        "tests/test_raw_qa_num_radiance_harmonized_reconciliation.py",
+        "tests/test_release_candidate_temporal_coverage.py",
+        "tests/test_national_governorate_aggregation_comparability.py",
+        "data/readiness/project_closure_2026_11/jan2024_qa_snow_landwater_intersections.csv",
+        "data/readiness/project_closure_2026_11/jan2024_qa_snow_landwater_intersections.json",
+        "data/readiness/project_closure_2026_11/jan2024_qa_num_lwm_governorate.csv",
+        "data/readiness/project_closure_2026_11/jan2024_qa_num_lwm_governorate.json",
+        "data/readiness/project_closure_2026_11/qa_num_metadata_and_distribution_29_months.csv",
+        "data/readiness/project_closure_2026_11/qa_num_metadata_and_distribution_29_months.json",
+        "data/readiness/project_closure_2026_11/raw_qa_num_radiance_harmonized_reconciliation_29_months.csv",
+        "data/readiness/project_closure_2026_11/raw_qa_num_radiance_harmonized_reconciliation_29_months.json",
+        "data/readiness/project_closure_2026_11/release_candidate_field_temporal_coverage.csv",
+        "data/readiness/project_closure_2026_11/release_candidate_schema_periods.csv",
+        "data/readiness/project_closure_2026_11/release_candidate_month_row_coverage.csv",
+        "data/readiness/project_closure_2026_11/release_candidate_temporal_coverage_audit.json",
+        "data/readiness/project_closure_2026_11/national_governorate_aggregation_comparability.csv",
+        "data/readiness/project_closure_2026_11/national_governorate_aggregation_comparability.json",
+        "data/readiness/project_closure_2026_11/jan2024_qa1_spatial_governorate_tile.csv",
+        "data/readiness/project_closure_2026_11/jan2024_qa1_spatial_grid_bins.csv",
+        "data/readiness/project_closure_2026_11/jan2024_qa1_spatial_summary.json",
+        "tests/test_temporal_quality_confounding.py",
+        "data/readiness/project_closure_2026_11/temporal_quality_national_comparison.csv",
+        "data/readiness/project_closure_2026_11/temporal_quality_governorate_comparison.csv",
+        "data/readiness/project_closure_2026_11/temporal_quality_confounding.json",
+        "tests/test_quality_strata_temporal_stability.py",
+        "data/readiness/project_closure_2026_11/quality_strata_temporal_stability.csv",
+        "data/readiness/project_closure_2026_11/quality_strata_national_monthly.csv",
+        "data/readiness/project_closure_2026_11/quality_strata_temporal_stability.json",
+        "tests/test_radiance_tail_influence.py",
+        "data/readiness/project_closure_2026_11/radiance_tail_influence_audit.csv",
+        "data/readiness/project_closure_2026_11/radiance_tail_influence_audit.json",
+        "tests/test_national_temporal_metric_consistency.py",
+        "data/readiness/project_closure_2026_11/national_temporal_metric_consistency_audit.csv",
+        "data/readiness/project_closure_2026_11/national_temporal_metric_consistency_audit.json",
+        "tests/test_monthly_source_semantics_audit.py",
+        "data/readiness/project_closure_2026_11/monthly_source_semantics_audit.json",
+        "data/readiness/project_closure_2026_11/monthly_source_semantics_audit.md",
+        "tests/test_mask_rounding_semantics.py",
+        "data/readiness/project_closure_2026_11/mask_rounding_semantics_audit.csv",
+        "data/readiness/project_closure_2026_11/mask_rounding_semantics_audit.json",
+        "data/readiness/project_closure_2026_11/raw_granule_mask_integrity_audit.csv",
+        "data/readiness/project_closure_2026_11/raw_granule_mask_integrity_audit.json",
+        "scripts/build_national_raw_summary_29_months.py",
+        "scripts/build_temporal_diagnostics_29_months.py",
+        "scripts/apply_safe_source_corrections.py",
+        "scripts/build_closure_artifacts_manifest.py",
+        "scripts/audit_qa_num_cross_tab_spatial.py",
+        "scripts/update_closure_status_qa_num_semantics.py",
+        "scripts/release_candidate_2026_11/spatial_pilot_2025_04_corrected_labels.py",
+        "scripts/build_pip_threshold_sensitivity.py",
+        "scripts/audit_radiance_raw_value_domain.py",
+        "scripts/audit_qa_landwater_population_29_months.py",
+        "scripts/audit_snow_qa_num_platform_29_months.py",
+        "scripts/audit_known_calibration_event_2024.py",
+        "scripts/audit_vnp46a3_inputpointer_event_overlap.py",
+        "scripts/diagnose_vnp46a3_event_input_production_lineage.py",
+        "scripts/update_closure_status_vnp46a3_input_lineage.py",
+        "scripts/inspect_vnp46a3_reprocessing_metadata.py",
+        "scripts/update_closure_status_vnp46a3_reprocessing_metadata.py",
+        "scripts/audit_vnp46a1_a2_cmr_event_metadata_v3.py",
+        "scripts/update_closure_status_cmr_event_metadata.py",
+        "scripts/probe_laads_v2_file_metadata.py",
+        "scripts/update_closure_status_laads_v2_metadata.py",
+        "scripts/update_closure_status_inputpointer.py",
+        "scripts/acquire_mcd19a2_pilot.py",
+        "scripts/acquire_mcd19a2_pilot_h20.py",
+        "scripts/audit_mcd19a2_pilot.py",
+        "scripts/diagnose_mcd19a2_aod_range_discrepancy.py",
+        "scripts/update_closure_status_mcd19a2_range_discrepancy.py",
+        "scripts/validate_mcd19a2_pilot_rollups.py",
+        "scripts/acquire_merra2_monthly_aerosol_pilot.py",
+        "scripts/update_closure_status_aerosol_pilot.py",
+        "scripts/acquire_mod10a1_snow_pilot.py",
+        "scripts/audit_mod10a1_snow_pilot.py",
+        "scripts/diagnose_mod10a1_snow_pilot_codes.py",
+        "scripts/acquire_mod10cm_snow_pilot.py",
+        "scripts/audit_mod10cm_snow_pilot.py",
+        "scripts/acquire_mod10cm_monthly_series.py",
+        "scripts/audit_mod10cm_monthly_series.py",
+        "scripts/compare_mod10cm_vnp46a3_snow_crossproduct.py",
+        "scripts/update_closure_status_snow_validation.py",
+        "scripts/validate_landwater_class5_semantics.py",
+        "scripts/update_closure_status_landwater_class5.py",
+        "scripts/preflight_2023_08.py",
+        "scripts/audit_2024_02_4y1.py",
+        "scripts/readiness_assessment_2024_08_4co.py",
+        "scripts/readiness_assessment_2024_09_4cr.py",
+        "scripts/acquire_noaa20_vj146a3_2025_05_pilot.py",
+        "data/readiness/project_closure_2026_11/monthly_availability_matrix.csv",
+        "data/readiness/project_closure_2026_11/processed_file_gaps.csv",
+        "data/readiness/project_closure_2026_11/monthly_inventory_summary.json",
+        "data/readiness/project_closure_2026_11/monthly_phase_summary_inventory.csv",
+        "data/readiness/project_closure_2026_11/monthly_csv_structural_audit.csv",
+        "data/readiness/project_closure_2026_11/monthly_gpkg_integrity_audit.csv",
+        "data/readiness/project_closure_2026_11/monthly_semantic_reconciliation.csv",
+        "data/readiness/project_closure_2026_11/monthly_raw_raster_recalculation.csv",
+        "data/readiness/project_closure_2026_11/monthly_raw_raster_recalculation_summary.csv",
+        "data/readiness/project_closure_2026_11/monthly_raw_raster_recalculation_summary.json",
+        "data/readiness/project_closure_2026_11/monthly_raw_raster_recalculation_v2.csv",
+        "data/readiness/project_closure_2026_11/monthly_raw_raster_recalculation_summary_v2.csv",
+        "data/readiness/project_closure_2026_11/monthly_raw_raster_recalculation_summary_v2.json",
+        "data/readiness/project_closure_2026_11/national_raw_raster_recalculation.csv",
+        "data/readiness/project_closure_2026_11/national_raw_raster_recalculation_summary.json",
+        "data/readiness/project_closure_2026_11/national_raw_raster_recalculation_v2.csv",
+        "data/readiness/project_closure_2026_11/national_raw_raster_recalculation_summary_v2.json",
+        "data/readiness/project_closure_2026_11/viirs_spatial_pilot_semantic_parity.csv",
+        "data/readiness/project_closure_2026_11/snow_covered_layer_29_month_audit.csv",
+        "data/readiness/project_closure_2026_11/snow_covered_layer_29_month_audit_summary.json",
+        "data/readiness/project_closure_2026_11/snow_covered_summary_reconciliation.csv",
+        "data/readiness/project_closure_2026_11/qa_landwater_population_29_months.csv",
+        "data/readiness/project_closure_2026_11/qa_landwater_population_29_months_summary.json",
+        "data/readiness/project_closure_2026_11/snow_qa_num_platform_29_months.csv",
+        "data/readiness/project_closure_2026_11/snow_qa_num_platform_29_months_summary.json",
+        "data/readiness/project_closure_2026_11/qa_num_cross_tab_by_month_tile.csv",
+        "data/readiness/project_closure_2026_11/qa_num_cross_tab_summary.json",
+        "data/readiness/project_closure_2026_11/legacy_qa_num_semantics_2026_11_25/snow_qa_num_platform_29_months_pre_semantic_correction.csv",
+        "data/readiness/project_closure_2026_11/legacy_qa_num_semantics_2026_11_25/snow_qa_num_platform_29_months_summary_pre_semantic_correction.json",
+        "data/readiness/project_closure_2026_11/legacy_qa_num_semantics_2026_11_25/qa_num_conflict_by_month_tile_pre_semantic_correction.csv",
+        "data/readiness/project_closure_2026_11/legacy_qa_num_semantics_2026_11_25/qa_num_conflict_by_month_tile_summary_pre_semantic_correction.json",
+        "data/readiness/project_closure_2026_11/legacy_qa_num_semantics_2026_11_25/mod10cm_vnp46a3_snow_crossproduct_pre_qa_semantics_correction.csv",
+        "data/readiness/project_closure_2026_11/legacy_qa_num_semantics_2026_11_25/mod10cm_vnp46a3_snow_crossproduct_summary_pre_qa_semantics_correction.json",
+        "data/readiness/project_closure_2026_11/known_calibration_event_2024_vnp46a3_audit.json",
+        "data/readiness/project_closure_2026_11/vnp46a3_inputpointer_event_overlap_monthly_v2.csv",
+        "data/readiness/project_closure_2026_11/vnp46a3_inputpointer_daily_inputs_v2.csv",
+        "data/readiness/project_closure_2026_11/vnp46a3_inputpointer_event_overlap_summary_v2.json",
+        "data/readiness/project_closure_2026_11/vnp46a3_event_input_production_lineage_v2.json",
+        "data/readiness/project_closure_2026_11/vnp46a3_reprocessing_metadata_inventory_v1.json",
+        "data/readiness/project_closure_2026_11/vnp46a1_a2_cmr_event_metadata_v3.json",
+        "data/readiness/project_closure_2026_11/laads_v2_file_metadata_event_samples_v1.json",
+        "data/readiness/project_closure_2026_11/mcd19a2_pilot_2024_08_13_syria_governorates.csv",
+        "data/readiness/project_closure_2026_11/mcd19a2_pilot_2024_08_13_syria_orbit_governorates.csv",
+        "data/readiness/project_closure_2026_11/mcd19a2_pilot_2024_08_13_syria_summary.json",
+        "data/readiness/project_closure_2026_11/mcd19a2_pilot_2024_08_13_syria_governorates_v2.csv",
+        "data/readiness/project_closure_2026_11/mcd19a2_pilot_2024_08_13_syria_orbit_governorates_v2.csv",
+        "data/readiness/project_closure_2026_11/mcd19a2_pilot_2024_08_13_syria_summary_v2.json",
+        "data/readiness/project_closure_2026_11/mcd19a2_pilot_2024_08_13_syria_governorates_v3.csv",
+        "data/readiness/project_closure_2026_11/mcd19a2_pilot_2024_08_13_syria_orbit_governorates_v3.csv",
+        "data/readiness/project_closure_2026_11/mcd19a2_pilot_2024_08_13_syria_summary_v3.json",
+        "data/readiness/project_closure_2026_11/mcd19a2_aod_range_discrepancy_diagnostic.json",
+        "data/readiness/project_closure_2026_11/mcd19a2_aod_range_discrepancy_diagnostic_initial_superseded.json",
+        "data/readiness/project_closure_2026_11/mcd19a2_pilot_2024_08_13_syria_rollup_validation.json",
+        "data/readiness/project_closure_2026_11/merra2_monthly_aerosol_pilot_access.json",
+        "data/readiness/project_closure_2026_11/mod10a1_snow_pilot_2024_02_13_syria_governorates.csv",
+        "data/readiness/project_closure_2026_11/mod10a1_snow_pilot_2024_02_13_syria_summary.json",
+        "data/readiness/project_closure_2026_11/mod10a1_snow_pilot_2024_02_13_code_histogram.json",
+        "data/readiness/project_closure_2026_11/mod10cm_snow_pilot_2024_02_syria_governorates.csv",
+        "data/readiness/project_closure_2026_11/mod10cm_snow_pilot_2024_02_syria_summary.json",
+        "data/readiness/project_closure_2026_11/mod10cm_monthly_series_acquisition.json",
+        "data/readiness/project_closure_2026_11/mod10cm_snow_2023_01_2025_05_governorates.csv",
+        "data/readiness/project_closure_2026_11/mod10cm_snow_2023_01_2025_05_monthly_summary.csv",
+        "data/readiness/project_closure_2026_11/mod10cm_snow_2023_01_2025_05_summary.json",
+        "data/readiness/project_closure_2026_11/mod10cm_vnp46a3_snow_crossproduct_2023_01_2025_05.csv",
+        "data/readiness/project_closure_2026_11/mod10cm_vnp46a3_snow_crossproduct_2023_01_2025_05_summary.json",
+        "data/readiness/project_closure_2026_11/landwater_class5_semantics_validation.json",
+        "data/readiness/project_closure_2026_11/landwater_class5_by_governorate_29_months.csv",
+        "data/raw/snow/mod10a1_pilot/MOD10A1.A2024044.h20v05.061.2024046034144.hdf",
+        "data/raw/snow/mod10a1_pilot/MOD10A1.A2024044.h20v05.061.2024046034144.hdf.metadata.json",
+        "data/raw/snow/mod10a1_pilot/MOD10A1.A2024044.h21v05.061.2024046034145.hdf",
+        "data/raw/snow/mod10a1_pilot/MOD10A1.A2024044.h21v05.061.2024046034145.hdf.metadata.json",
+        "data/raw/snow/mod10cm_pilot/MOD10CM.A2024032.061.2024066092140.hdf",
+        "data/raw/snow/mod10cm_pilot/MOD10CM.A2024032.061.2024066092140.hdf.metadata.json",
+        "data/raw/snow/mod10cm_monthly_2023_2025/series_manifest.json",
+        "data/raw/aerosol/mcd19a2_pilot/MCD19A2.A2024226.h20v05.061.2024228042739.hdf",
+        "data/raw/aerosol/mcd19a2_pilot/MCD19A2.A2024226.h20v05.061.2024228042739.metadata.json",
+        "data/raw/aerosol/mcd19a2_pilot/MCD19A2.A2024226.h21v05.061.2024228045202.hdf",
+        "data/raw/aerosol/mcd19a2_pilot/MCD19A2.A2024226.h21v05.061.2024228045202.metadata.json",
+        "data/readiness/project_closure_2026_11/corrected_monthly_reports/manifest.json",
+        "data/processed/release_candidate_2026_11/README.md",
+        "data/processed/release_candidate_2026_11/schema_registry.json",
+        "data/processed/release_candidate_2026_11/governorate_metrics_harmonized.csv",
+        "data/processed/release_candidate_2026_11/governorate_quality_harmonized.csv",
+        "data/processed/release_candidate_2026_11/governorate_land_water_harmonized.csv",
+        "data/processed/release_candidate_2026_11/national_metrics_harmonized.csv",
+        "data/processed/release_candidate_2026_11/national_quality_harmonized.csv",
+        "data/processed/release_candidate_2026_11/national_land_water_harmonized.csv",
+        "data/processed/release_candidate_2026_11/schema_harmonization_validation.csv",
+        "data/processed/release_candidate_2026_11/schema_harmonization_validation.json",
+        "data/processed/release_candidate_2026_11/national_raw_summary_29_months.csv",
+        "data/processed/release_candidate_2026_11/national_raw_summary_29_months_metadata.json",
+        "data/processed/release_candidate_2026_11/national_temporal_diagnostics_29_months.csv",
+        "data/processed/release_candidate_2026_11/governorate_temporal_diagnostics_406_rows.csv",
+        "data/processed/release_candidate_2026_11/temporal_diagnostics_summary.json",
+        "data/processed/release_candidate_2026_11/pip_threshold_sensitivity_governorate_3654_rows.csv",
+        "data/processed/release_candidate_2026_11/pip_threshold_sensitivity_national_261_rows.csv",
+        "data/processed/release_candidate_2026_11/pip_threshold_sensitivity_metadata.json",
+        "data/processed/release_candidate_2026_11/radiance_raw_value_domain_audit.csv",
+        "data/readiness/project_closure_2026_11/closure_findings_documentation_coverage.md",
+        "data/readiness/project_closure_2026_11/closure_status.json",
+        "data/readiness/project_closure_2026_11/monthly_output_reconciliation_report.md",
+        "data/readiness/project_closure_2026_11/critical_finding_metric_population_drift.md",
+        "data/readiness/project_closure_2026_11/full_raw_to_output_audit_report.md",
+        "data/readiness/project_closure_2026_11/source_code_corrections_log.md",
+        "data/readiness/project_closure_2026_11/source_backups_20261125_072104/backup_manifest.json",
+        "data/readiness/project_closure_2026_11/test_indicators_semantics.py.before_qa_num_and_snow_fix",
+        "docs/release_candidate_2026_11/README.md",
+        "docs/release_candidate_2026_11/METHODOLOGY.md",
+        "docs/release_candidate_2026_11/DATA_QUALITY.md",
+        "docs/release_candidate_2026_11/REPRODUCIBILITY.md",
+        "docs/release_candidate_2026_11/PROJECT_ROADMAP.md",
+    ]:
+        add(rel)
+    for p in (
+        ROOT / "data/readiness/project_closure_2026_11/source_backups_20261125_072104"
+    ).glob("*.py"):
+        add(str(p.relative_to(ROOT)))
+    for backup_dir in (
+        ROOT
+        / "data/readiness/project_closure_2026_11/schema_harmonization_pre_dedup_20261125",
+        ROOT
+        / "data/readiness/project_closure_2026_11/num_zero_semantics_pre_fix_20261125",
+    ):
+        for p in backup_dir.glob("*"):
+            if p.is_file():
+                add(str(p.relative_to(ROOT)))
+    for p in (
+        ROOT / "data/readiness/project_closure_2026_11/corrected_monthly_reports"
+    ).rglob("*"):
+        if p.is_file():
+            add(str(p.relative_to(ROOT)))
+    items = []
+    for rel in sorted(files):
+        p = ROOT / rel
+        b = p.read_bytes()
+        items.append(
+            {"path": rel, "size_bytes": len(b), "sha256": hashlib.sha256(b).hexdigest()}
+        )
+    out = {
+        "manifest_type": "project_closure_release_candidate_artifact_manifest",
+        "created_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        "file_count": len(items),
+        "files": items,
+        "note": "Covers changed monthly processing source, tests, closure audit scripts, audit outputs, backups, release-candidate documentation, root README, selected raw HDF4 pilot samples and the MOD10CM monthly series manifest. The series manifest carries SHA-256 hashes for all 29 MOD10CM raw granules. Does not claim to be a full-project data manifest. Raw VNP46A3 HDF5 and historical production outputs are intentionally excluded and were not modified.",
+    }
+    dest = (
+        ROOT / "data/readiness/project_closure_2026_11/closure_artifacts_manifest.json"
+    )
+    dest.write_text(json.dumps(out, indent=2), encoding="utf-8")
+    print("manifest entries", len(items), "bytes", dest.stat().st_size)
+
+
+if __name__ == "__main__":
+    main()

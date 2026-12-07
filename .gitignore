@@ -1,0 +1,66 @@
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+
+# Large/local data and generated outputs (not published to GitHub)
+/data/
+/outputs/
+/scratch/
+
+# Python environments, caches, and compiled artifacts
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+*.py[cod]
+*$py.class
+
+# Local logs, backups, temporary and partial files
+*.log
+*.bak
+*.bak.*
+*.tmp
+*.temp
+*.partial
+*.part
+*.download
+/README.*.md
+
+# Common local databases and geospatial / scientific binary data
+*.sqlite
+*.sqlite3
+*.db
+*.gpkg
+*.h5
+*.hdf5
+*.nc
+*.nc4
+*.tif
+*.tiff
+*.parquet
+*.feather
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Historical documentation snapshots and pre-change copies
+*pre_*.md
+*pre_v*.md
+*pre-v*.md
+
+
+# Local one-off audit and lint snapshots
+/e741.json
+/e741_context.txt
+/preflight_4c_4_snapshot.json
+/pytest_continue_log.txt
+/ruff_*.json
+/ruff_remaining_triage.txt
+
