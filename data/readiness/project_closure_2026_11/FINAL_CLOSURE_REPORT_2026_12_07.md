@@ -12,7 +12,7 @@ The project has passed the recorded software, artifact-integrity, and reproducib
 
 - Latest recorded full repository test run before this report: **942 passed, 0 failed, 0 errors, 16 warnings** in 143.64 seconds; Ruff and Ruff format checks passed. This report is documentation-only; the full suite is not claimed to have been rerun after it.
 - Latest focused closure-sync suite: **13 passed, 0 failed, 0 errors**.
-- Active parent artifact manifest: v395, **4,708/4,708** entries SHA-256 verified, zero bad hashes; its sidecar and closure-status pointers were verified before this report.
+- At report preparation, the active parent artifact manifest was v395 (**4,708/4,708** entries SHA-256 verified, zero bad hashes); its sidecar and closure-status pointers were verified before this report. A subsequent local-only closure checkpoint produced v396 (**4,713/4,713** entries verified; SHA-256 `1906e1416df2365e6cc4ad4accbee30387560ee2f30998e2f9b0fd8b28b1b3bb`). The v396 manifest and `closure_status.json` are intentionally excluded from the public GitHub repository; they remain in the private local evidence copy.
 - Production/raw scientific outputs were not modified by the closure checkpoint; no scientific correction was applied.
 
 ## Scientific findings and release decisions
@@ -45,7 +45,7 @@ The MCD19A2 screen covers 116 sampled 8-day periods and 232 granules; strict cle
 | Gate | Disposition | Release treatment |
 |---|---|---|
 | Software tests, lint, formatting | Passed at recorded checkpoint | Accept within recorded scope |
-| Artifact hashes and manifest v395 | Passed before this report | Superseded by v396 manifest after publication |
+| Artifact hashes and manifest v395 | Passed before this report | Superseded by local-only v396 after report preparation; v396 registry is not published in this repository |
 | Platform bias attribution/calibration | Open | Report measured difference; no correction |
 | PGE556 exact build suffix/LUT | Unconfirmed | Explicit provenance caveat |
 | Snow residual validation | Open | No snow mask/correction |
