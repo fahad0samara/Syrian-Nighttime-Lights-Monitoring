@@ -977,3 +977,7 @@ To obtain the tracked source and documentation:
 ```powershell
 git clone https://github.com/fahad0samara/Syrian-Nighttime-Lights-Monitoring.git
 ```
+
+## Testing from a public clone
+
+See [docs/PUBLIC_CLONE_TESTING.md](docs/PUBLIC_CLONE_TESTING.md) for the public-clone test scope, reproducible commands, and interpretation of evidence-dependent failures.
