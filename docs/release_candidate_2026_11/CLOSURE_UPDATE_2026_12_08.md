@@ -1,4 +1,4 @@
-﻿# Closure update - 8 December 2026
+# Closure update - 8 December 2026
 
 ## Release disposition
 
@@ -22,7 +22,9 @@ Snow exposure is associated with more negative residuals in many comparable spat
 
 ## Verification
 
-The latest recorded full repository test run completed with 947 passed, 0 failed, 0 errors, and 16 warnings. Repository-wide Ruff remains non-clean (195 lint findings; 45 files require formatting). The current local closure manifest and its evidence inventory are maintained separately in the private working copy and are not included in this public update.
+The latest recorded full repository test run completed with 947 passed, 0 failed, 0 errors, and 16 warnings. A subsequent focused scientific-gate batch completed with 66 passed, 0 failed, and 2 dependency deprecation warnings. The focused batch covered platform-bias decomposition, monthly metadata crosswalk, calibration/LUT provenance, snow and dust evidence disposition, and scientific-gate consistency/integrity. Repository-wide Ruff remains non-clean (195 lint findings; 45 files require formatting). The current local closure manifest and its evidence inventory are maintained separately in the private working copy and are not included in this public update.
+
+The current gate-by-gate scientific determinations and exact-Syria denominator/statistics are recorded in [the 8 December scientific gate decision](SCIENTIFIC_GATE_DECISION_2026_12_08.md). That decision supersedes earlier summaries only where explicitly updated; historical audit records remain unchanged.
 
 ## Publication boundary
 
