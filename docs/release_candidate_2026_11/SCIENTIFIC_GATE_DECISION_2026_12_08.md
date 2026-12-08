@@ -1,4 +1,4 @@
-# Scientific release-gate decision ? 8 December 2026
+# Scientific release-gate decision — 8 December 2026
 
 **Release determination: PARTIALLY_COMPLETE.** New direct monthly metadata, exact-Syria residual statistics and a formal PIP threshold policy decision have been reconciled. The remaining scientific gates are bounded and explicitly documented; they are not silently marked complete.
 
@@ -31,7 +31,7 @@ The daily NOAA-20 upstream SDR crosswalk reconciles 52/52 unique DNB InputPointe
 
 ## PIP threshold decision
 
-No single threshold is designated. The nine thresholds (0.1, 0.25, 0.5, 1, 1.5, 2, 3, 5 and 10 nW/cm?/sr) remain descriptive sensitivity scenarios. The reported percentage is a share of valid raster pixels, not a land-area, built-up, population or physical lit-area share. SY01's 652-pixel footprint remains a small-denominator caveat.
+No single threshold is designated. The nine thresholds (0.1, 0.25, 0.5, 1, 1.5, 2, 3, 5 and 10 nW/cm²/sr) remain descriptive sensitivity scenarios. The reported percentage is a share of valid raster pixels, not a land-area, built-up, population or physical lit-area share. SY01's 652-pixel footprint remains a small-denominator caveat.
 
 ## Snow and dust decisions
 
