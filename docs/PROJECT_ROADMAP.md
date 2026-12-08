@@ -1,7 +1,7 @@
 # Project Implementation Roadmap (Phase 1.2 Revision)
 ## Syrian Nighttime Lights Monitoring System
 
-> **Historical initial plan — superseded for current status.** This roadmap contains planned phases and targets that were not all implemented. Use `docs/release_candidate_2026_11/PROJECT_ROADMAP.md` and `data/readiness/project_closure_2026_11/closure_status.json` as the authoritative current status. In particular, the local archive is 29 months (January 2023–May 2025), not a complete 2012–present series.
+> **Historical initial plan — superseded for current status.** This roadmap contains planned phases and targets that were not all implemented. Use `docs/release_candidate_2026_11/PROJECT_ROADMAP.md` and `data/readiness/project_closure_2026_11/FINAL_CLOSURE_REPORT_2026_12_07.md` for the published current status. The machine-readable `closure_status.json` and full artifact manifest are retained only in the private local evidence copy and are not part of this public repository. The local archive is 29 months (January 2023—May 2025), not a complete 2012—present series.
 
 This document outlines the phased development roadmap, milestone gates, technical deliverables, and risk mitigation strategy for building the Syrian Nighttime Lights Monitoring System.
 

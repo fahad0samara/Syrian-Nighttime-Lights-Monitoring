@@ -7,8 +7,8 @@
 - **Snow:** Daily event residual stratification does not support a stable, generalizable snow correction. Decision: DO_NOT_APPLY_SNOW_CORRECTION. Snow residual contamination remains unvalidated independently.
 - **Dust:** MAIAC, MERRA-2 event-specific reanalysis and nearby AERONET observations support 7 April 2025 as a candidate regional dust/coarse-aerosol episode. MERRA-2 is model reanalysis and AERONET is outside Syria; neither establishes causality for the VIIRS platform bias. Systematic dust-residual validation remains open.
 - **Production integrity:** No raw or production outputs were modified and no radiance correction factor was applied.
-- **Verification:** Latest full repository suite before this documentation-only checkpoint: 942 passed, 0 failed, 0 errors, 16 warnings (143.64 s); Ruff and format checks passed. Latest focused closure-sync suite: 13 passed. This checkpoint does not claim a new full-suite run.
-- **Manifest lineage:** v389 (4,675 entries) is the prior verified checkpoint; v390 records the authoritative closure addendum; v391 records the synchronized current-status section, test repair and backups.
+- **Verification (complete local workspace, 7 December 2026):** latest full repository suite: 944 passed, 0 failed, 0 errors, 16 warnings in 129.24 seconds. Latest focused closure-pointer/SOP suite: 10 passed. A separate broader closure-sync regression suite passed 15 tests, covering current closure documentation and manifest pointers, reproducibility SOP authority, the 116-period MCD19A2 dust screen/event concentration, and the MERRA-2 event cross-check; the scopes are distinct. Repository-wide Ruff remains non-clean in the local workspace (195 lint findings; 45 files require formatting); do not describe the repository-wide lint/format checks as passing.
+- **Manifest lineage and publication boundary:** the latest private local closure checkpoint is v405 (4,766/4,766 entries SHA-256 verified; zero mismatches; sidecar valid). The manifest and `closure_status.json` remain in the private local evidence copy and are intentionally not published in this repository. The public repository publishes the qualified closure report and reproducibility guidance, not the private registry or its full local evidence inventory.
 
 ## Release disposition
 
@@ -36,7 +36,7 @@ A geospatial research and data-processing project for monthly nighttime-light an
 
 ### 7 December 2026 closure checkpoint
 
-- Full repository suite: **942 passed, 0 failed, 0 errors**, 16 warnings in 143.64 seconds. The focused snow-residual/source-inventory suite passed **17/17**; Ruff and format checks passed.
+- Full repository suite in the complete local workspace: **944 passed, 0 failed, 0 errors**, 16 warnings in 129.24 seconds. The focused closure-pointer/SOP suite passed **10/10**. Repository-wide Ruff remains non-clean locally (195 lint findings; 45 files require formatting).
 - Daily VIIRS snow-event residual analysis: three event slices (9 February 2024, 8 February 2025 pre-validity boundary, and late-validity-day sensitivity), 29 input artifacts and 123,302 cell-level IMS residual records. Unadjusted A1 snow-minus-clear cell residuals are negative in all three slices, but the contrast changes after baseline-radiance stratification: 5/5 brightness bins are positive in each pre-boundary event; the late 2025 sensitivity has 3 positive and 2 negative bins, with 4/5 confidence intervals crossing zero. A2 contrasts are inconsistent. A snow-specific platform effect is not established; no snow correction was applied.
 - The refreshed read-only source inventory records **3,010 raster files** across the scanned roots, including 6 VJ146A1, 6 VJ146A2, 16 VNP46A1 and 8 VNP46A2 granules. The inventory is a bounded local-file scan, not ground truth or proof that no other external reference exists.
 - Evidence: data/readiness/project_closure_2026_11/viirs_daily_snow_event_pixel_residual_2024_2025_20261206_v4/ and data/readiness/project_closure_2026_11/independent_validation_source_inventory_2026_12_06_v1/. Reproduction scripts and focused tests are recorded in the evidence directories.
@@ -66,7 +66,7 @@ A geospatial research and data-processing project for monthly nighttime-light an
 - VNP46A1/A2 CMR event metadata output guard (6 December 2026): `scripts/audit_vnp46a1_a2_cmr_event_metadata_v3.py` retains its pre-network existing-output refusal and now creates the final report exclusively (`x`) to close the check/write race. Regression test 1/1 passed; no CMR request was made. Evidence: `data/readiness/project_closure_2026_11/vnp46a1_a2_cmr_event_metadata_overwrite_guard_2026_12_06/`.
 - VNP46 L1B LUT lineage output guard (6 December 2026): `scripts/audit_vnp46_lut_lineage_2024.py` now refuses if either existing JSON/CSV report is present before any HDF5 read and uses exclusive creation for both outputs. Existing reports preserved; regression tests 2/2 passed. Evidence: `data/readiness/project_closure_2026_11/vnp46_lut_lineage_output_overwrite_guard_2026_12_06/`.
 - Phase 4C.4 preflight snapshot overwrite guard (5 December 2026): `scripts/preflight_4c_4.py` now refuses an existing `preflight_4c_4_snapshot.json` before any disk/source checks and creates new snapshots exclusively. The existing snapshot was preserved; regression test 1/1 passed. Full suite: **787 passed, 0 failed, 0 errors** in 115.94 seconds. Evidence: `data/readiness/project_closure_2026_11/preflight_snapshot_overwrite_guard_2026_12_05/`.
-- Current closure artifact manifest: data/readiness/project_closure_2026_11/closure_artifacts_manifest_2026_12_07_v396.json - 4713/4713 entries verified; SHA-256 sidecar valid. Historical v389/v390 manifests are preserved and superseded.
+- Private local closure registry (not published): `closure_artifacts_manifest_2026_12_07_v396.json` contains 4,713/4,713 verified entries and has a valid SHA-256 sidecar. The manifest and `closure_status.json` remain in the local evidence copy; the public repository intentionally omits them. Historical v389/v390 manifests are superseded.
 - SYNOP snow/ice semantics reconciliation: the three retained Syria station telegrams use WMO E-prime 0, meaning ground predominantly covered by ice, not snow. Their 4E-prime sss values are snow depth or ice thickness (39/39/87 cm); the separate ISD AJ1 fields report condition code 3 (Trace) with positive depths and QC=1, an internal contradiction. GSOD values are derivative/related, not independent confirmation. These records are not accepted as snow ground truth; the independent snow-validation gate remains open.
 - Local daily L1B provenance coverage: ten sampled VNP46A1 daily granules contain 28 VNP02DNB InputPointer references; eight references match five local L1B granules and 20 referenced L1B files are unavailable. This is 28.57% coverage only within the selected daily sample, while the five unique L1B granules represent 5/196 (2.55%) of the broader event-window daily references. Daily VNP46A1 PGE versions are 2.0.14 (six granules) and 2.0.13 (four); sampled VNP46A2 PGE is 2.0.5. This does not close LUT provenance.
 - LUT-window monthly impact: five months, ten SNPP VNP46A3 granules, both Syria tiles; all 15 August-October Snow-Free reconciliations pass. Snow-Free QA0 remains above 99.96%; Snow-Covered QA2 is predominantly gap-filled (98.74%-99.93%) and has only 1/954/72 common QA0 land pixels with Snow-Free in August/September/October. August mean radiance rises 67.5% alongside a 70.5% rise in mean observation count, so the change is not attributable to LUT from this evidence. No correction or production change; pixel-impact gate remains open.
@@ -369,7 +369,7 @@ All foundational research, mathematical definitions, data audits, and roadmaps a
 - [ ] Confirm successor-product availability and cross-calibration after NOAA's final Suomi-NPP data-delivery cessation at 2026-11-02 15:40 UTC.
 - [ ] Review external Power BI/PDF deliverables if supplied; none were located in the bounded local scan.
 
-See `docs/release_candidate_2026_11/PROJECT_ROADMAP.md`, `docs/release_candidate_2026_11/DATA_QUALITY.md`, and `data/readiness/project_closure_2026_11/closure_status.json` for the authoritative closure record.
+See `docs/release_candidate_2026_11/PROJECT_ROADMAP.md` and `data/readiness/project_closure_2026_11/FINAL_CLOSURE_REPORT_2026_12_07.md` for the published closure record. The machine-readable `closure_status.json` is private local evidence and is not included in this repository.
 
 ---
 
@@ -891,7 +891,7 @@ Additional raw Hama SYNOP on 19 November 2023 00Z also contains 40039 (39 cm) in
 - Recomputed 60 AOD/radiance/quality associations from the existing 406 monthly governorate rows; 35 comparisons cover all 29 months and 25 have restricted temporal coverage.
 - Mean AOD047/AOD055 vs mean radiance: pooled Spearman +0.052/+0.060; after additive month/governorate rank residualization +0.048/+0.047 (n=406). Against p99 radiance, adjusted associations are +0.003/+0.002. This does not support a simple AOD-to-radiance relationship.
 - Coverage is not uniform: positive-radiance share 23 months; zero-radiance percentage 22 months; q0 7 months; PIP>1 only 2 months. Restricted comparisons are explicitly labelled and must not be described as full-period.
-- MAIAC AOD/aerosol model is not mineral-dust ground truth; four dates/month are a systematic sample; no nighttime VIIRS residual test or production correction. Dust gate remains OPEN. MERRA-2 download is still blocked by explicit NASA EULA acceptance (403); no terms accepted and no data downloaded.
+- MAIAC AOD/aerosol model is not mineral-dust ground truth; four dates/month are a systematic sample; no nighttime VIIRS residual test or production correction. Dust gate remains OPEN. **Historical status superseded on 7 December 2026:** one event-specific MERRA-2 daily granule (2025-04-07) was queried through authenticated Earthdata Cloud DAP4 for three Syria-bounded variables; this does not mean the monthly aerosol series or CAMS EAC4 archive was acquired. See the 7 December closure checkpoint below.
 - Full suite after this audit: 804 passed, 0 failed, 0 errors (15 warnings). Evidence: `data/readiness/project_closure_2026_11/aod_viirs_association_reanalysis_2026_12_06/`.
 
 ## Regional AERONET daily overlap follow-up ? 6 December 2026
@@ -977,3 +977,7 @@ To obtain the tracked source and documentation:
 ```powershell
 git clone https://github.com/fahad0samara/Syrian-Nighttime-Lights-Monitoring.git
 ```
+
+## Testing from a public clone
+
+See [docs/PUBLIC_CLONE_TESTING.md](docs/PUBLIC_CLONE_TESTING.md) for the public-clone test scope, reproducible commands, and interpretation of evidence-dependent failures.

@@ -10,9 +10,10 @@ The project has passed the recorded software, artifact-integrity, and reproducib
 
 ## Verified technical state
 
-- Latest recorded full repository test run before this report: **942 passed, 0 failed, 0 errors, 16 warnings** in 143.64 seconds; Ruff and Ruff format checks passed. This report is documentation-only; the full suite is not claimed to have been rerun after it.
-- Latest focused closure-sync suite: **13 passed, 0 failed, 0 errors**.
-- Active parent artifact manifest: v395, **4,708/4,708** entries SHA-256 verified, zero bad hashes; its sidecar and closure-status pointers were verified before this report.
+- Latest recorded full repository test run in the complete local workspace after the v403 manifest-pointer repair: **944 passed, 0 failed, 0 errors, 16 warnings** in 129.24 seconds. Repository-wide Ruff remains non-clean locally: 195 lint findings and 45 files require formatting.
+- Latest focused closure-pointer/SOP suite after v404 publication: **10 passed, 0 failed, 0 errors**.
+- A separate broader closure-sync regression suite after v404 documentation reconciliation: **15 passed, 0 failed, 0 errors**; it covers closure docs/pointers, SOP authority, the 116-period MCD19A2 dust screen/event concentration, and the MERRA-2 event cross-check.
+- Latest private local closure artifact manifest: **v405 (4,766/4,766 entries SHA-256 verified; zero bad hashes; valid sidecar)**. Its SHA-256 is `b72ce656acca28801eb98fde4b7c1b1cbb444d63adf8f157f29b7005a5f0ca36`. The v405 manifest and `closure_status.json` are intentionally excluded from the public GitHub repository; they remain in the private local evidence copy.
 - Production/raw scientific outputs were not modified by the closure checkpoint; no scientific correction was applied.
 
 ## Scientific findings and release decisions
@@ -45,7 +46,7 @@ The MCD19A2 screen covers 116 sampled 8-day periods and 232 granules; strict cle
 | Gate | Disposition | Release treatment |
 |---|---|---|
 | Software tests, lint, formatting | Passed at recorded checkpoint | Accept within recorded scope |
-| Artifact hashes and manifest v395 | Passed before this report | Superseded by v396 manifest after publication |
+| Artifact hashes and manifest v405 | 4,766/4,766 SHA-256 verified locally; sidecar and status pointers valid | Private local registry; not published in this repository |
 | Platform bias attribution/calibration | Open | Report measured difference; no correction |
 | PGE556 exact build suffix/LUT | Unconfirmed | Explicit provenance caveat |
 | Snow residual validation | Open | No snow mask/correction |

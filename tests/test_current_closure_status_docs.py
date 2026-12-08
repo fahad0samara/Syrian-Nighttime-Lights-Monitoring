@@ -2,11 +2,22 @@ import hashlib
 import json
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "data" / "readiness" / "project_closure_2026_11"
 
 
+def _require_local_closure_evidence(*paths: Path) -> None:
+    missing = [str(path.relative_to(ROOT)) for path in paths if not path.is_file()]
+    if missing:
+        pytest.skip(
+            "private local closure evidence is not published: " + ", ".join(missing)
+        )
+
+
 def test_readme_and_release_roadmap_show_current_authoritative_status():
+    _require_local_closure_evidence(BASE / "closure_status.json")
     status = json.loads((BASE / "closure_status.json").read_text(encoding="utf-8"))
     assert status["release_status"] == "PARTIALLY_COMPLETE"
     validation = status["validation"]
@@ -66,6 +77,7 @@ def test_release_roadmap_marks_old_disk_space_checkpoint_as_superseded():
 
 
 def test_legacy_script_import_safety_is_documented():
+    _require_local_closure_evidence(BASE / "closure_status.json")
     status = json.loads((BASE / "closure_status.json").read_text(encoding="utf-8"))
     audit = status["validation"]["legacy_script_import_safety"]
     assert audit["scripts_reviewed"] == audit["scripts_fixed"] == 20
@@ -74,6 +86,7 @@ def test_legacy_script_import_safety_is_documented():
 
 
 def test_monthly_overwrite_guard_repair_is_documented():
+    _require_local_closure_evidence(BASE / "closure_status.json")
     status = json.loads((BASE / "closure_status.json").read_text(encoding="utf-8"))
     audit = status["validation"]["phase4d_monthly_overwrite_guard"]
     assert audit["scripts_repaired"] == 18
@@ -83,6 +96,7 @@ def test_monthly_overwrite_guard_repair_is_documented():
 
 
 def test_execution_log_overwrite_guard_audit_is_documented():
+    _require_local_closure_evidence(BASE / "closure_status.json")
     status = json.loads((BASE / "closure_status.json").read_text(encoding="utf-8"))
     audit = status["validation"]["phase4d_monthly_overwrite_guard"]
     assert audit["scripts_repaired"] == 18
@@ -91,22 +105,30 @@ def test_execution_log_overwrite_guard_audit_is_documented():
     assert audit["production_outputs_modified"] is False
 
 
-
 def test_authoritative_release_checkpoint_supersedes_stale_platform_state():
-    status = json.loads((ROOT / 'data/readiness/project_closure_2026_11/closure_status.json').read_text(encoding='utf-8'))
-    current = status['authoritative_release_checkpoint_2026_12_07']
-    assert current['status'] == 'PARTIALLY_COMPLETE'
-    assert current['supersedes_historical_no_overlap_claims'] is True
-    assert current['platform_comparison']['months'] == 29
-    assert current['platform_comparison']['valid_paired_pixels'] > 66000000
-    assert current['pge556_build_suffix'].startswith('UNRESOLVED')
-    assert current['snow_disposition'].startswith('DO_NOT_APPLY_SNOW_CORRECTION')
-    assert current['production_data_modified'] is False
-    assert current['correction_applied'] is False
+    _require_local_closure_evidence(BASE / "closure_status.json")
+    status = json.loads(
+        (ROOT / "data/readiness/project_closure_2026_11/closure_status.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    current = status["authoritative_release_checkpoint_2026_12_07"]
+    assert current["status"] == "PARTIALLY_COMPLETE"
+    assert current["supersedes_historical_no_overlap_claims"] is True
+    assert current["platform_comparison"]["months"] == 29
+    assert current["platform_comparison"]["valid_paired_pixels"] > 66000000
+    assert current["pge556_build_suffix"].startswith("UNRESOLVED")
+    assert current["snow_disposition"].startswith("DO_NOT_APPLY_SNOW_CORRECTION")
+    assert current["production_data_modified"] is False
+    assert current["correction_applied"] is False
 
 
 def test_authoritative_checkpoint_is_documented_in_current_release_docs():
-    for relative in ['README.md', 'docs/release_candidate_2026_11/PROJECT_ROADMAP.md', 'docs/release_candidate_2026_11/REPRODUCIBILITY.md']:
-        content = (ROOT / relative).read_text(encoding='utf-8')
-        assert 'Authoritative closure checkpoint — 7 December 2026' in content
-        assert 'Earlier no-overlap / no-NOAA-20 statements' in content
+    for relative in [
+        "README.md",
+        "docs/release_candidate_2026_11/PROJECT_ROADMAP.md",
+        "docs/release_candidate_2026_11/REPRODUCIBILITY.md",
+    ]:
+        content = (ROOT / relative).read_text(encoding="utf-8")
+        assert "Authoritative closure checkpoint — 7 December 2026" in content
+        assert "Earlier no-overlap / no-NOAA-20 statements" in content

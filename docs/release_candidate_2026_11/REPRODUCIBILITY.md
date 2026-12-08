@@ -7,8 +7,8 @@
 - **Snow:** Daily event residual stratification does not support a stable, generalizable snow correction. Decision: DO_NOT_APPLY_SNOW_CORRECTION. Snow residual contamination remains unvalidated independently.
 - **Dust:** MAIAC, MERRA-2 event-specific reanalysis and nearby AERONET observations support 7 April 2025 as a candidate regional dust/coarse-aerosol episode. MERRA-2 is model reanalysis and AERONET is outside Syria; neither establishes causality for the VIIRS platform bias. Systematic dust-residual validation remains open.
 - **Production integrity:** No raw or production outputs were modified and no radiance correction factor was applied.
-- **Verification:** Latest full repository suite before this documentation-only checkpoint: 942 passed, 0 failed, 0 errors, 16 warnings (143.64 s); Ruff and format checks passed. Latest focused closure-sync suite: 13 passed. This checkpoint does not claim a new full-suite run.
-- **Manifest before this checkpoint:** v389, 4,675/4,675 entries SHA-256 verified; v390 records this checkpoint and its backups.
+- **Verification (complete local workspace, 7 December 2026):** latest full repository suite: 944 passed, 0 failed, 0 errors, 16 warnings in 129.24 seconds. Latest focused closure-pointer/SOP suite: 10 passed. A separate broader closure-sync regression suite passed 15 tests, covering current closure documentation and manifest pointers, reproducibility SOP authority, the 116-period MCD19A2 dust screen/event concentration, and the MERRA-2 event cross-check; the scopes are distinct. Repository-wide Ruff remains non-clean in the local workspace (195 lint findings; 45 files require formatting); do not describe the repository-wide lint/format checks as passing.
+- **Manifest lineage and publication boundary:** private local v405 (4,766/4,766 entries SHA-256 verified; zero mismatches; sidecar valid). The manifest and closure_status.json are intentionally excluded from this public source repository and retained only in the complete local evidence workspace.
 
 ## Release disposition
 

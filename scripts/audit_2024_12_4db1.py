@@ -37,8 +37,16 @@ WORKSPACE = r"."
 TARGET_DIR = os.path.join(WORKSPACE, "data", "readiness", "2024_12", "phase_4db_1")
 RAW_DIR = os.path.join(WORKSPACE, "data", "raw", "rasters")
 
-BRAIN_DIR = (
-    r"C:\Users\fahad\.gemini\antigravity\brain\a1be6082-b98e-4ceb-95d2-480a183bc795"
+BRAIN_DIR = os.path.join(
+    os.environ.get(
+        "NTL_BRAIN_ARTIFACT_DIR",
+        os.path.join(
+            os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            if os.path.basename(os.path.dirname(os.path.abspath(__file__))) == "release_candidate_2026_11"
+            else os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+            "outputs", "brain_artifacts",
+        ),
+    )
 )
 BRAIN_REPORT = os.path.join(BRAIN_DIR, "vnp46a3_phase_4db1_independent_audit_report.md")
 
@@ -1160,6 +1168,7 @@ Phase 4DB.1 independent audit is complete. In strict adherence to governance con
         f.write(report_md)
     log("Wrote phase_4db_1_independent_audit_report.md (PASS).")
 
+    os.makedirs(BRAIN_DIR, exist_ok=True)
     with open(BRAIN_REPORT, "w", encoding="utf-8") as f:
         f.write(report_md)
     log(f"Wrote brain artifact copy: {BRAIN_REPORT} (PASS).")

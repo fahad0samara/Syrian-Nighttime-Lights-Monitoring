@@ -2,12 +2,21 @@ import json
 import re
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "data" / "readiness" / "project_closure_2026_11"
 SOP = ROOT / "docs" / "release_candidate_2026_11" / "REPRODUCIBILITY.md"
 
 
 def test_reproducibility_sop_matches_authoritative_closure_checkpoint():
+    missing = [
+        str(path.relative_to(ROOT))
+        for path in (BASE / "closure_status.json",)
+        if not path.is_file()
+    ]
+    if missing:
+        pytest.skip("private/local evidence is not published: " + ", ".join(missing))
     status = json.loads((BASE / "closure_status.json").read_text(encoding="utf-8"))
     text = SOP.read_text(encoding="utf-8")
     current = text.split("## Current authoritative reproducibility checkpoint", 1)[

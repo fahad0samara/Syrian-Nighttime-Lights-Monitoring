@@ -566,7 +566,7 @@ def main():
         "",
         "## 2. Exact Provenance of Both Reported Sums",
         "",
-        "Tracing through [`scripts/audit_4e_1.py`](file:///C:/Users/fahad/OneDrive/Desktop/Syrian%20Nighttime%20Lights%20Monitoring/scripts/audit_4e_1.py):",
+        "Tracing through [`scripts/audit_4e_1.py`](scripts/audit_4e_1.py):",
         "",
         "### 2.1 The National Radiance Sum (`421,488.125000`)",
         "- **Code Location:** `scripts/audit_4e_1.py`, line 303: `nat_rad_sum = float(nat_val_rad.sum())`",

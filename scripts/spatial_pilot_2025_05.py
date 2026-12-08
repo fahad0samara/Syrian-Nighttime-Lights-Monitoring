@@ -52,7 +52,7 @@ Outputs generated:
    - phase_4dr_execution_log.txt
    - phase_4dr_sha256_manifest.txt
 3. Brain UI artifact:
-   C:\Users\fahad\.gemini\antigravity\brain\d0fb8ac1-4366-4c9a-8e8b-2762c56c5aa8\vnp46a3_phase_4dr_production_report.md
+   outputs\brain_artifacts\vnp46a3_phase_4dr_production_report.md
 """
 
 import os
@@ -79,8 +79,16 @@ EVIDENCE_DIR = os.path.join(WORKSPACE, "data", "readiness", "2025_05", "phase_4d
 RAW_DIR = os.path.join(WORKSPACE, "data", "raw", "rasters")
 ADM_GPKG = os.path.join(WORKSPACE, "data", "processed", "boundaries", "syria_adm.gpkg")
 
-BRAIN_ARTIFACT_DIR = (
-    r"C:\Users\fahad\.gemini\antigravity\brain\d0fb8ac1-4366-4c9a-8e8b-2762c56c5aa8"
+BRAIN_ARTIFACT_DIR = os.path.join(
+    os.environ.get(
+        "NTL_BRAIN_ARTIFACT_DIR",
+        os.path.join(
+            os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            if os.path.basename(os.path.dirname(os.path.abspath(__file__))) == "release_candidate_2026_11"
+            else os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+            "outputs", "brain_artifacts",
+        ),
+    )
 )
 BRAIN_ARTIFACT_PATH = os.path.join(
     BRAIN_ARTIFACT_DIR, "vnp46a3_phase_4dr_production_report.md"
@@ -2612,6 +2620,7 @@ All outputs in [`data/processed/spatial_pilot/2025_05/`](file:///{workspace_posi
     log("Wrote phase_4dr_production_report.md deliverable (PASS).")
 
     # Write byte-identical copy to brain artifacts directory
+    os.makedirs(BRAIN_ARTIFACT_DIR, exist_ok=True)
     with open(BRAIN_ARTIFACT_PATH, "w", encoding="utf-8") as f:
         f.write(prod_report_content)
     log(f"Wrote brain artifact copy to {BRAIN_ARTIFACT_PATH} (PASS).")

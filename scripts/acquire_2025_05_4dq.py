@@ -48,8 +48,16 @@ TARGET_DIR = os.path.join(WORKSPACE, "data", "readiness", "2025_05", "phase_4dq"
 RAW_DIR = os.path.join(WORKSPACE, "data", "raw", "rasters")
 PROCESSED_DIR = os.path.join(WORKSPACE, "data", "processed")
 ADM_GPKG = os.path.join(PROCESSED_DIR, "boundaries", "syria_adm.gpkg")
-BRAIN_DIR = (
-    r"C:\Users\fahad\.gemini\antigravity\brain\d0fb8ac1-4366-4c9a-8e8b-2762c56c5aa8"
+BRAIN_DIR = os.path.join(
+    os.environ.get(
+        "NTL_BRAIN_ARTIFACT_DIR",
+        os.path.join(
+            os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            if os.path.basename(os.path.dirname(os.path.abspath(__file__))) == "release_candidate_2026_11"
+            else os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+            "outputs", "brain_artifacts",
+        ),
+    )
 )
 
 HIST_4CM1_CSV = os.path.join(
@@ -971,7 +979,7 @@ The complete Phase 4DQ acquisition evidence package is stored in [`data/readines
 4. [`phase_4dq_historical_integrity.csv`](file:///./data/readiness/2025_05/phase_4dq/phase_4dq_historical_integrity.csv)
 5. [`phase_4dq_manifest.json`](file:///./data/readiness/2025_05/phase_4dq/phase_4dq_manifest.json)
 6. [`phase_4dq_sha256_manifest.txt`](file:///./data/readiness/2025_05/phase_4dq/phase_4dq_sha256_manifest.txt)
-*UI Artifact*: [`vnp46a3_phase_4dq_acquisition_report.md`](file:///C:/Users/fahad/.gemini/antigravity/brain/d0fb8ac1-4366-4c9a-8e8b-2762c56c5aa8/vnp46a3_phase_4dq_acquisition_report.md)
+*UI Artifact*: [`vnp46a3_phase_4dq_acquisition_report.md`](outputs/brain_artifacts/vnp46a3_phase_4dq_acquisition_report.md)
 
 ---
 
@@ -992,6 +1000,7 @@ The complete Phase 4DQ acquisition evidence package is stored in [`data/readines
     brain_artifact_path = os.path.join(
         BRAIN_DIR, "vnp46a3_phase_4dq_acquisition_report.md"
     )
+    os.makedirs(BRAIN_DIR, exist_ok=True)
     with open(brain_artifact_path, "w", encoding="utf-8") as f:
         f.write(report_content)
     log(f"Saved brain artifact {brain_artifact_path}")

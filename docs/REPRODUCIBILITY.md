@@ -7,6 +7,8 @@ This standard operating procedure (SOP) documents the verification and execution
 
 ---
 
+> **Historical document — not an executable guide for the current release.** The prerequisite list and Phase 2 steps below describe an earlier pilot. Some referenced scripts, paths, and acquisition gates are obsolete or superseded. For current verification, use `docs/release_candidate_2026_11/REPRODUCIBILITY.md`; do not run the legacy acquisition/processing commands as a current workflow.
+
 ## 1. Prerequisites & Environment Setup
 
 - **Python Version**: Python 3.10+ (tested on Python 3.13.2 64-bit on Windows).
@@ -56,13 +58,12 @@ python scripts/mountain_snow_validation.py
 
 ---
 
-### Step 4: Download 2023 Pilot Granules from NASA LAADS DAAC (Paused)
+### Step 4: Historical 2023 Pilot Acquisition Procedure — Superseded
 > [!IMPORTANT]
-> **Pre-Acquisition Gate Notice**: In accordance with user restrictions, satellite granule downloads are currently **paused awaiting user authorization**. The script supports resumable downloads and `.part` file staging, but will not initiate downloads without explicit authorization and credentials.
+> **Historical notice only:** the old user-authorization statement below does not describe the current acquisition state. Consult `docs/release_candidate_2026_11/REPRODUCIBILITY.md` and the authoritative closure report before any execution.
 
-When authorized:
+Historical example retained for context only (do not execute as the current workflow):
 ```bash
-# Pass token via command-line argument (never stored in codebase)
 python scripts/download_pilot_granules.py --token <AUTHORIZED_TOKEN>
 ```
 - **Integrity Safeguards in Script**:

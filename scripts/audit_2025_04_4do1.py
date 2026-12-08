@@ -39,8 +39,16 @@ WORKSPACE = r"."
 AUDIT_DIR = os.path.join(WORKSPACE, "data", "readiness", "2025_04", "phase_4do_1")
 RAW_DIR = os.path.join(WORKSPACE, "data", "raw", "rasters")
 
-BRAIN_ARTIFACT_DIR = (
-    r"C:\Users\fahad\.gemini\antigravity\brain\d0fb8ac1-4366-4c9a-8e8b-2762c56c5aa8"
+BRAIN_ARTIFACT_DIR = os.path.join(
+    os.environ.get(
+        "NTL_BRAIN_ARTIFACT_DIR",
+        os.path.join(
+            os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            if os.path.basename(os.path.dirname(os.path.abspath(__file__))) == "release_candidate_2026_11"
+            else os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+            "outputs", "brain_artifacts",
+        ),
+    )
 )
 BRAIN_ARTIFACT_PATH = os.path.join(
     BRAIN_ARTIFACT_DIR, "vnp46a3_phase_4do_1_independent_audit_report.md"
@@ -1802,6 +1810,7 @@ The April 2025 Phase 4DO production is technically verified, reproducible, mathe
     log("Wrote phase_4do_1_independent_audit_report.md deliverable (PASS).")
 
     # Write byte-identical copy to brain artifacts directory
+    os.makedirs(BRAIN_ARTIFACT_DIR, exist_ok=True)
     with open(BRAIN_ARTIFACT_PATH, "w", encoding="utf-8") as f:
         f.write(audit_report_content)
     log(f"Wrote brain artifact copy to {BRAIN_ARTIFACT_PATH} (PASS).")

@@ -1,17 +1,34 @@
-﻿import json
+import json
 from pathlib import Path
+
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "data/readiness/project_closure_2026_11"
 
 
 def test_mcd19a2_integrity_gate_matches_232_granule_evidence():
+    missing = [
+        str(path.relative_to(ROOT))
+        for path in (
+            BASE / "closure_status.json",
+            BASE / "mcd19a2_8day_sample_integrated_closure_audit_2026_12_05.json",
+            BASE / "mcd19a2_integrity_gate_logic_reconciliation_2026_12_05.json",
+        )
+        if not path.is_file()
+    ]
+    if missing:
+        pytest.skip("private/local evidence is not published: " + ", ".join(missing))
     status = json.loads((BASE / "closure_status.json").read_text(encoding="utf-8"))
     audit = json.loads(
-        (BASE / "mcd19a2_8day_sample_integrated_closure_audit_2026_12_05.json").read_text(encoding="utf-8")
+        (
+            BASE / "mcd19a2_8day_sample_integrated_closure_audit_2026_12_05.json"
+        ).read_text(encoding="utf-8")
     )
     report = json.loads(
-        (BASE / "mcd19a2_integrity_gate_logic_reconciliation_2026_12_05.json").read_text(encoding="utf-8")
+        (
+            BASE / "mcd19a2_integrity_gate_logic_reconciliation_2026_12_05.json"
+        ).read_text(encoding="utf-8")
     )
     integrity = audit["integrity_validation"]
     expected = (
@@ -33,11 +50,25 @@ def test_mcd19a2_integrity_gate_matches_232_granule_evidence():
 
 
 def test_mcd19a2_dust_science_gate_remains_open():
+    missing = [
+        str(path.relative_to(ROOT))
+        for path in (
+            BASE / "closure_status.json",
+            BASE / "mcd19a2_8day_sample_integrated_closure_audit_2026_12_05.json",
+        )
+        if not path.is_file()
+    ]
+    if missing:
+        pytest.skip("private/local evidence is not published: " + ", ".join(missing))
     status = json.loads((BASE / "closure_status.json").read_text(encoding="utf-8"))
     audit = json.loads(
-        (BASE / "mcd19a2_8day_sample_integrated_closure_audit_2026_12_05.json").read_text(encoding="utf-8")
+        (
+            BASE / "mcd19a2_8day_sample_integrated_closure_audit_2026_12_05.json"
+        ).read_text(encoding="utf-8")
     )
-    gate = status["scientific_release_gate_reconciliation_2026_12_05"]["gates"]["dust_residual"]
+    gate = status["scientific_release_gate_reconciliation_2026_12_05"]["gates"][
+        "dust_residual"
+    ]
     integrity = audit["integrity_validation"]
     assert gate["status"] == "OPEN_NOT_INDEPENDENTLY_VALIDATED"
     assert integrity["science_quality_flag_counts"] == {"Not Investigated": 232}
