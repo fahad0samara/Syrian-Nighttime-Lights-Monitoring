@@ -1,0 +1,493 @@
+{
+  "status": "PASS",
+  "purpose": "Same-day, same-platform alternate-swath negative control for native-precision A1 geometry fingerprints.",
+  "sample_method": "64 (or requested N) evenly spaced indices from the 452 residual-tail rows using numpy.linspace; integer indices recorded below.",
+  "sample_indices_in_452_row_source": [
+    0,
+    7,
+    14,
+    21,
+    28,
+    35,
+    42,
+    50,
+    57,
+    64,
+    71,
+    78,
+    85,
+    93,
+    100,
+    107,
+    114,
+    121,
+    128,
+    136,
+    143,
+    150,
+    157,
+    164,
+    171,
+    178,
+    186,
+    193,
+    200,
+    207,
+    214,
+    221,
+    229,
+    236,
+    243,
+    250,
+    257,
+    264,
+    272,
+    279,
+    286,
+    293,
+    300,
+    307,
+    314,
+    322,
+    329,
+    336,
+    343,
+    350,
+    357,
+    365,
+    372,
+    379,
+    386,
+    393,
+    400,
+    408,
+    415,
+    422,
+    429,
+    436,
+    443,
+    451
+  ],
+  "sample_size": 64,
+  "control_swaths_tested": 13,
+  "target_control_pairs_tested": 75,
+  "false_match_events": 0,
+  "targets_with_false_matches": 0,
+  "tolerance_raw_units": 0.0,
+  "comparison": "Exact equality of all eight packed geometry values; no radiance values used.",
+  "eligibility": "Finite in-range GEO latitude/longitude; GEO quality_flag=0; L1B DNB_quality_flags=0; all eight geometry fields non-fill (-32768).",
+  "control_definition": "All available local GEO swaths from the same UTC acquisition date and platform as each target, excluding that target's exact source GEO swath. Each alternate GEO is paired to its L1B file by product/date/HHMM slot.",
+  "fields": [
+    "Sensor_Zenith",
+    "Sensor_Azimuth",
+    "Solar_Zenith",
+    "Solar_Azimuth",
+    "Lunar_Zenith",
+    "Lunar_Azimuth",
+    "Moon_Phase_Angle",
+    "Moon_Illumination_Fraction"
+  ],
+  "control_swaths": [
+    {
+      "control_geo": "VJ103DNB.A2026291.0036.021.2026291060024.nc",
+      "paired_l1b": "VJ102DNB.A2026291.0036.021.2026291071806.nc",
+      "targets_tested": 11,
+      "eligible_pixels": 13130464,
+      "targets_with_any_exact_8field_match": 0,
+      "targets_with_multiple_matches": 0,
+      "max_candidates": 0
+    },
+    {
+      "control_geo": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "paired_l1b": "VJ102DNB.A2026291.2236.021.2026292052144.nc",
+      "targets_tested": 1,
+      "eligible_pixels": 13060392,
+      "targets_with_any_exact_8field_match": 0,
+      "targets_with_multiple_matches": 0,
+      "max_candidates": 0
+    },
+    {
+      "control_geo": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "paired_l1b": "VJ102DNB.A2026292.0018.021.2026292074032.nc",
+      "targets_tested": 10,
+      "eligible_pixels": 13130827,
+      "targets_with_any_exact_8field_match": 0,
+      "targets_with_multiple_matches": 0,
+      "max_candidates": 0
+    },
+    {
+      "control_geo": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "paired_l1b": "VJ102DNB.A2026292.2218.021.2026293054347.nc",
+      "targets_tested": 7,
+      "eligible_pixels": 13064982,
+      "targets_with_any_exact_8field_match": 0,
+      "targets_with_multiple_matches": 0,
+      "max_candidates": 0
+    },
+    {
+      "control_geo": "VJ103DNB.A2026293.2336.021.2026294035907.nc",
+      "paired_l1b": "VJ102DNB.A2026293.2336.021.2026294050749.nc",
+      "targets_tested": 1,
+      "eligible_pixels": 13131057,
+      "targets_with_any_exact_8field_match": 0,
+      "targets_with_multiple_matches": 0,
+      "max_candidates": 0
+    },
+    {
+      "control_geo": "VJ103DNB.A2026293.2342.021.2026294035910.nc",
+      "paired_l1b": "VJ102DNB.A2026293.2342.021.2026294050741.nc",
+      "targets_tested": 1,
+      "eligible_pixels": 13066559,
+      "targets_with_any_exact_8field_match": 0,
+      "targets_with_multiple_matches": 0,
+      "max_candidates": 0
+    },
+    {
+      "control_geo": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "paired_l1b": "VNP02DNB.A2026290.0036.002.2026290091224.nc",
+      "targets_tested": 12,
+      "eligible_pixels": 13008483,
+      "targets_with_any_exact_8field_match": 0,
+      "targets_with_multiple_matches": 0,
+      "max_candidates": 0
+    },
+    {
+      "control_geo": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "paired_l1b": "VNP02DNB.A2026290.2236.002.2026291073228.nc",
+      "targets_tested": 6,
+      "eligible_pixels": 13007324,
+      "targets_with_any_exact_8field_match": 0,
+      "targets_with_multiple_matches": 0,
+      "max_candidates": 0
+    },
+    {
+      "control_geo": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "paired_l1b": "VNP02DNB.A2026291.0018.002.2026291090023.nc",
+      "targets_tested": 4,
+      "eligible_pixels": 13071184,
+      "targets_with_any_exact_8field_match": 0,
+      "targets_with_multiple_matches": 0,
+      "max_candidates": 0
+    },
+    {
+      "control_geo": "VNP03DNB.A2026291.2218.002.2026292064557.nc",
+      "paired_l1b": "VNP02DNB.A2026291.2218.002.2026292070349.nc",
+      "targets_tested": 12,
+      "eligible_pixels": 13006621,
+      "targets_with_any_exact_8field_match": 0,
+      "targets_with_multiple_matches": 0,
+      "max_candidates": 0
+    },
+    {
+      "control_geo": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "paired_l1b": "VNP02DNB.A2026291.2354.002.2026292085137.nc",
+      "targets_tested": 8,
+      "eligible_pixels": 13008580,
+      "targets_with_any_exact_8field_match": 0,
+      "targets_with_multiple_matches": 0,
+      "max_candidates": 0
+    },
+    {
+      "control_geo": "VNP03DNB.A2026292.0000.002.2026292081557.nc",
+      "paired_l1b": "VNP02DNB.A2026292.0000.002.2026292083343.nc",
+      "targets_tested": 1,
+      "eligible_pixels": 13073756,
+      "targets_with_any_exact_8field_match": 0,
+      "targets_with_multiple_matches": 0,
+      "max_candidates": 0
+    },
+    {
+      "control_geo": "VNP03DNB.A2026292.2342.002.2026293062005.nc",
+      "paired_l1b": "VNP02DNB.A2026292.2342.002.2026293063846.nc",
+      "targets_tested": 1,
+      "eligible_pixels": 13004033,
+      "targets_with_any_exact_8field_match": 0,
+      "targets_with_multiple_matches": 0,
+      "max_candidates": 0
+    }
+  ],
+  "false_matches": [],
+  "input_files": [
+    {
+      "path_relative_to_project": "data\\raw\\new_study_2026\\upstream_a1_daily\\2026_10_17\\VJ146A1.A2026290.h21v05.002.2026294171915.h5",
+      "size_bytes": 39253975,
+      "modified_utc": "2026-12-08T19:51:50.517323+00:00",
+      "sha256": "1bc109b051d39ffc7f4a6c97a9a0ed8d1cab9d35dd18b10d2bbee45e41a22409"
+    },
+    {
+      "path_relative_to_project": "data\\raw\\new_study_2026\\upstream_a1_daily\\2026_10_17\\VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "size_bytes": 42975999,
+      "modified_utc": "2026-12-08T19:51:48.038853+00:00",
+      "sha256": "2ff29b699ba9068fe85540877da76a441c0eb58c7ac1c6bd57f4fd1f6612ed99"
+    },
+    {
+      "path_relative_to_project": "data\\raw\\new_study_2026\\upstream_a1_daily\\2026_10_17\\VNP46A1.A2026290.h22v05.002.2026294170912.h5",
+      "size_bytes": 42635970,
+      "modified_utc": "2026-12-08T19:52:06.563129+00:00",
+      "sha256": "8eaf9c73e1894173b995cb481d3c86d5b2bc1e5a28fdab3c3369e23083b8319d"
+    },
+    {
+      "path_relative_to_project": "data\\raw\\new_study_2026\\upstream_a1_daily\\2026_10_18\\VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "size_bytes": 42482534,
+      "modified_utc": "2026-12-08T19:53:14.864932+00:00",
+      "sha256": "aae4453449cf452721486fc763960ab2b9dcf8996d245fd94f91ac37efa48d78"
+    },
+    {
+      "path_relative_to_project": "data\\raw\\new_study_2026\\upstream_a1_daily\\2026_10_18\\VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "size_bytes": 45874115,
+      "modified_utc": "2026-12-08T19:52:43.590604+00:00",
+      "sha256": "b16426096e4ea6e7b1dc3e7d2af5fe38094db23d955a44d46ffdae77c1506c0c"
+    },
+    {
+      "path_relative_to_project": "data\\raw\\new_study_2026\\upstream_a1_daily\\2026_10_18\\VNP46A1.A2026291.h22v05.002.2026294185958.h5",
+      "size_bytes": 44307542,
+      "modified_utc": "2026-12-08T19:53:10.286385+00:00",
+      "sha256": "9084c13bc9a771218b3b40f7ba817f2cf2d6dbb5a1ea3fd83ae64a108a5cad17"
+    },
+    {
+      "path_relative_to_project": "data\\raw\\new_study_2026\\upstream_a1_daily\\2026_10_19\\VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "size_bytes": 44142349,
+      "modified_utc": "2026-12-09T07:31:21.292535+00:00",
+      "sha256": "f3380228a307f843cf4abec67b6f0e2db6e35b0bcddab1a5b966c6e57c6d2dab"
+    },
+    {
+      "path_relative_to_project": "data\\raw\\new_study_2026\\upstream_a1_daily\\2026_10_19\\VJ146A1.A2026292.h22v05.002.2026294204714.h5",
+      "size_bytes": 42159898,
+      "modified_utc": "2026-12-09T07:31:04.172753+00:00",
+      "sha256": "65206ca37b4c6a449ef5c81874cc76e97e1b57cb26ce30d81515e8d4e817604d"
+    },
+    {
+      "path_relative_to_project": "data\\raw\\new_study_2026\\upstream_a1_daily\\2026_10_19\\VNP46A1.A2026292.h21v05.002.2026294204919.h5",
+      "size_bytes": 50747239,
+      "modified_utc": "2026-12-08T19:54:06.527840+00:00",
+      "sha256": "65f3c83324d1d5d8cf67ba72f23401b338104e8c8e808ef371949bceca9feb9f"
+    },
+    {
+      "path_relative_to_project": "data\\raw\\new_study_2026\\upstream_a1_daily\\2026_10_20\\VJ146A1.A2026293.h22v05.002.2026294224402.h5",
+      "size_bytes": 46716769,
+      "modified_utc": "2026-12-09T07:33:03.665163+00:00",
+      "sha256": "75fc9a4225c9f56edf347fb58115f82429aebf51dd725c806cfcb24c346c4ef5"
+    },
+    {
+      "path_relative_to_project": "data\\raw\\new_study_2026\\upstream_a1_daily\\2026_10_20\\VNP46A1.A2026293.h21v05.002.2026295190728.h5",
+      "size_bytes": 43925802,
+      "modified_utc": "2026-12-09T07:32:02.731533+00:00",
+      "sha256": "45f22e82b4a5ffa16ba12bc128ea644dc65cb5371ca23617cd2f7e5376bc415a"
+    },
+    {
+      "path_relative_to_project": "data\\raw\\new_study_2026\\upstream_geolocation_swaths\\VJ103DNB\\2026\\290\\VJ103DNB.A2026290.2254.021.2026291041451.nc",
+      "size_bytes": 68306949,
+      "modified_utc": "2026-12-09T09:37:38.114028+00:00",
+      "sha256": "911e046fd1de67f9f6ffb453ef4d6645ff7b2193e001ba3ef9c7dc7bfc408f59"
+    },
+    {
+      "path_relative_to_project": "data\\raw\\new_study_2026\\upstream_geolocation_swaths\\VJ103DNB\\2026\\291\\VJ103DNB.A2026291.0036.021.2026291060024.nc",
+      "size_bytes": 69688479,
+      "modified_utc": "2026-12-09T09:38:00.436262+00:00",
+      "sha256": "1531f3d802cf030f5e6edbfb648dcde0a385d55c479cb740d75f37175a470901"
+    },
+    {
+      "path_relative_to_project": "data\\raw\\new_study_2026\\upstream_geolocation_swaths\\VJ103DNB\\2026\\291\\VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "size_bytes": 68552734,
+      "modified_utc": "2026-12-09T09:37:42.159209+00:00",
+      "sha256": "cfdf652aed14734a59a1ff21edf8ba2b97753885940de06de6801cfb6579bc5b"
+    },
+    {
+      "path_relative_to_project": "data\\raw\\new_study_2026\\upstream_geolocation_swaths\\VJ103DNB\\2026\\292\\VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "size_bytes": 69139596,
+      "modified_utc": "2026-12-09T09:39:05.599761+00:00",
+      "sha256": "8f755696cf8d7f2f3b868dd2e478c6c694a6316609fca01a1b0d0aeb226c8547"
+    },
+    {
+      "path_relative_to_project": "data\\raw\\new_study_2026\\upstream_geolocation_swaths\\VJ103DNB\\2026\\292\\VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "size_bytes": 68353244,
+      "modified_utc": "2026-12-09T09:39:24.357099+00:00",
+      "sha256": "09c6b7e2328cf1bdbb32d9b5a76999704b9e493570a2907e39302f897aad1645"
+    },
+    {
+      "path_relative_to_project": "data\\raw\\new_study_2026\\upstream_geolocation_swaths\\VJ103DNB\\2026\\293\\VJ103DNB.A2026293.0000.021.2026293071641.nc",
+      "size_bytes": 68330498,
+      "modified_utc": "2026-12-09T09:39:33.001960+00:00",
+      "sha256": "2b2f65ce86b6f8cf05368981518e9b2eefcf7bc93540fed4c54ae24a0bd2f3e7"
+    },
+    {
+      "path_relative_to_project": "data\\raw\\new_study_2026\\upstream_geolocation_swaths\\VJ103DNB\\2026\\293\\VJ103DNB.A2026293.2336.021.2026294035907.nc",
+      "size_bytes": 70633857,
+      "modified_utc": "2026-12-09T09:40:49.069277+00:00",
+      "sha256": "4884eadaf1d6cb316060f09c35557bd8cdaadae0bba974506b0d57ccd0d3e5fc"
+    },
+    {
+      "path_relative_to_project": "data\\raw\\new_study_2026\\upstream_geolocation_swaths\\VJ103DNB\\2026\\293\\VJ103DNB.A2026293.2342.021.2026294035910.nc",
+      "size_bytes": 67481959,
+      "modified_utc": "2026-12-09T09:40:33.143912+00:00",
+      "sha256": "532bbc2861b3d913d603a3a6e5d2cfc5a38a9b2f596c85d8a060ac913051a8b8"
+    },
+    {
+      "path_relative_to_project": "data\\raw\\new_study_2026\\upstream_geolocation_swaths\\VNP03DNB\\2026\\290\\VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "size_bytes": 65435134,
+      "modified_utc": "2026-12-09T09:41:04.849388+00:00",
+      "sha256": "10446da261ceb839bc6b9336506b9d832efd34745109c80e2420b4340e918611"
+    },
+    {
+      "path_relative_to_project": "data\\raw\\new_study_2026\\upstream_geolocation_swaths\\VNP03DNB\\2026\\290\\VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "size_bytes": 64568970,
+      "modified_utc": "2026-12-09T09:42:02.962067+00:00",
+      "sha256": "92bcbdeb302faa6b2628655182ad999dd56d6bb4e1fd106122b06f7d5864aff4"
+    },
+    {
+      "path_relative_to_project": "data\\raw\\new_study_2026\\upstream_geolocation_swaths\\VNP03DNB\\2026\\291\\VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "size_bytes": 64486417,
+      "modified_utc": "2026-12-09T09:41:46.933036+00:00",
+      "sha256": "882bea5a913c4ab29fbcb9484d49b76ee553307afc5143f7e202f0c0f7cd3645"
+    },
+    {
+      "path_relative_to_project": "data\\raw\\new_study_2026\\upstream_geolocation_swaths\\VNP03DNB\\2026\\291\\VNP03DNB.A2026291.2218.002.2026292064557.nc",
+      "size_bytes": 63472680,
+      "modified_utc": "2026-12-09T09:42:32.639409+00:00",
+      "sha256": "12107e323f22473064287efe4138ba50a0da4458c4be1b0b4edc7e508f6a022b"
+    },
+    {
+      "path_relative_to_project": "data\\raw\\new_study_2026\\upstream_geolocation_swaths\\VNP03DNB\\2026\\291\\VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "size_bytes": 66534795,
+      "modified_utc": "2026-12-09T09:43:19.057835+00:00",
+      "sha256": "58f7ddf7e481d2fd8d12829d324ef2ade5cf2cfdae45d4e2b7f9c44b97ed2f6f"
+    },
+    {
+      "path_relative_to_project": "data\\raw\\new_study_2026\\upstream_geolocation_swaths\\VNP03DNB\\2026\\292\\VNP03DNB.A2026292.0000.002.2026292081557.nc",
+      "size_bytes": 63701262,
+      "modified_utc": "2026-12-09T09:43:16.521407+00:00",
+      "sha256": "b116623e1f7d4e7ebe242b95dba1c0a8f2af04245121b24df9fb8795678ed5e7"
+    },
+    {
+      "path_relative_to_project": "data\\raw\\new_study_2026\\upstream_geolocation_swaths\\VNP03DNB\\2026\\292\\VNP03DNB.A2026292.2336.002.2026293062006.nc",
+      "size_bytes": 65304980,
+      "modified_utc": "2026-12-09T09:43:45.786336+00:00",
+      "sha256": "6833103be70d48f4cd91d642289dfa8946ac37f569d20bfbb0a222a543d0e175"
+    },
+    {
+      "path_relative_to_project": "data\\raw\\new_study_2026\\upstream_geolocation_swaths\\VNP03DNB\\2026\\292\\VNP03DNB.A2026292.2342.002.2026293062005.nc",
+      "size_bytes": 63578653,
+      "modified_utc": "2026-12-09T09:44:14.234484+00:00",
+      "sha256": "3247c646c6c776ae6be4f778e2dde9afbe8e19e97ea80c426ce57217af660267"
+    },
+    {
+      "path_relative_to_project": "data\\raw\\new_study_2026\\upstream_geolocation_swaths\\VNP03DNB\\2026\\293\\VNP03DNB.A2026293.2318.002.2026294054906.nc",
+      "size_bytes": 63785823,
+      "modified_utc": "2026-12-09T09:44:41.511688+00:00",
+      "sha256": "1bdc99c7fd76b8f6da516369dc7b1f497c11b090e3d7ff06bb4ed064773d31ba"
+    },
+    {
+      "path_relative_to_project": "data\\raw\\new_study_2026\\upstream_l1b_dnb_swaths\\VJ102DNB\\2026\\290\\VJ102DNB.A2026290.2254.021.2026291053014.nc",
+      "size_bytes": 41171703,
+      "modified_utc": "2026-12-09T08:06:33.561379+00:00",
+      "sha256": "ac0154a804f97701bc5d69f6115b0cd0026353d983fbbda138c7010a732dc480"
+    },
+    {
+      "path_relative_to_project": "data\\raw\\new_study_2026\\upstream_l1b_dnb_swaths\\VJ102DNB\\2026\\291\\VJ102DNB.A2026291.0036.021.2026291071806.nc",
+      "size_bytes": 41518972,
+      "modified_utc": "2026-12-09T08:07:23.935276+00:00",
+      "sha256": "ccdacfae0fb4c3ea3d6929bcd00d7a04baac07c8d04f0efba5577401640e39a6"
+    },
+    {
+      "path_relative_to_project": "data\\raw\\new_study_2026\\upstream_l1b_dnb_swaths\\VJ102DNB\\2026\\291\\VJ102DNB.A2026291.2236.021.2026292052144.nc",
+      "size_bytes": 41377865,
+      "modified_utc": "2026-12-09T08:07:04.835813+00:00",
+      "sha256": "f585ba35cf039b05bf96100fbdb72abf37a098db12ddf0acdc1efac93e4db34f"
+    },
+    {
+      "path_relative_to_project": "data\\raw\\new_study_2026\\upstream_l1b_dnb_swaths\\VJ102DNB\\2026\\292\\VJ102DNB.A2026292.0018.021.2026292074032.nc",
+      "size_bytes": 41432884,
+      "modified_utc": "2026-12-09T08:08:04.701169+00:00",
+      "sha256": "5a58065db43d592397207a02cb3941a07a928d114ceee7d4e3b490039edd5bef"
+    },
+    {
+      "path_relative_to_project": "data\\raw\\new_study_2026\\upstream_l1b_dnb_swaths\\VJ102DNB\\2026\\292\\VJ102DNB.A2026292.2218.021.2026293054347.nc",
+      "size_bytes": 41952778,
+      "modified_utc": "2026-12-09T08:09:16.690676+00:00",
+      "sha256": "8cbec11410a05a871a51e326cae36a28d96347ce85f3bd8f3a72ac2641967198"
+    },
+    {
+      "path_relative_to_project": "data\\raw\\new_study_2026\\upstream_l1b_dnb_swaths\\VJ102DNB\\2026\\293\\VJ102DNB.A2026293.0000.021.2026293081309.nc",
+      "size_bytes": 42377402,
+      "modified_utc": "2026-12-09T08:09:19.068636+00:00",
+      "sha256": "40344b98d90ae29a0c7415c26b82380b8a79ff792c59725b3f4905a7b1992406"
+    },
+    {
+      "path_relative_to_project": "data\\raw\\new_study_2026\\upstream_l1b_dnb_swaths\\VJ102DNB\\2026\\293\\VJ102DNB.A2026293.2336.021.2026294050749.nc",
+      "size_bytes": 42108474,
+      "modified_utc": "2026-12-09T08:10:43.414510+00:00",
+      "sha256": "614272ac72644ae4b6215d32e2520f07270b1120897dd9a677cc5687343c7db8"
+    },
+    {
+      "path_relative_to_project": "data\\raw\\new_study_2026\\upstream_l1b_dnb_swaths\\VJ102DNB\\2026\\293\\VJ102DNB.A2026293.2342.021.2026294050741.nc",
+      "size_bytes": 41353693,
+      "modified_utc": "2026-12-09T08:10:58.783953+00:00",
+      "sha256": "613992390938282a7d9a7538e674014bb3a49c5c24243d67f0debe5447d420d6"
+    },
+    {
+      "path_relative_to_project": "data\\raw\\new_study_2026\\upstream_l1b_dnb_swaths\\VNP02DNB\\2026\\290\\VNP02DNB.A2026290.0036.002.2026290091224.nc",
+      "size_bytes": 42270065,
+      "modified_utc": "2026-12-09T08:11:53.537813+00:00",
+      "sha256": "1bcefeeb1afa2b7dc5a86c52d6eb5c55d26df3744b6176f05cdc0e70f836710c"
+    },
+    {
+      "path_relative_to_project": "data\\raw\\new_study_2026\\upstream_l1b_dnb_swaths\\VNP02DNB\\2026\\290\\VNP02DNB.A2026290.2236.002.2026291073228.nc",
+      "size_bytes": 41861092,
+      "modified_utc": "2026-12-09T08:12:39.652452+00:00",
+      "sha256": "772020ab785ae2d33626155835e545c88f570228bdbbd4e871d412c31b15457c"
+    },
+    {
+      "path_relative_to_project": "data\\raw\\new_study_2026\\upstream_l1b_dnb_swaths\\VNP02DNB\\2026\\291\\VNP02DNB.A2026291.0018.002.2026291090023.nc",
+      "size_bytes": 42252219,
+      "modified_utc": "2026-12-09T08:14:20.483747+00:00",
+      "sha256": "45f751261ab117bfac2eff58abf864948a6d4107681d2dcb0c14f721542b3f99"
+    },
+    {
+      "path_relative_to_project": "data\\raw\\new_study_2026\\upstream_l1b_dnb_swaths\\VNP02DNB\\2026\\291\\VNP02DNB.A2026291.2218.002.2026292070349.nc",
+      "size_bytes": 42127382,
+      "modified_utc": "2026-12-09T08:14:09.849096+00:00",
+      "sha256": "0fbbe079eb5fffada968b3678c97c869449e6ffa63ba728970dacb48bb380969"
+    },
+    {
+      "path_relative_to_project": "data\\raw\\new_study_2026\\upstream_l1b_dnb_swaths\\VNP02DNB\\2026\\291\\VNP02DNB.A2026291.2354.002.2026292085137.nc",
+      "size_bytes": 41986227,
+      "modified_utc": "2026-12-09T09:11:53.863260+00:00",
+      "sha256": "9f333974b1e32fec4961c7e3c651c4cd3ffd8d8d9ce7f49a4975491b6bd55f95"
+    },
+    {
+      "path_relative_to_project": "data\\raw\\new_study_2026\\upstream_l1b_dnb_swaths\\VNP02DNB\\2026\\292\\VNP02DNB.A2026292.0000.002.2026292083343.nc",
+      "size_bytes": 42328630,
+      "modified_utc": "2026-12-09T09:11:50.946503+00:00",
+      "sha256": "bfc2b02cf19e40499166e9dfbbe7f0d7e82d7d5e113be7191997ed7ae7e3d1b0"
+    },
+    {
+      "path_relative_to_project": "data\\raw\\new_study_2026\\upstream_l1b_dnb_swaths\\VNP02DNB\\2026\\292\\VNP02DNB.A2026292.2336.002.2026293063853.nc",
+      "size_bytes": 42215022,
+      "modified_utc": "2026-12-09T09:13:00.718183+00:00",
+      "sha256": "6e158c645db48606090cf3d0d7a19c7a91e84c83bba2388c7b77d6c9e0e3d4e3"
+    },
+    {
+      "path_relative_to_project": "data\\raw\\new_study_2026\\upstream_l1b_dnb_swaths\\VNP02DNB\\2026\\292\\VNP02DNB.A2026292.2342.002.2026293063846.nc",
+      "size_bytes": 42317131,
+      "modified_utc": "2026-12-09T09:13:23.978038+00:00",
+      "sha256": "6cbce56c299015f19860527c776440deff9b185e3f9517a34ec87f66dc7edf8f"
+    },
+    {
+      "path_relative_to_project": "data\\raw\\new_study_2026\\upstream_l1b_dnb_swaths\\VNP02DNB\\2026\\293\\VNP02DNB.A2026293.2318.002.2026294061832.nc",
+      "size_bytes": 42216721,
+      "modified_utc": "2026-12-09T09:15:00.928225+00:00",
+      "sha256": "b5b827a99fdd15def21e1f649f2433c10d188635809772892c30eaca23fc0db7"
+    },
+    {
+      "path_relative_to_project": "outputs\\new_study_2026\\A1_L1B_NEIGHBOR_PIXEL_MATCH_FORENSICS_OCT17_20_V1.json",
+      "size_bytes": 459237,
+      "modified_utc": "2026-12-09T12:19:14.143392+00:00",
+      "sha256": "cc6f1a0d061a0e7d803c94e350bccd358cd68ece070ee3288c71fe6f907387fd"
+    }
+  ],
+  "limitations": [
+    "Controls cover only alternate same-day/platform GEO swaths present in the local October 17-20 study inventory; they do not represent every possible archive swath.",
+    "A zero count is an empirical result for this fixed sample and these controls, not a universal false-match probability.",
+    "The test supports source-swath specificity at native packed precision; it does not reconstruct or prove NASA's internal L2G selection algorithm."
+  ]
+}
