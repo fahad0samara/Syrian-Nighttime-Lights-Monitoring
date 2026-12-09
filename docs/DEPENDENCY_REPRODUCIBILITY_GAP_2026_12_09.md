@@ -22,10 +22,12 @@ The selected core-analysis path imports `geopandas`, `h5py`, `numpy`, and `raste
 ## CI bootstrap added — not yet validated
 
 - `requirements-ci.txt` records exact direct package versions observed in the audited Python 3.13 workstation environment.
-- `.github/workflows/public-source-tests.yml` creates a clean Ubuntu 24.04 / Python 3.13 runner, installs those direct requirements, runs `pip check`, and executes the public source-clone pytest suite with third-party pytest plugin autoload disabled.
+- `.github/workflows/public-source-tests.yml` creates a clean Ubuntu 24.04 / Python 3.13 runner, installs those direct requirements, runs `pip check`, records `pip freeze`, and executes the public source-clone pytest suite with third-party pytest plugin autoload disabled.
+- The first GitHub-hosted run (Python 3.13.18 on Ubuntu 24.04.5) installed all 18 direct pins successfully; `pip check` passed; the public suite returned **434 passed, 531 skipped, 0 failed, 15 warnings** in 19.23 seconds. [Run 48365607441](https://github.com/fahad0samara/Syrian-Nighttime-Lights-Monitoring/actions/runs/48365607441).
+- That first run exposed a Node.js 20 deprecation annotation from the older action major versions. The workflow has since been updated to `actions/checkout@v6` and `actions/setup-python@v6`; the updated action versions are awaiting their own run.
 - PyHDF 0.11.7 publishes a CPython 3.13 manylinux x86-64 wheel, so the HDF4 Python binding has a compatible binary distribution for this runner. See the [PyPI release files](https://pypi.org/project/pyhdf/0.11.7/).
 
-These are a first CI bootstrap, not a complete dependency lock. `requirements-ci.txt` pins direct packages only; pip still resolves transitive dependencies at install time. The workflow has been committed but its first GitHub-hosted run has not yet been observed. Until it passes, do not claim clean installation success.
+This is a validated clean public-clone installation and test run for the initial CI definition, not a complete dependency lock. `requirements-ci.txt` pins direct packages only; pip still resolves transitive dependencies at install time. The revised workflow records the resolved set for review, but a full transitive lock and hash verification remain outstanding.
 
 ## Packaging gap
 
@@ -43,8 +45,8 @@ The workstation's global `pip check` also reports environment-wide conflicts and
 
 ## Required next gate
 
-1. Observe the first GitHub Actions run; resolve any actual wheel, resolver, `pip check`, or test failures rather than guessing.
-2. Capture the runner's resolved transitive package set and generate a reviewed, hash-checked lock for the CI test scope.
+1. Confirm the revised Node.js 24-compatible action versions pass on the next PR run.
+2. Capture the runner's resolved transitive package set from `pip freeze` and generate a reviewed, hash-checked lock for the CI test scope.
 3. Keep the public source-clone CI scope separate from the complete private evidence-backed scientific test environment.
 4. Only after the lock and CI matrix are validated, sign off the reproducibility gate and decide whether PR #10 is ready to merge.
 

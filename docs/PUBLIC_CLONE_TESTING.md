@@ -21,7 +21,7 @@ The skips cover tests that require private local data, generated CSV/JSON/raster
 
 ## GitHub Actions public-clone check
 
-The workflow `.github/workflows/public-source-tests.yml` runs on pull requests, pushes to `main` and `release/**`, and manual dispatch. It uses Ubuntu 24.04 and Python 3.13, installs the direct CI bootstrap requirements in `requirements-ci.txt`, runs `pip check`, then executes the same public-clone pytest suite. The direct pins are not a complete transitive lock; the first hosted run must pass before this installation path is considered validated. See `DEPENDENCY_REPRODUCIBILITY_GAP_2026_12_09.md` for the dependency limitations and next gate.
+The workflow `.github/workflows/public-source-tests.yml` runs on pull requests, pushes to `main`, and manual dispatch. It uses Ubuntu 24.04 and Python 3.13, installs the direct CI bootstrap requirements in `requirements-ci.txt`, runs `pip check`, records the resolved package set with `pip freeze`, then executes the same public-clone pytest suite. The first hosted run passed: **434 passed, 531 skipped, 0 failed, 15 warnings** in 19.23 seconds (run [48365607441](https://github.com/fahad0samara/Syrian-Nighttime-Lights-Monitoring/actions/runs/48365607441)). The workflow has since been updated to Node.js 24-compatible action versions; that revised workflow is awaiting a fresh run. The direct pins are not a complete transitive lock. See `DEPENDENCY_REPRODUCIBILITY_GAP_2026_12_09.md` for the dependency limitations and next gate.
 
 ## Focused October 2026 regression
 

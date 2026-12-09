@@ -20,10 +20,10 @@ jobs:
       PIP_DISABLE_PIP_VERSION_CHECK: "1"
     steps:
       - name: Check out public source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.13"
           cache: pip
@@ -34,6 +34,9 @@ jobs:
 
       - name: Validate resolved environment
         run: python -m pip check
+
+      - name: Record resolved dependency set
+        run: python -m pip freeze
 
       - name: Run public-clone test suite
         run: python -m pytest -q --tb=short -rs

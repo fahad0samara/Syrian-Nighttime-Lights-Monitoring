@@ -42,7 +42,7 @@ The principal V7 script is `scripts/analyze_a1_l1b_to_a1_grid_collocation_oct17_
 - Latest focused regression after closure integration: **46 passed, 0 failed, 1 third-party deprecation warning**.
 - Latest recorded private-workspace full-suite checkpoint: **963 passed, 0 failed, 0 errors, 16 warnings** (before the final documentation-only corrections).
 - Clean public source clone: **434 passed, 531 skipped, 0 failed, 16 warnings** in 47.80 seconds. Evidence-dependent tests skip explicitly because their private data/outputs are excluded.
-- A first Ubuntu 24.04 / Python 3.13 GitHub Actions public-clone workflow is now configured; its hosted installation and test result are pending. The direct CI pins are not a complete transitive lockfile.
+- GitHub Actions public-clone CI passed on a clean Ubuntu 24.04 / Python 3.13.18 runner: **434 passed, 531 skipped, 0 failed, 15 warnings** in 19.23 seconds; `pip check` passed. The workflow now uses Node.js 24-compatible actions and is being rerun. Direct pins are not a complete transitive lockfile.
 - All 39 newly published Python scripts/tests pass targeted Ruff checks and Ruff formatting. Repository-wide Ruff remains non-clean: 404 findings and 62 older files requiring formatting; no repository-wide lint pass is claimed.
 
 The local evidence manifest v456 records 5,229 verified artifacts with zero missing paths and zero hash mismatches. That manifest is retained locally and is not part of this public source repository.
