@@ -1,0 +1,185 @@
+{
+  "audit": "Selected source pixel QA and geometry parity against V7 nearest-centre proxy",
+  "period": "2026-10-17_to_2026-10-20",
+  "status": "COMPLETED_DESCRIPTIVE_DIAGNOSTIC",
+  "sample_n": 452,
+  "source_csv": "C:\\Users\\fahad\\OneDrive\\Desktop\\Syrian Nighttime Lights Monitoring\\outputs\\new_study_2026\\A1_L1B_SELECTED_VS_NEAREST_CENTER_OCT17_20_V1.csv",
+  "source_csv_sha256": "a610d45b802e96b3f893ef03de2c2232c9db48b9b5028a57f20999558cae266c",
+  "fingerprint_json": "C:\\Users\\fahad\\OneDrive\\Desktop\\Syrian Nighttime Lights Monitoring\\outputs\\new_study_2026\\A1_L1B_SOURCE_GEOMETRY_FINGERPRINT_OCT17_20_V1.json",
+  "fingerprint_json_sha256": "42244c300d6c0557cf9399defa710ba88793b6e45e6774d7c05f42d3c2f72779",
+  "cloud_mask_screen_json": "C:\\Users\\fahad\\OneDrive\\Desktop\\Syrian Nighttime Lights Monitoring\\outputs\\new_study_2026\\A1_QF_CLOUD_MASK_RESIDUAL_TAIL_SCREEN_OCT17_20_V1.json",
+  "cloud_mask_screen_sha256": "bb437061ae2c13bade4b541a3d4a031e8fbcc8c2af0fe010ea06a4a8862083d8",
+  "selected_l1b_qa_distribution": {
+    "0": 452
+  },
+  "nearest_proxy_l1b_qa_distribution": {
+    "0": 452
+  },
+  "selected_geolocation_quality_distribution": {
+    "0": 452
+  },
+  "nearest_proxy_geolocation_quality_distribution": {
+    "0": 452
+  },
+  "a1_qf_dnb_distribution": {
+    "0": 452
+  },
+  "a1_qf_cloud_mask_raw_code_distribution": {
+    "34": 291,
+    "50": 92,
+    "58": 4,
+    "42": 5,
+    "32": 42,
+    "1074": 1,
+    "242": 2,
+    "738": 3,
+    "2162": 2,
+    "98": 1,
+    "2290": 1,
+    "226": 3,
+    "762": 2,
+    "746": 1,
+    "754": 2
+  },
+  "a1_output_cloud_mask_screen": {
+    "valid_rows": 452,
+    "snow_ice_detected": 1,
+    "shadow_detected": 0,
+    "cirrus_detected": 8,
+    "cloud_confidence_codebook": {
+      "0": "Confident Clear",
+      "1": "Probably Clear",
+      "2": "Probably Cloudy",
+      "3": "Confident Cloudy"
+    },
+    "cloud_confidence_counts": {
+      "0": 435,
+      "1": 3,
+      "3": 14
+    },
+    "cloud_quality_codebook": {
+      "0": "Poor",
+      "1": "Low",
+      "2": "Medium",
+      "3": "High"
+    },
+    "cloud_quality_counts": {
+      "2": 346,
+      "3": 106
+    }
+  },
+  "selected_minus_nearest_sensor_zenith_deg": {
+    "n": 452,
+    "min": -0.07,
+    "median": 0.01,
+    "p90": 0.03,
+    "p95": 0.03,
+    "max": 0.06,
+    "mean": 0.001415929203539823
+  },
+  "selected_pixel_distance_from_A1_grid_center_m": {
+    "n": 452,
+    "min": 72.60046222721684,
+    "median": 230.27351981314433,
+    "p90": 381.9783972966677,
+    "p95": 446.50698072367135,
+    "max": 615.9505285390143,
+    "mean": 250.77515625722765
+  },
+  "nearest_proxy_distance_from_A1_grid_center_m": {
+    "n": 452,
+    "min": 6.37797169678063,
+    "median": 181.2147609021414,
+    "p90": 251.9471633739158,
+    "p95": 268.8077100445344,
+    "max": 297.12602507307747,
+    "mean": 174.20642627289246
+  },
+  "selected_pixel_cell_offsets": {
+    "-1,-1": 3,
+    "-1,+0": 29,
+    "-1,+1": 3,
+    "+0,-1": 115,
+    "+0,+0": 205,
+    "+0,+1": 86,
+    "+1,+0": 5,
+    "+1,+1": 6
+  },
+  "selected_pixel_is_nearest_proxy_count": 0,
+  "by_platform": {
+    "Suomi-NPP": {
+      "n": 226,
+      "selected_l1b_qa": {
+        "0": 226
+      },
+      "nearest_l1b_qa": {
+        "0": 226
+      },
+      "selected_geo_quality": {
+        "0": 226
+      },
+      "nearest_geo_quality": {
+        "0": 226
+      },
+      "selected_minus_nearest_sensor_zenith_deg": {
+        "n": 226,
+        "min": -0.07,
+        "median": 0.005,
+        "p90": 0.03,
+        "p95": 0.03,
+        "max": 0.06,
+        "mean": -0.0009734513274336283
+      },
+      "selected_pixel_distance_m": {
+        "n": 226,
+        "min": 72.60046222721684,
+        "median": 218.8582085535096,
+        "p90": 299.5280883851687,
+        "p95": 440.4650598059544,
+        "max": 584.6144898926729,
+        "mean": 235.89056182767752
+      }
+    },
+    "NOAA-20": {
+      "n": 226,
+      "selected_l1b_qa": {
+        "0": 226
+      },
+      "nearest_l1b_qa": {
+        "0": 226
+      },
+      "selected_geo_quality": {
+        "0": 226
+      },
+      "nearest_geo_quality": {
+        "0": 226
+      },
+      "selected_minus_nearest_sensor_zenith_deg": {
+        "n": 226,
+        "min": -0.06,
+        "median": 0.01,
+        "p90": 0.03,
+        "p95": 0.03,
+        "max": 0.04,
+        "mean": 0.003805309734513274
+      },
+      "selected_pixel_distance_m": {
+        "n": 226,
+        "min": 86.84591217097906,
+        "median": 239.04815483969583,
+        "p90": 399.6290248440428,
+        "p95": 446.0321823955171,
+        "max": 615.9505285390143,
+        "mean": 265.6597506867778
+      }
+    }
+  },
+  "interpretation_limits": [
+    "Both the geometry-selected pixel and the V7 nearest-centre proxy have L1B QA=0 and geolocation quality=0 in all 452 cases; these QA fields therefore do not discriminate between the two candidates in this sample.",
+    "The selected source pixel is not the same raw pixel as the nearest-centre proxy in any of the 452 cases.",
+    "The median sensor-zenith difference is small, but similarity does not identify the upstream selection rule.",
+    "A1 QF_Cloud_Mask is a gridded output mask, not the original VNP35_L2/VJ135_L2 VCM input mask.",
+    "This is a fixed residual-tail sample, not a representative sample of all Syrian A1 pixels; descriptive summaries cannot establish selection causality.",
+    "No L2G algorithm, radiance correction, or production-data change is inferred."
+  ]
+}
