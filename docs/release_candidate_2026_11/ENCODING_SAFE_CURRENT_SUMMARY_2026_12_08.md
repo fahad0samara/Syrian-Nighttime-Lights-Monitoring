@@ -11,9 +11,9 @@ The project release disposition remains **PARTIALLY_COMPLETE**. This is a resear
 - Exact Syria ADM1 footprint: 31,038,816 pixel-month positions.
 - Strict QA0 and common Land/Water matched population: 30,719,216 pixel-month pairs.
 - Difference direction: NOAA-20 minus Suomi-NPP.
-- Mean difference: -0.0755568 nW/cm²/sr.
-- Mean absolute error: 0.1695945 nW/cm²/sr.
-- Root mean square error: 5.8747124 nW/cm²/sr.
+- Mean difference: -0.0755568 nW/cm?/sr.
+- Mean absolute error: 0.1695945 nW/cm?/sr.
+- Root mean square error: 5.8747124 nW/cm?/sr.
 
 These are comparison statistics, not a validated harmonization or correction. The wider 66.79-million-pair bounding-window population is different and must not be substituted for the Syria-only result. No radiance correction has been applied.
 

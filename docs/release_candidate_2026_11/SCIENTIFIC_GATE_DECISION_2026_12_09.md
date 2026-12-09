@@ -1,0 +1,59 @@
+# Scientific gate final disposition — 9 December 2026
+
+> **Public repository scope:** this GitHub repository publishes source code and documentation only. The local `data/` and `outputs/` trees, raw NASA granules, generated tables, private evidence inventories and the local closure manifest are intentionally excluded by `.gitignore`. Paths to those artifacts in the reports identify the local evidence store; they are not files distributed in a public clone. No credentials or access tokens are included.
+
+
+## Purpose
+Consolidate the existing snow, dust, LUT, calibration and cross-platform evidence into explicit scientific decisions. This is a read-only disposition of existing evidence: no new acquisition, no reprocessing, no production radiance edits, and no correction factors.
+
+## 1. Snow — association retained; causal attribution rejected as unproven
+- The 29-month exact-Syria spatial screen used 116 matched dates, 232 MOD10A1F files and the NOAA IMS reference; the separate systematic IMS screen also aligned 116/116 valid dates.
+- Snow-exposure strata show more negative NOAA-20 minus Suomi-NPP residuals in some within-tile/month comparisons. In the 29-month screen, recurrent exposure had a median within-tile/month bias contrast of -0.07745 and frequent exposure -0.17643 nW/cm²/sr versus zero exposure; frequent exposure was available in only six tile-months.
+- The relationship is not causal evidence. MOD10A1F and IMS are imperfect, potentially non-independent comparators; IMS is 4 km, MODIS 500 m, only four matched dates/month were sampled, and the signal weakens/reverses under baseline-brightness stratification in the exact-Syria decomposition.
+- Decision: close the snow investigation as **ASSOCIATION_ONLY / CAUSAL_EFFECT_NOT_ESTABLISHED**. Keep the snow covariate and limitation in the scientific report. Do not mask snow pixels or adjust radiance.
+
+## 2. Dust — no independent nighttime validation; no causal claim
+- The 116-period MCD19A2 screen covers 2023-01-07 through 2025-05-28, 232 granules and 88,042,338 pixel-orbit records. It identifies 21,691 dust-model valid records and 18,283 best-quality dust-model records; the median daily dust-model share of strict records is 0%.
+- MCD19A2 aerosol model bits are algorithmic classifications, not mineral-dust ground truth. AOD measures total aerosol loading, and daytime retrievals do not directly measure the nighttime VIIRS aerosol path.
+- AERONET has no site inside Syria; nearest Migal is about 4.247 km outside the national boundary. Regional checks support only exploratory aerosol-loading consistency, not mineral-dust attribution to nighttime residuals.
+- The 7 April 2025 MERRA-2 DAP4 subset is successfully retrieved for 24 hourly samples and 59 Syrian grid-cell centres, but it is one coarse-grid model-reanalysis event, not independent observation or ground truth.
+- Decision: close the current dust investigation as **NOT_INDEPENDENTLY_VALIDATED / CAUSAL_EFFECT_NOT_ESTABLISHED**. Retain the MCD19A2 and MERRA-2 evidence as exploratory context only. Do not correct or filter production radiance based on dust.
+
+## 3. LUT provenance — partially established, monthly lineage not proven
+- The NOAA-20/J1 daily A1 crosswalk reconciles all 52 DNB SDR references across eight sampled A1 InputPointers; all metadata snapshots passed SHA-256 verification. It identifies VJ102DNB PGE 3.0.30 and VJ103DNB PGE 3.0.34, with NOAA-20 DNB LUT family versions changing from v3.1.1.9_20240523 to v3.1.1.10_20240814 in the sampled references.
+- This is upstream SDR source-LUT provenance for the sampled daily A1 references only. It does not prove the LUT history for every monthly pixel or the monthly PGE556 build.
+- The monthly VNP46A3 records expose PGEVersion 2.0.5 but do not establish the 2.0.5-0 versus 2.0.5-1 build distinction or the monthly Land/Water Mask code build. CMR metadata did not expose a corrected-LUT flag or LUT identifier.
+- Decision: close the available LUT trace as **PARTIAL_PROVENANCE_ESTABLISHED**. Explicitly record the monthly PGE/LWM build as **UNVERIFIED**. Do not claim that the corrected monthly LUT was used, and do not infer it from the NOAA-20 SDR LUT crosswalk.
+
+## 4. Platform calibration / bias — measured, not causally calibrated
+- The exact Syria ADM1 comparison covers 29 months, 58 tile-month records, 31,037,777 valid paired radiance pixels and 30,719,216 strict QA0/common-LWM pairs.
+- Exact-Syria pooled NOAA-20 minus Suomi-NPP bias is -0.07556 nW/cm²/sr for valid pairs and -0.07529 for strict pairs; strict MAE is 0.16894 and RMSE 5.85189. Monthly strict bias is negative in 26/29 months, positive in three, with a range from -0.38474 to +0.04263.
+- QA0/common-LWM filtering barely changes the pooled mean. Bias varies by surface class and baseline brightness; a single constant additive or multiplicative correction is not supported. Monthly event-window directionality does not isolate a single LUT event as the cause.
+- Decision: close the calibration investigation as **BIAS_QUANTIFIED / CAUSAL_ATTRIBUTION_NOT_ESTABLISHED**. Preserve both platform measurements separately. No inter-platform correction factor is authorized.
+
+## Overall scientific release decision
+The four investigations now have explicit dispositions. Snow and dust are not demonstrated causes; sampled NOAA-20 SDR LUT provenance is partly established but monthly PGE/LWM provenance remains unverified; the inter-platform bias is quantified but not independently calibrated or causally explained.
+
+The original monthly production series remains unchanged. These findings are limitations and interpretation rules for the final release, not reasons to redownload the archive or rebuild the 29-month series.
+
+## Evidence sources
+- `noaa20_snpp_ims_spatial_snow_residual_2026_12_06_adm1_complete/summary.json`
+- `noaa20_snpp_spatial_dust_snow_residual_2026_12_06_adm1_complete/summary.json`
+- `dust_validation_evidence_disposition_2026_12_05_v3/dust_validation_evidence_disposition.json`
+- `mcd19a2_syria_116date_dust_model_screen_2023_2025_20261207/mcd19a2_syria_116date_dust_model_screen_summary.json`
+- `merra2_20250407_syria_dust_event_subset_20261207/merra2_20250407_syria_dust_event_subset_summary.json`
+- `noaa20_sdr_lut_full_inputpointer_crosswalk_2026_12_06/summary.json`
+- `noaa20_snpp_lut_event_directionality_reconciliation_2026_12_06/summary.json`
+- `exact_syria_platform_bias_decomposition_2026_12_07/summary.json`
+- `calibration_reprocessing_lineage_audit_2026_11_25.json`
+
+
+## 5. October A1/L1B source-grid diagnostic and independent cloud-mask comparison
+
+The V7 source-grid diagnostic uses HDF-EOS latitude/longitude vectors as upper/left cell edges, not pixel centres. It covers 16 A1 granules, 31 A1-to-swath uses, 17 selected full-resolution geolocation swaths and 2,603,262 unique Syria grid cells. For the L1B QA0 nearest-pixel comparison, MAE is 0.001973 nW/(cm² sr), RMSE 0.252809 and Pearson r 0.999749; 99.484% of pairs are within 0.0001 and 99.983% within 1.0 nW/(cm² sr). The long tail remains material: p99.9 absolute error 0.411 and maximum 303.745. This is within-platform source-radiance lineage evidence for four days, not cross-platform calibration validation or proof of the complete L2G within-swath pixel-selection rule.
+
+The independent public MVCM CLDMSK comparison covers 452 tail cases, 452 matched controls and 13 verified public comparison granules. Aggregate clear/adjacency associations were observed, but they weakened or became inconsistent by platform/day and were not significant in the same-surface-only sensitivity. Within cases, the geometry-selected pixel was not significantly clearer or less cloud-adjacent than its nearest-centre alternative. Public MVCM CLDMSK is not the original A1-declared VNP35_L2/VJ135_L2 VCM input and is not treated as an equivalent substitute. The original VCM pointer set contains 39 unique references for 17–20 October; the earlier manifest held only 17, with 22 additional references outside it. The original mask lineage remains incomplete.
+
+The focused regression set after these corrections passed **46 tests, 0 failures and 1 third-party deprecation warning**. The previously recorded full suite remains 963 passed, 0 failed, 0 errors and 16 warnings; it was not rerun after the final documentation-only update.
+
+No raw input, production radiance, mask or correction factor was changed. No snow, dust or cross-platform correction is authorized.
