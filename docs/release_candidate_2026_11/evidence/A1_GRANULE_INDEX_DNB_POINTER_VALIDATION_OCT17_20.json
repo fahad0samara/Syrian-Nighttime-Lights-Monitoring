@@ -1,0 +1,3653 @@
+{
+  "audit": "A1 Granule index to InputPointer_DNB exact filename validation",
+  "period": "2026-10-17_to_2026-10-20",
+  "status": "PASS",
+  "method": "For each row in the independent 452-cell geometry-fingerprint result, reopen the referenced A1 HDF5 granule and compare its stored Granule index with the exact basename at that zero-based position in the same granule's InputPointer_DNB attribute. No UTC-nearest-time inference is used.",
+  "fingerprint_rows": 452,
+  "unique_a1_files_opened": 14,
+  "exact_pointer_index_matches": 452,
+  "mismatches_or_missing_inputs": 0,
+  "fingerprint_json": "C:\\Users\\fahad\\OneDrive\\Desktop\\Syrian Nighttime Lights Monitoring\\outputs\\new_study_2026\\A1_L1B_SOURCE_GEOMETRY_FINGERPRINT_OCT17_20_V1.json",
+  "fingerprint_json_sha256": "42244c300d6c0557cf9399defa710ba88793b6e45e6774d7c05f42d3c2f72779",
+  "a1_input_sha256": {
+    "VJ146A1.A2026290.h21v05.002.2026294171915.h5": "1bc109b051d39ffc7f4a6c97a9a0ed8d1cab9d35dd18b10d2bbee45e41a22409",
+    "VJ146A1.A2026290.h22v05.002.2026294172051.h5": "40ede58b6b7271d2bc9ef6b62382e68f84cf6cb0d0d1fbad6f65c0dee52e6d1e",
+    "VNP46A1.A2026290.h21v05.002.2026294170855.h5": "2ff29b699ba9068fe85540877da76a441c0eb58c7ac1c6bd57f4fd1f6612ed99",
+    "VNP46A1.A2026290.h22v05.002.2026294170912.h5": "8eaf9c73e1894173b995cb481d3c86d5b2bc1e5a28fdab3c3369e23083b8319d",
+    "VJ146A1.A2026291.h21v05.002.2026294185957.h5": "aae4453449cf452721486fc763960ab2b9dcf8996d245fd94f91ac37efa48d78",
+    "VJ146A1.A2026291.h22v05.002.2026294190811.h5": "5d31f13db954fa4bb3bb775cb0b4a0efcfe2f16611d86cf90e9055a474afc515",
+    "VNP46A1.A2026291.h21v05.002.2026294185121.h5": "b16426096e4ea6e7b1dc3e7d2af5fe38094db23d955a44d46ffdae77c1506c0c",
+    "VNP46A1.A2026291.h22v05.002.2026294185958.h5": "9084c13bc9a771218b3b40f7ba817f2cf2d6dbb5a1ea3fd83ae64a108a5cad17",
+    "VJ146A1.A2026292.h21v05.002.2026294204723.h5": "f3380228a307f843cf4abec67b6f0e2db6e35b0bcddab1a5b966c6e57c6d2dab",
+    "VJ146A1.A2026292.h22v05.002.2026294204714.h5": "65206ca37b4c6a449ef5c81874cc76e97e1b57cb26ce30d81515e8d4e817604d",
+    "VNP46A1.A2026292.h21v05.002.2026294204919.h5": "65f3c83324d1d5d8cf67ba72f23401b338104e8c8e808ef371949bceca9feb9f",
+    "VJ146A1.A2026293.h21v05.002.2026294223633.h5": "2f8584fdc7cde52b32bdcf74887803042851562a2bf9a505c525bb385ae3d123",
+    "VJ146A1.A2026293.h22v05.002.2026294224402.h5": "75fc9a4225c9f56edf347fb58115f82429aebf51dd725c806cfcb24c346c4ef5",
+    "VNP46A1.A2026293.h21v05.002.2026295190728.h5": "45f22e82b4a5ffa16ba12bc128ea644dc65cb5371ca23617cd2f7e5376bc415a"
+  },
+  "mismatch_examples": [],
+  "checks": [
+    {
+      "a1_file": "VJ146A1.A2026290.h21v05.002.2026294171915.h5",
+      "geo_file": "VJ103DNB.A2026290.2254.021.2026291041451.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026290.2254.021.2026291041451.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026290.h21v05.002.2026294171915.h5",
+      "geo_file": "VJ103DNB.A2026290.2254.021.2026291041451.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026290.2254.021.2026291041451.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026290.h21v05.002.2026294171915.h5",
+      "geo_file": "VJ103DNB.A2026290.2254.021.2026291041451.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026290.2254.021.2026291041451.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026290.h21v05.002.2026294171915.h5",
+      "geo_file": "VJ103DNB.A2026290.2254.021.2026291041451.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026290.2254.021.2026291041451.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026290.h21v05.002.2026294171915.h5",
+      "geo_file": "VJ103DNB.A2026290.2254.021.2026291041451.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026290.2254.021.2026291041451.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026290.h21v05.002.2026294171915.h5",
+      "geo_file": "VJ103DNB.A2026290.2254.021.2026291041451.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026290.2254.021.2026291041451.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026290.h21v05.002.2026294171915.h5",
+      "geo_file": "VJ103DNB.A2026290.2254.021.2026291041451.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026290.2254.021.2026291041451.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026290.h21v05.002.2026294171915.h5",
+      "geo_file": "VJ103DNB.A2026290.2254.021.2026291041451.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026290.2254.021.2026291041451.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026290.h21v05.002.2026294171915.h5",
+      "geo_file": "VJ103DNB.A2026290.2254.021.2026291041451.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026290.2254.021.2026291041451.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026290.h21v05.002.2026294171915.h5",
+      "geo_file": "VJ103DNB.A2026290.2254.021.2026291041451.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026290.2254.021.2026291041451.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026290.h21v05.002.2026294171915.h5",
+      "geo_file": "VJ103DNB.A2026290.2254.021.2026291041451.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026290.2254.021.2026291041451.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026290.h21v05.002.2026294171915.h5",
+      "geo_file": "VJ103DNB.A2026290.2254.021.2026291041451.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026290.2254.021.2026291041451.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026290.h21v05.002.2026294171915.h5",
+      "geo_file": "VJ103DNB.A2026290.2254.021.2026291041451.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026290.2254.021.2026291041451.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026290.h22v05.002.2026294172051.h5",
+      "geo_file": "VJ103DNB.A2026290.2254.021.2026291041451.nc",
+      "granule_index": 0,
+      "pointer_count": 1,
+      "pointer_at_index": "VJ103DNB.A2026290.2254.021.2026291041451.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "granule_index": 0,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "granule_index": 0,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "granule_index": 0,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "granule_index": 0,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "granule_index": 0,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "granule_index": 0,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "granule_index": 0,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "granule_index": 0,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "granule_index": 0,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "granule_index": 0,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "granule_index": 0,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "granule_index": 0,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "granule_index": 0,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "granule_index": 0,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "granule_index": 0,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "granule_index": 0,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "granule_index": 0,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "granule_index": 0,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "granule_index": 0,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "granule_index": 0,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "granule_index": 0,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "granule_index": 0,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "granule_index": 0,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "granule_index": 0,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "granule_index": 0,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "granule_index": 0,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "granule_index": 0,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "granule_index": 0,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "granule_index": 0,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "granule_index": 0,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "granule_index": 0,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "granule_index": 0,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "granule_index": 0,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "granule_index": 0,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "granule_index": 0,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "granule_index": 0,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "granule_index": 0,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "granule_index": 0,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.0036.002.2026290084731.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h22v05.002.2026294170912.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 2,
+      "pointer_count": 3,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h22v05.002.2026294170912.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 2,
+      "pointer_count": 3,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h22v05.002.2026294170912.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 2,
+      "pointer_count": 3,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h22v05.002.2026294170912.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 2,
+      "pointer_count": 3,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h22v05.002.2026294170912.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 2,
+      "pointer_count": 3,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h22v05.002.2026294170912.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 2,
+      "pointer_count": 3,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h22v05.002.2026294170912.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 2,
+      "pointer_count": 3,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h22v05.002.2026294170912.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 2,
+      "pointer_count": 3,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h22v05.002.2026294170912.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 2,
+      "pointer_count": 3,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026290.h22v05.002.2026294170912.h5",
+      "geo_file": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "granule_index": 2,
+      "pointer_count": 3,
+      "pointer_at_index": "VNP03DNB.A2026290.2236.002.2026291070030.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.0036.021.2026291060024.nc",
+      "granule_index": 0,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.0036.021.2026291060024.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.0036.021.2026291060024.nc",
+      "granule_index": 0,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.0036.021.2026291060024.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.0036.021.2026291060024.nc",
+      "granule_index": 0,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.0036.021.2026291060024.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.0036.021.2026291060024.nc",
+      "granule_index": 0,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.0036.021.2026291060024.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.0036.021.2026291060024.nc",
+      "granule_index": 0,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.0036.021.2026291060024.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.0036.021.2026291060024.nc",
+      "granule_index": 0,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.0036.021.2026291060024.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.0036.021.2026291060024.nc",
+      "granule_index": 0,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.0036.021.2026291060024.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.0036.021.2026291060024.nc",
+      "granule_index": 0,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.0036.021.2026291060024.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.0036.021.2026291060024.nc",
+      "granule_index": 0,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.0036.021.2026291060024.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 1,
+      "pointer_count": 2,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h22v05.002.2026294190811.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 0,
+      "pointer_count": 1,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026291.h22v05.002.2026294190811.h5",
+      "geo_file": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "granule_index": 0,
+      "pointer_count": 1,
+      "pointer_at_index": "VJ103DNB.A2026291.2236.021.2026292035800.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "granule_index": 3,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "granule_index": 3,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "granule_index": 3,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "granule_index": 3,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "granule_index": 3,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "granule_index": 3,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "granule_index": 3,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "granule_index": 3,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "granule_index": 3,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "granule_index": 3,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "granule_index": 3,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "granule_index": 3,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "granule_index": 3,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "granule_index": 3,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "granule_index": 3,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "granule_index": 3,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "granule_index": 3,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "granule_index": 3,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "granule_index": 3,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "granule_index": 3,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "granule_index": 3,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "granule_index": 3,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "granule_index": 3,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "granule_index": 3,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "granule_index": 3,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "granule_index": 3,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "granule_index": 3,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "granule_index": 3,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "granule_index": 3,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "geo_file": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "granule_index": 3,
+      "pointer_count": 4,
+      "pointer_at_index": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h22v05.002.2026294185958.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 5,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h22v05.002.2026294185958.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 5,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h22v05.002.2026294185958.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 5,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h22v05.002.2026294185958.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 5,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h22v05.002.2026294185958.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 5,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h22v05.002.2026294185958.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 5,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h22v05.002.2026294185958.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 5,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h22v05.002.2026294185958.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 5,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h22v05.002.2026294185958.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 5,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h22v05.002.2026294185958.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 5,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h22v05.002.2026294185958.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 5,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h22v05.002.2026294185958.h5",
+      "geo_file": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "granule_index": 1,
+      "pointer_count": 5,
+      "pointer_at_index": "VNP03DNB.A2026291.0018.002.2026291083052.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h22v05.002.2026294185958.h5",
+      "geo_file": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "granule_index": 4,
+      "pointer_count": 5,
+      "pointer_at_index": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h22v05.002.2026294185958.h5",
+      "geo_file": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "granule_index": 4,
+      "pointer_count": 5,
+      "pointer_at_index": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h22v05.002.2026294185958.h5",
+      "geo_file": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "granule_index": 4,
+      "pointer_count": 5,
+      "pointer_at_index": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h22v05.002.2026294185958.h5",
+      "geo_file": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "granule_index": 4,
+      "pointer_count": 5,
+      "pointer_at_index": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h22v05.002.2026294185958.h5",
+      "geo_file": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "granule_index": 4,
+      "pointer_count": 5,
+      "pointer_at_index": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026291.h22v05.002.2026294185958.h5",
+      "geo_file": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "granule_index": 4,
+      "pointer_count": 5,
+      "pointer_at_index": "VNP03DNB.A2026291.2354.002.2026292081557.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h22v05.002.2026294204714.h5",
+      "geo_file": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "granule_index": 1,
+      "pointer_count": 4,
+      "pointer_at_index": "VJ103DNB.A2026292.0018.021.2026292062859.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h22v05.002.2026294204714.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 2,
+      "pointer_count": 4,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h22v05.002.2026294204714.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 2,
+      "pointer_count": 4,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h22v05.002.2026294204714.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 2,
+      "pointer_count": 4,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h22v05.002.2026294204714.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 2,
+      "pointer_count": 4,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h22v05.002.2026294204714.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 2,
+      "pointer_count": 4,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h22v05.002.2026294204714.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 2,
+      "pointer_count": 4,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h22v05.002.2026294204714.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 2,
+      "pointer_count": 4,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h22v05.002.2026294204714.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 2,
+      "pointer_count": 4,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h22v05.002.2026294204714.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 2,
+      "pointer_count": 4,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h22v05.002.2026294204714.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 2,
+      "pointer_count": 4,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h22v05.002.2026294204714.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 2,
+      "pointer_count": 4,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h22v05.002.2026294204714.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 2,
+      "pointer_count": 4,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h22v05.002.2026294204714.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 2,
+      "pointer_count": 4,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h22v05.002.2026294204714.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 2,
+      "pointer_count": 4,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h22v05.002.2026294204714.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 2,
+      "pointer_count": 4,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h22v05.002.2026294204714.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 2,
+      "pointer_count": 4,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h22v05.002.2026294204714.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 2,
+      "pointer_count": 4,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h22v05.002.2026294204714.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 2,
+      "pointer_count": 4,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h22v05.002.2026294204714.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 2,
+      "pointer_count": 4,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h22v05.002.2026294204714.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 2,
+      "pointer_count": 4,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h22v05.002.2026294204714.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 2,
+      "pointer_count": 4,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026292.h22v05.002.2026294204714.h5",
+      "geo_file": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "granule_index": 2,
+      "pointer_count": 4,
+      "pointer_at_index": "VJ103DNB.A2026292.2218.021.2026293044727.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026292.h21v05.002.2026294204919.h5",
+      "geo_file": "VNP03DNB.A2026292.0000.002.2026292081557.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VNP03DNB.A2026292.0000.002.2026292081557.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026292.h21v05.002.2026294204919.h5",
+      "geo_file": "VNP03DNB.A2026292.2336.002.2026293062006.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VNP03DNB.A2026292.2336.002.2026293062006.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026292.h21v05.002.2026294204919.h5",
+      "geo_file": "VNP03DNB.A2026292.2336.002.2026293062006.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VNP03DNB.A2026292.2336.002.2026293062006.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026292.h21v05.002.2026294204919.h5",
+      "geo_file": "VNP03DNB.A2026292.2336.002.2026293062006.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VNP03DNB.A2026292.2336.002.2026293062006.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026293.h21v05.002.2026294223633.h5",
+      "geo_file": "VJ103DNB.A2026293.0000.021.2026293071641.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026293.0000.021.2026293071641.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026293.h21v05.002.2026294223633.h5",
+      "geo_file": "VJ103DNB.A2026293.0000.021.2026293071641.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026293.0000.021.2026293071641.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026293.h21v05.002.2026294223633.h5",
+      "geo_file": "VJ103DNB.A2026293.0000.021.2026293071641.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026293.0000.021.2026293071641.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026293.h21v05.002.2026294223633.h5",
+      "geo_file": "VJ103DNB.A2026293.0000.021.2026293071641.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026293.0000.021.2026293071641.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026293.h21v05.002.2026294223633.h5",
+      "geo_file": "VJ103DNB.A2026293.0000.021.2026293071641.nc",
+      "granule_index": 0,
+      "pointer_count": 3,
+      "pointer_at_index": "VJ103DNB.A2026293.0000.021.2026293071641.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VJ146A1.A2026293.h22v05.002.2026294224402.h5",
+      "geo_file": "VJ103DNB.A2026293.0000.021.2026293071641.nc",
+      "granule_index": 0,
+      "pointer_count": 5,
+      "pointer_at_index": "VJ103DNB.A2026293.0000.021.2026293071641.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026293.h21v05.002.2026295190728.h5",
+      "geo_file": "VNP03DNB.A2026293.2318.002.2026294054906.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VNP03DNB.A2026293.2318.002.2026294054906.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026293.h21v05.002.2026295190728.h5",
+      "geo_file": "VNP03DNB.A2026293.2318.002.2026294054906.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VNP03DNB.A2026293.2318.002.2026294054906.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026293.h21v05.002.2026295190728.h5",
+      "geo_file": "VNP03DNB.A2026293.2318.002.2026294054906.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VNP03DNB.A2026293.2318.002.2026294054906.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026293.h21v05.002.2026295190728.h5",
+      "geo_file": "VNP03DNB.A2026293.2318.002.2026294054906.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VNP03DNB.A2026293.2318.002.2026294054906.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026293.h21v05.002.2026295190728.h5",
+      "geo_file": "VNP03DNB.A2026293.2318.002.2026294054906.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VNP03DNB.A2026293.2318.002.2026294054906.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026293.h21v05.002.2026295190728.h5",
+      "geo_file": "VNP03DNB.A2026293.2318.002.2026294054906.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VNP03DNB.A2026293.2318.002.2026294054906.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026293.h21v05.002.2026295190728.h5",
+      "geo_file": "VNP03DNB.A2026293.2318.002.2026294054906.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VNP03DNB.A2026293.2318.002.2026294054906.nc",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "a1_file": "VNP46A1.A2026293.h21v05.002.2026295190728.h5",
+      "geo_file": "VNP03DNB.A2026293.2318.002.2026294054906.nc",
+      "granule_index": 1,
+      "pointer_count": 3,
+      "pointer_at_index": "VNP03DNB.A2026293.2318.002.2026294054906.nc",
+      "status": "EXACT_MATCH"
+    }
+  ],
+  "interpretation_limits": [
+    "This verifies the exact A1 Granule-index to InputPointer_DNB filename relationship for the fixed 452-row geometry-fingerprint sample.",
+    "It does not prove why the upstream L2G processor selected that source swath or which within-swath pixel-selection rule it used.",
+    "It does not validate the separate InputPointer_L2G_DNB, InputPointer_L2G_PNTR, or InputPointer_CM intermediate lineage.",
+    "The October 1-8 UTC_Time versus InputPointer_L2G_DNB nearest-HHMM comparison is a different diagnostic: it uses a different pointer attribute and compares pixel-time medians with filename acquisition tokens. It must not be used to overturn this direct index check or to infer the L2G selection algorithm."
+  ]
+}

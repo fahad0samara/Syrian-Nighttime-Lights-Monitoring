@@ -74,3 +74,10 @@ The independent public MVCM CLDMSK comparison covers 452 tail cases, 452 matched
 The focused regression set after these corrections passed **46 tests, 0 failures and 1 third-party deprecation warning**. The previously recorded full suite remains 963 passed, 0 failed, 0 errors and 16 warnings; it was not rerun after the final documentation-only update.
 
 No raw input, production radiance, mask or correction factor was changed. No snow, dust or cross-platform correction is authorized.
+
+
+### Exact A1 Granule-index to DNB-pointer validation (17–20 October)
+
+A separate read-only audit re-opened the 14 A1 granules represented by the 452-row geometry-fingerprint sample and checked each row's stored `granule_index` against the exact basename at that zero-based position in the same granule's `InputPointer_DNB` attribute. All **452/452** rows matched exactly; there were **0 mismatches**, and all 14 A1 inputs were uniquely located and opened. The reproducible script is `scripts/audit_a1_granule_index_to_dnb_pointer_oct17_20.py`; its JSON/Markdown evidence and per-input SHA-256 values are in `docs/release_candidate_2026_11/evidence/A1_GRANULE_INDEX_DNB_POINTER_VALIDATION_OCT17_20.*`.
+
+This confirms the direct A1 `Granule` → `InputPointer_DNB` filename relationship for the fixed geometry-fingerprint sample. It does not explain why L2G selected that swath or identify the internal within-swath pixel-selection rule. The separate 1–8 October `UTC_Time` versus `InputPointer_L2G_DNB` nearest-HHMM analysis uses a different pointer attribute and compares pixel-time medians with filename acquisition tokens; it is only a timing diagnostic and must not be interpreted as a contradictory validation of the `InputPointer_DNB` index. The unavailable `NPP_PTDN`, `NPP_DNBN` and `NPP_CMN` intermediates still prevent full reconstruction of the internal L2G lineage. No production data or radiance values were changed.
