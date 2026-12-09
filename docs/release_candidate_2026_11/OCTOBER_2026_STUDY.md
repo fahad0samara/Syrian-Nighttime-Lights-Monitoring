@@ -56,6 +56,16 @@ For the L1B QA0 matched population, 99.484% of pairs differ by no more than 0.00
 
 Reproduction: python scripts/analyze_a1_l1b_to_a1_grid_collocation_oct17_20_v7.py. Evidence: A1_L1B_PIXEL_LEVEL_SOURCE_COLLOCATION_OCT17_20_V7.json and matching .md.
 
+### Geometry-fingerprinted source-pixel reconstruction of the V7 residual tail
+
+The 452 A1 cells whose V7 nearest-centre residual exceeded 1 nW/(cm^2 sr) were re-examined using eight independent A1/L1B geometry fields: Sensor_Zenith, Sensor_Azimuth, Solar_Zenith, Solar_Azimuth, Lunar_Zenith, Lunar_Azimuth, Moon_Phase_Angle and Moon_Illumination_Fraction. Matching those fields to the exact L1B source swath named by the A1 DNB pointer produced one unique source-pixel match for all 452 cells (452/452; no ambiguous or unmatched cases).
+
+The geometry-identified L1B radiance agrees with A1 within 1e-4 nW/(cm^2 sr) for 449/452 cells. The remaining three identified L1B values are negative while the corresponding A1 values are zero; after applying a non-negative floor for this diagnostic comparison, all 452 agree within 1e-4, with a maximum absolute difference of 6.26e-6. The floor is consistent with the product's non-negative valid range, but the internal clipping operation is not explicitly documented in the available User Guide and remains an inference.
+
+The geometry-identified source pixel differs from the V7 nearest-centre proxy in all 452 cells. Its geolocation centre falls in the same A1 cell for 205 cases and in an adjacent A1 cell for 247. It is farther from the A1 cell centre than the nearest-centre proxy in 402 cases and closer in 50; its sensor zenith is lower/equal/higher in 190/23/239 cases. This explains why a nearest-centre proxy can produce large residuals even when the geometry-identified source radiance agrees with A1. It does not reconstruct the full L2G selection ranking: the NPP_PTDN intermediate pointer was not available, and these results do not prove the exact cloud/quality/geometry decision logic. No radiance correction or production-data change is justified.
+
+Reproduction: scripts/match_a1_l1b_geometry_for_case_control_sample_oct17_20_v1.py and scripts/analyze_a1_l1b_selected_vs_nearest_center_oct17_20_v1.py. Evidence: A1_L1B_SOURCE_GEOMETRY_FINGERPRINT_OCT17_20_V1.json and A1_L1B_SELECTED_VS_NEAREST_CENTER_OCT17_20_V1.json.
+
 
 ## A1 pointer inventory and independent public CLDMSK comparison (17-20 October)
 
