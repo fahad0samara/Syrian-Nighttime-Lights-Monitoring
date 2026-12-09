@@ -19,6 +19,10 @@ Observed on 9 December 2026 in the clean v456 source-only worktree (latest rerun
 
 The skips cover tests that require private local data, generated CSV/JSON/raster evidence, or the closure registry. A mixed legacy module (scripts/test_indicators_semantics.py) is handled at test-item granularity: its 20 self-contained unit tests execute, while only the one test requiring the private Syria GeoPackage is skipped. The 434 passing tests execute source-level, import-safety, output-guard and self-contained checks. The 16 warnings are third-party deprecations and existing legacy invalid-escape SyntaxWarnings.
 
+## GitHub Actions public-clone check
+
+The workflow `.github/workflows/public-source-tests.yml` runs on pull requests, pushes to `main` and `release/**`, and manual dispatch. It uses Ubuntu 24.04 and Python 3.13, installs the direct CI bootstrap requirements in `requirements-ci.txt`, runs `pip check`, then executes the same public-clone pytest suite. The direct pins are not a complete transitive lock; the first hosted run must pass before this installation path is considered validated. See `DEPENDENCY_REPRODUCIBILITY_GAP_2026_12_09.md` for the dependency limitations and next gate.
+
 ## Focused October 2026 regression
 
 The 12 October-study regression modules are included. They automatically skip in a clean public clone when the local October data/raw and outputs evidence trees are absent. With the complete local evidence present, the focused A1/L1B, public CLDMSK, geolocation, platform-bias, project-inventory and closure-documentation regression set passed **46 tests, 0 failures and 1 third-party deprecation warning** on 9 December 2026.
