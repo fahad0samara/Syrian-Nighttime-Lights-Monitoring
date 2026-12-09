@@ -54,7 +54,7 @@ jobs:
               if not line or line.startswith("#"):
                   continue
               name, version = line.split("==", 1)
-              expected[canonicalize_name(name)] = version.rstrip(" \\")
+              expected[canonicalize_name(name)] = version.split()[0]
 
           actual = {}
           for raw in subprocess.check_output(["python", "-m", "pip", "freeze"], text=True).splitlines():
