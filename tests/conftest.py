@@ -130,6 +130,17 @@ def _missing_paths_in_module(module: ModuleType) -> list[str]:
     return sorted(missing)
 
 
+# Mixed modules contain both source-only unit tests and tests that inspect a
+# private evidence file. Keep the exception at test-item granularity.
+MIXED_EVIDENCE_TESTS = {
+    "test_indicators_semantics.py": {
+        "test_authoritative_metadata_tile_bounds_and_crs": (
+            "data/processed/boundaries/syria_adm.gpkg"
+        )
+    }
+}
+
+
 def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
     if not PUBLIC_SOURCE_CLONE:
         return
@@ -141,6 +152,21 @@ def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
                 )
             )
             continue
+        module_name = Path(item.module.__file__).name
+        mixed_tests = MIXED_EVIDENCE_TESTS.get(module_name)
+        if mixed_tests is not None:
+            required_path = mixed_tests.get(item.originalname)
+            if required_path and not (PROJECT_ROOT / required_path).exists():
+                item.add_marker(
+                    pytest.mark.skip(
+                        reason=(
+                            "Requires private local evidence excluded from the "
+                            f"public source clone: {required_path}"
+                        )
+                    )
+                )
+            continue
+
         missing = _missing_paths_in_module(item.module)
         if missing:
             preview = ", ".join(missing[:3])
