@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 import h5py
 
-ROOT = Path(r"C:\Users\fahad\OneDrive\Desktop\Syrian Nighttime Lights Monitoring")
+ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import audit_noaa20_snpp_spatial_dust_snow_residual_20261206 as base  # noqa: E402
 

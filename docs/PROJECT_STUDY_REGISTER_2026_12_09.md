@@ -280,7 +280,7 @@ The authoritative scientific-gate decisions and final closure linkage are consol
 
 The October 17–20 A1/L1B V7 diagnostic is registered above as within-platform source-radiance lineage evidence using HDF-EOS upper/left cell-edge registration. Its 2,603,262 unique Syria cells, 99.484% near-exact share (absolute error <=0.0001 nW/(cm² sr)), and 303.745 maximum-error tail are specific to this four-day sample. The independent public MVCM case-control analysis is a distinct product from the original A1 VCM inputs and does not establish source-pixel selection causality. See outputs/new_study_2026/A1_PUBLIC_CLDMSK_CASE_CONTROL_INTERPRETATION_OCT17_20_V1.md.
 
-The current recorded technical checkpoint is 963 passed tests, 0 failed, 0 errors and 16 warnings; authoritative artifact manifest v455 contains 5,219 verified entries. Project status remains PARTIALLY_COMPLETE; this does not imply operational certification or ministry approval.
+The earlier full-suite technical checkpoint recorded 963 passed tests, 0 failed, 0 errors and 16 warnings. It was followed by the authoritative local artifact manifest v456, which contains 5,229 verified entries (see the final closure report). Project status remains PARTIALLY_COMPLETE; this does not imply operational certification or ministry approval.
 
 
 ## 9 December 2026 — regression-test correction
