@@ -13,9 +13,9 @@ From the repository root, run:
     $env:PYTEST_DISABLE_PLUGIN_AUTOLOAD = "1"
     python -m pytest -q --tb=no
 
-Observed on 9 December 2026 in the clean v456 source-only worktree:
+Observed on 9 December 2026 in the clean v456 source-only worktree (latest rerun):
 
-**434 passed, 531 skipped, 0 failed, 16 warnings** in 50.58 seconds.
+**434 passed, 531 skipped, 0 failed, 16 warnings** in 47.80 seconds.
 
 The skips cover tests that require private local data, generated CSV/JSON/raster evidence, or the closure registry. A mixed legacy module (scripts/test_indicators_semantics.py) is handled at test-item granularity: its 20 self-contained unit tests execute, while only the one test requiring the private Syria GeoPackage is skipped. The 434 passing tests execute source-level, import-safety, output-guard and self-contained checks. The 16 warnings are third-party deprecations and existing legacy invalid-escape SyntaxWarnings.
 
