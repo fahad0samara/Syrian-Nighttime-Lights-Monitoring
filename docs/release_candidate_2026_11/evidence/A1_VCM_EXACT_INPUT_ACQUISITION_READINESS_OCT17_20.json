@@ -1,0 +1,382 @@
+{
+  "audit": "Exact A1-referenced VCM input acquisition readiness",
+  "period": "2026-10-17_to_2026-10-20",
+  "method": "Read InputPointer from local A1 HDF5 granules for DOY 290-293; deduplicate exact VNP35_L2/VJ135_L2 filenames; cross-reference the previously recorded LAADS HTTP HEAD inventory. No HTTP GET and no payload download performed.",
+  "a1_granules_opened": 16,
+  "a1_granule_sha256": [
+    {
+      "file": "VJ146A1.A2026290.h21v05.002.2026294171915.h5",
+      "sha256": "1bc109b051d39ffc7f4a6c97a9a0ed8d1cab9d35dd18b10d2bbee45e41a22409"
+    },
+    {
+      "file": "VJ146A1.A2026290.h22v05.002.2026294172051.h5",
+      "sha256": "40ede58b6b7271d2bc9ef6b62382e68f84cf6cb0d0d1fbad6f65c0dee52e6d1e"
+    },
+    {
+      "file": "VNP46A1.A2026290.h21v05.002.2026294170855.h5",
+      "sha256": "2ff29b699ba9068fe85540877da76a441c0eb58c7ac1c6bd57f4fd1f6612ed99"
+    },
+    {
+      "file": "VNP46A1.A2026290.h22v05.002.2026294170912.h5",
+      "sha256": "8eaf9c73e1894173b995cb481d3c86d5b2bc1e5a28fdab3c3369e23083b8319d"
+    },
+    {
+      "file": "VJ146A1.A2026291.h21v05.002.2026294185957.h5",
+      "sha256": "aae4453449cf452721486fc763960ab2b9dcf8996d245fd94f91ac37efa48d78"
+    },
+    {
+      "file": "VJ146A1.A2026291.h22v05.002.2026294190811.h5",
+      "sha256": "5d31f13db954fa4bb3bb775cb0b4a0efcfe2f16611d86cf90e9055a474afc515"
+    },
+    {
+      "file": "VNP46A1.A2026291.h21v05.002.2026294185121.h5",
+      "sha256": "b16426096e4ea6e7b1dc3e7d2af5fe38094db23d955a44d46ffdae77c1506c0c"
+    },
+    {
+      "file": "VNP46A1.A2026291.h22v05.002.2026294185958.h5",
+      "sha256": "9084c13bc9a771218b3b40f7ba817f2cf2d6dbb5a1ea3fd83ae64a108a5cad17"
+    },
+    {
+      "file": "VJ146A1.A2026292.h21v05.002.2026294204723.h5",
+      "sha256": "f3380228a307f843cf4abec67b6f0e2db6e35b0bcddab1a5b966c6e57c6d2dab"
+    },
+    {
+      "file": "VJ146A1.A2026292.h22v05.002.2026294204714.h5",
+      "sha256": "65206ca37b4c6a449ef5c81874cc76e97e1b57cb26ce30d81515e8d4e817604d"
+    },
+    {
+      "file": "VNP46A1.A2026292.h21v05.002.2026294204919.h5",
+      "sha256": "65f3c83324d1d5d8cf67ba72f23401b338104e8c8e808ef371949bceca9feb9f"
+    },
+    {
+      "file": "VNP46A1.A2026292.h22v05.002.2026294205734.h5",
+      "sha256": "75d059c7838a1bc7fd4684ad39e37b5f4bfa4cdbac63d5fbc2b5477c44a33884"
+    },
+    {
+      "file": "VJ146A1.A2026293.h21v05.002.2026294223633.h5",
+      "sha256": "2f8584fdc7cde52b32bdcf74887803042851562a2bf9a505c525bb385ae3d123"
+    },
+    {
+      "file": "VJ146A1.A2026293.h22v05.002.2026294224402.h5",
+      "sha256": "75fc9a4225c9f56edf347fb58115f82429aebf51dd725c806cfcb24c346c4ef5"
+    },
+    {
+      "file": "VNP46A1.A2026293.h21v05.002.2026295190728.h5",
+      "sha256": "45f22e82b4a5ffa16ba12bc128ea644dc65cb5371ca23617cd2f7e5376bc415a"
+    },
+    {
+      "file": "VNP46A1.A2026293.h22v05.002.2026295190729.h5",
+      "sha256": "221a756d715acc465b4affcb0ec14506e079073225cdd2f993d0280175bc43ff"
+    }
+  ],
+  "families": {
+    "VNP35_L2": {
+      "unique_a1_references": 22,
+      "head_records_found": 22,
+      "http_200": 22,
+      "known_sizes": 22,
+      "expected_bytes": 107425539,
+      "files": [
+        {
+          "family": "VNP35_L2",
+          "filename": "VNP35_L2.A2026290.0030.002.2026294134832.hdf",
+          "head_status": 200,
+          "size_bytes": 6926647,
+          "head_record_found": true
+        },
+        {
+          "family": "VNP35_L2",
+          "filename": "VNP35_L2.A2026290.0036.002.2026294134820.hdf",
+          "head_status": 200,
+          "size_bytes": 4552960,
+          "head_record_found": true
+        },
+        {
+          "family": "VNP35_L2",
+          "filename": "VNP35_L2.A2026290.0212.002.2026294160944.hdf",
+          "head_status": 200,
+          "size_bytes": 6850976,
+          "head_record_found": true
+        },
+        {
+          "family": "VNP35_L2",
+          "filename": "VNP35_L2.A2026290.2230.002.2026294160947.hdf",
+          "head_status": 200,
+          "size_bytes": 5876693,
+          "head_record_found": true
+        },
+        {
+          "family": "VNP35_L2",
+          "filename": "VNP35_L2.A2026290.2236.002.2026294160951.hdf",
+          "head_status": 200,
+          "size_bytes": 3551263,
+          "head_record_found": true
+        },
+        {
+          "family": "VNP35_L2",
+          "filename": "VNP35_L2.A2026291.0012.002.2026294160944.hdf",
+          "head_status": 200,
+          "size_bytes": 6681743,
+          "head_record_found": true
+        },
+        {
+          "family": "VNP35_L2",
+          "filename": "VNP35_L2.A2026291.0018.002.2026294160944.hdf",
+          "head_status": 200,
+          "size_bytes": 3174855,
+          "head_record_found": true
+        },
+        {
+          "family": "VNP35_L2",
+          "filename": "VNP35_L2.A2026291.0154.002.2026294181609.hdf",
+          "head_status": 200,
+          "size_bytes": 6673041,
+          "head_record_found": true
+        },
+        {
+          "family": "VNP35_L2",
+          "filename": "VNP35_L2.A2026291.2212.002.2026294181616.hdf",
+          "head_status": 200,
+          "size_bytes": 5645631,
+          "head_record_found": true
+        },
+        {
+          "family": "VNP35_L2",
+          "filename": "VNP35_L2.A2026291.2218.002.2026294181614.hdf",
+          "head_status": 200,
+          "size_bytes": 3622877,
+          "head_record_found": true
+        },
+        {
+          "family": "VNP35_L2",
+          "filename": "VNP35_L2.A2026291.2354.002.2026294181616.hdf",
+          "head_status": 200,
+          "size_bytes": 6107816,
+          "head_record_found": true
+        },
+        {
+          "family": "VNP35_L2",
+          "filename": "VNP35_L2.A2026292.0000.002.2026294181616.hdf",
+          "head_status": 200,
+          "size_bytes": 2374627,
+          "head_record_found": true
+        },
+        {
+          "family": "VNP35_L2",
+          "filename": "VNP35_L2.A2026292.0136.002.2026294200921.hdf",
+          "head_status": 200,
+          "size_bytes": 5778332,
+          "head_record_found": true
+        },
+        {
+          "family": "VNP35_L2",
+          "filename": "VNP35_L2.A2026292.2154.002.2026294200914.hdf",
+          "head_status": 200,
+          "size_bytes": 4531627,
+          "head_record_found": true
+        },
+        {
+          "family": "VNP35_L2",
+          "filename": "VNP35_L2.A2026292.2200.002.2026294200913.hdf",
+          "head_status": 200,
+          "size_bytes": 3200178,
+          "head_record_found": true
+        },
+        {
+          "family": "VNP35_L2",
+          "filename": "VNP35_L2.A2026292.2336.002.2026294200915.hdf",
+          "head_status": 200,
+          "size_bytes": 5823620,
+          "head_record_found": true
+        },
+        {
+          "family": "VNP35_L2",
+          "filename": "VNP35_L2.A2026292.2342.002.2026294200916.hdf",
+          "head_status": 200,
+          "size_bytes": 2843514,
+          "head_record_found": true
+        },
+        {
+          "family": "VNP35_L2",
+          "filename": "VNP35_L2.A2026293.0118.002.2026294220143.hdf",
+          "head_status": 200,
+          "size_bytes": 5650839,
+          "head_record_found": true
+        },
+        {
+          "family": "VNP35_L2",
+          "filename": "VNP35_L2.A2026293.2136.002.2026294220140.hdf",
+          "head_status": 200,
+          "size_bytes": 4937364,
+          "head_record_found": true
+        },
+        {
+          "family": "VNP35_L2",
+          "filename": "VNP35_L2.A2026293.2142.002.2026294220146.hdf",
+          "head_status": 200,
+          "size_bytes": 4182096,
+          "head_record_found": true
+        },
+        {
+          "family": "VNP35_L2",
+          "filename": "VNP35_L2.A2026293.2318.002.2026294220952.hdf",
+          "head_status": 200,
+          "size_bytes": 5873834,
+          "head_record_found": true
+        },
+        {
+          "family": "VNP35_L2",
+          "filename": "VNP35_L2.A2026293.2324.002.2026294220945.hdf",
+          "head_status": 200,
+          "size_bytes": 2565006,
+          "head_record_found": true
+        }
+      ]
+    },
+    "VJ135_L2": {
+      "unique_a1_references": 17,
+      "head_records_found": 17,
+      "http_200": 17,
+      "known_sizes": 17,
+      "expected_bytes": 83195130,
+      "files": [
+        {
+          "family": "VJ135_L2",
+          "filename": "VJ135_L2.A2026290.0054.002.2026294133952.hdf",
+          "head_status": 200,
+          "size_bytes": 5734241,
+          "head_record_found": true
+        },
+        {
+          "family": "VJ135_L2",
+          "filename": "VJ135_L2.A2026290.2118.002.2026294162344.hdf",
+          "head_status": 200,
+          "size_bytes": 4731184,
+          "head_record_found": true
+        },
+        {
+          "family": "VJ135_L2",
+          "filename": "VJ135_L2.A2026290.2254.002.2026294162344.hdf",
+          "head_status": 200,
+          "size_bytes": 5606718,
+          "head_record_found": true
+        },
+        {
+          "family": "VJ135_L2",
+          "filename": "VJ135_L2.A2026291.0036.002.2026294162508.hdf",
+          "head_status": 200,
+          "size_bytes": 5403073,
+          "head_record_found": true
+        },
+        {
+          "family": "VJ135_L2",
+          "filename": "VJ135_L2.A2026291.2236.002.2026294181917.hdf",
+          "head_status": 200,
+          "size_bytes": 4634634,
+          "head_record_found": true
+        },
+        {
+          "family": "VJ135_L2",
+          "filename": "VJ135_L2.A2026292.0012.002.2026294182044.hdf",
+          "head_status": 200,
+          "size_bytes": 6127686,
+          "head_record_found": true
+        },
+        {
+          "family": "VJ135_L2",
+          "filename": "VJ135_L2.A2026292.0018.002.2026294182046.hdf",
+          "head_status": 200,
+          "size_bytes": 3756357,
+          "head_record_found": true
+        },
+        {
+          "family": "VJ135_L2",
+          "filename": "VJ135_L2.A2026292.0154.002.2026294201211.hdf",
+          "head_status": 200,
+          "size_bytes": 5892154,
+          "head_record_found": true
+        },
+        {
+          "family": "VJ135_L2",
+          "filename": "VJ135_L2.A2026292.2212.002.2026294201213.hdf",
+          "head_status": 200,
+          "size_bytes": 5380695,
+          "head_record_found": true
+        },
+        {
+          "family": "VJ135_L2",
+          "filename": "VJ135_L2.A2026292.2218.002.2026294201210.hdf",
+          "head_status": 200,
+          "size_bytes": 4058852,
+          "head_record_found": true
+        },
+        {
+          "family": "VJ135_L2",
+          "filename": "VJ135_L2.A2026292.2354.002.2026294201210.hdf",
+          "head_status": 200,
+          "size_bytes": 5177001,
+          "head_record_found": true
+        },
+        {
+          "family": "VJ135_L2",
+          "filename": "VJ135_L2.A2026293.0000.002.2026294201347.hdf",
+          "head_status": 200,
+          "size_bytes": 3370032,
+          "head_record_found": true
+        },
+        {
+          "family": "VJ135_L2",
+          "filename": "VJ135_L2.A2026293.0136.002.2026294215718.hdf",
+          "head_status": 200,
+          "size_bytes": 5863894,
+          "head_record_found": true
+        },
+        {
+          "family": "VJ135_L2",
+          "filename": "VJ135_L2.A2026293.2154.002.2026294215714.hdf",
+          "head_status": 200,
+          "size_bytes": 5339995,
+          "head_record_found": true
+        },
+        {
+          "family": "VJ135_L2",
+          "filename": "VJ135_L2.A2026293.2200.002.2026294215717.hdf",
+          "head_status": 200,
+          "size_bytes": 3664953,
+          "head_record_found": true
+        },
+        {
+          "family": "VJ135_L2",
+          "filename": "VJ135_L2.A2026293.2336.002.2026294215729.hdf",
+          "head_status": 200,
+          "size_bytes": 5607286,
+          "head_record_found": true
+        },
+        {
+          "family": "VJ135_L2",
+          "filename": "VJ135_L2.A2026293.2342.002.2026294215717.hdf",
+          "head_status": 200,
+          "size_bytes": 2846375,
+          "head_record_found": true
+        }
+      ]
+    }
+  },
+  "unique_vcm_files": 39,
+  "all_exact_names_in_head_inventory": true,
+  "all_head_status_200": true,
+  "all_sizes_known": true,
+  "expected_payload_bytes": 190620669,
+  "expected_payload_mb_decimal": 190.620669,
+  "free_bytes_on_project_volume_at_audit": 1310007296,
+  "free_gb_decimal_at_audit": 1.310007296,
+  "storage_gate": "PASS_WITH_15_PERCENT_RESERVE",
+  "authorization_gate": "NOT_VERIFIED_BY_HEAD; prior LAADS readiness record states VNP35_L2/VJ135_L2 GET requires product terms acceptance after an earlier LICENSE_REQUIRED response. Do not infer GET authorization from HTTP HEAD 200.",
+  "decision": "DO_NOT_DOWNLOAD_UNTIL_GET_AUTHORIZATION_IS_CONFIRMED_BY_USER-ACCEPTED_PRODUCT_TERMS_AND_A_SMALL_AUTHORIZED_GET; once authorized, this exact 39-file subset fits the currently observed storage reserve.",
+  "input_head_inventory_sha256": "d5ad04a0216491f69740292cb47613db8ff2f3ab990eb59a109a22fa97a6fa48",
+  "interpretation_limits": [
+    "HEAD status and Content-Length establish URL response and expected size only; they do not prove GET authorization or accepted product terms.",
+    "This covers the exact A1-declared VCM inputs for 17-20 October only, not the other A1 intermediate pointer families.",
+    "The VCM mask is upstream context and still does not by itself reveal the complete L2G pixel-selection algorithm."
+  ]
+}

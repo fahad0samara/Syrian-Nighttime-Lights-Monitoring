@@ -319,3 +319,12 @@ A read-only audit of the fixed 452-cell residual-tail sample compared each geome
 The A1 output `QF_Cloud_Mask` screen on these same 452 residual-tail cells reports 1 snow/ice flag, 0 shadow flags, and 8 cirrus flags; cloud-confidence codes are 435 confident-clear, 3 probably-clear, 0 probably-cloudy, and 14 confident-cloudy; cloud-mask quality is 346 medium and 106 high. This is the gridded A1 output mask, not the original `VNP35_L2`/`VJ135_L2` VCM input mask named in A1 provenance. The source VCM files are not locally available, so these output-mask counts cannot establish why L2G selected a pixel.
 
 Reproducible audit: `scripts/audit_a1_selected_pixel_qa_geometry_parity_oct17_20.py`; JSON/Markdown evidence: `docs/release_candidate_2026_11/evidence/A1_SELECTED_PIXEL_QA_GEOMETRY_PARITY_OCT17_20.*`. The audit records SHA-256 for its three input artifacts. The sample is a fixed residual-tail diagnostic, not a representative sample of all Syrian A1 cells. No production values or radiance corrections were changed.
+
+
+### Exact upstream VCM acquisition gate (17–20 October)
+
+Re-opened all **16 A1 granules** for DOY 290–293 and extracted their comma-delimited `InputPointer` attributes. This yields **39 unique exact VCM inputs**: 22 `VNP35_L2` and 17 `VJ135_L2`. All 39 exact filenames are present in the existing LAADS HEAD inventory with HTTP 200 and known Content-Length. Their combined expected payload is **190,620,669 bytes (190.621 MB decimal)**. At the time of this audit, the project volume had **1,310,007,296 bytes (1.310 GB decimal)** free, enough for this exact subset with a 15% reserve.
+
+This corrects the overly broad 462-file acquisition estimate for the narrower VCM-only question: storage is not the immediate blocker for these 39 files. **GET authorization remains unverified**: HEAD 200 does not establish product-term acceptance, and the prior LAADS readiness record documents a `LICENSE_REQUIRED` gate for `VNP35_L2`/`VJ135_L2`. No GET was attempted and no download was started. Do not treat the independent public CLDMSK product as a substitute for these A1-declared inputs.
+
+Reproducible audit: `scripts/audit_a1_vcm_exact_input_acquisition_readiness_oct17_20.py`; JSON/Markdown evidence: `docs/release_candidate_2026_11/evidence/A1_VCM_EXACT_INPUT_ACQUISITION_READINESS_OCT17_20.*`. The audit reads local A1 pointer attributes and the saved HEAD inventory only; it performs no network request.
