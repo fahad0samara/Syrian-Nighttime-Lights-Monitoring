@@ -45,7 +45,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project-root", type=Path, required=True)
     parser.add_argument("--output-json", type=Path, required=True)
-    parser.add_argument("--sample-size", type=int, default=64)
+    parser.add_argument("--sample-size", type=int, default=452)
     args = parser.parse_args()
     root = args.project_root.resolve()
     raw = root / "data/raw/new_study_2026"
@@ -216,7 +216,7 @@ def main() -> None:
     report = {
         "status": "PASS" if not false_matches else "FAIL",
         "purpose": "Same-day, same-platform alternate-swath negative control for native-precision A1 geometry fingerprints.",
-        "sample_method": "64 (or requested N) evenly spaced indices from the 452 residual-tail rows using numpy.linspace; integer indices recorded below.",
+        "sample_method": "All 452 residual-tail rows by default; if a smaller sample-size is requested, evenly spaced indices are selected with numpy.linspace. Exact source-row indices are recorded below.",
         "sample_indices_in_452_row_source": indices.tolist(),
         "sample_size": len(targets),
         "control_swaths_tested": len(control_results),
