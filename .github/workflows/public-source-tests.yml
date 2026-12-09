@@ -41,5 +41,35 @@ jobs:
       - name: Record resolved dependency set
         run: python -m pip freeze
 
+      - name: Verify exact locked dependency set
+        run: |
+          python - <<'PY'
+          import subprocess
+          from pathlib import Path
+          from packaging.utils import canonicalize_name
+
+          expected = {}
+          for raw in Path("requirements-ci.hash.lock").read_text(encoding="utf-8").splitlines():
+              line = raw.strip()
+              if not line or line.startswith("#"):
+                  continue
+              name, version = line.split("==", 1)
+              expected[canonicalize_name(name)] = version.rstrip(" \\")
+
+          actual = {}
+          for raw in subprocess.check_output(["python", "-m", "pip", "freeze"], text=True).splitlines():
+              if "==" not in raw:
+                  raise SystemExit(f"Unexpected non-pinned freeze entry: {raw}")
+              name, version = raw.split("==", 1)
+              actual[canonicalize_name(name)] = version
+
+          missing = sorted(set(expected) - set(actual))
+          extra = sorted(set(actual) - set(expected))
+          mismatched = sorted((name, expected[name], actual[name]) for name in set(expected) & set(actual) if expected[name] != actual[name])
+          if missing or extra or mismatched:
+              raise SystemExit(f"Lock mismatch: missing={missing}, extra={extra}, mismatched={mismatched}")
+          print(f"Exact dependency lock verified: {len(expected)} distributions match pip freeze.")
+          PY
+
       - name: Run public-clone test suite
         run: python -m pytest -q --tb=short -rs
