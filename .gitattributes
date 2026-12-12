@@ -1,0 +1,2 @@
+# Preserve authenticated NASA DAS response snapshots byte-for-byte; source metadata contains meaningful trailing spacing.
+*.das -text

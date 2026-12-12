@@ -1,10 +1,9 @@
-> **Public repository scope:** this GitHub repository publishes source code and documentation only. The local `data/` and `outputs/` trees, raw NASA granules, generated tables, private evidence inventories and the local closure manifest are intentionally excluded by `.gitignore`. Paths to those artifacts in the reports identify the local evidence store; they are not files distributed in a public clone. No credentials or access tokens are included.
-# Project study register and full local evidence index
+﻿# Project study register and full local evidence index
 
-**Audit date:** 9 December 2026
-**Project status:** PARTIALLY_COMPLETE (unchanged)
+**Audit date:** 9 December 2026  
+**Project status:** PARTIALLY_COMPLETE (unchanged)  
 **Local scope:** inventory v13 snapshot: 12,902 files / 25.77 GB; 3,245 raster-format files across data, outputs, scratch, docs, scripts and tests; .git and transient Python/test caches excluded. One pre-existing .part remains in legacy data/raw/rasters (present in v10, outside the October study); the October study contains 238 raw files / 8.91 GB and has zero partial downloads.
-**Raster-format inventory:** 3,245 files across the full scanned roots.
+**Raster-format inventory:** 3,245 files across the full scanned roots.  
 **Study evidence directories:** 99 directories with 5,826 files / 14.35 GB (directory totals overlap nested roots and must not be added to project-wide totals).
 
 ## 1. Scope clarification
@@ -31,23 +30,6 @@ The 29-month January 2023-May 2025 VIIRS monthly archive is one research stream,
 - 2,625,283 raw source pixels were mapped to 2,603,262 unique A1 grid cells inside the exact Syria ADM0 polygon, using the HDFEOS 15-arc-second upper/left grid-edge coordinates and the corresponding cell-centre offset.
 - Among the selected L1B QA0 matches, 99.484% differ by no more than 0.0001 nW/(cm^2 sr), and 99.983% by no more than 1.0. The p99.9 absolute error is 0.411 and the maximum is 303.745; the bright-radiance tail requires separate investigation.
 - This is within-platform source-radiance lineage evidence for four days only. It does not establish NOAA-20/Suomi-NPP calibration equivalence or justify a correction factor.
-
-### Geometry-fingerprinted source-pixel reconstruction of the V7 residual tail
-
-The 452 A1 cells whose V7 nearest-centre residual exceeded 1 nW/(cm^2 sr) were re-examined using eight A1/L1B geometry fields: Sensor_Zenith, Sensor_Azimuth, Solar_Zenith, Solar_Azimuth, Lunar_Zenith, Lunar_Azimuth, Moon_Phase_Angle and Moon_Illumination_Fraction. Matching those fields to the exact L1B source swath named by the A1 DNB pointer produced one unique source-pixel match for all 452 cells (452/452; no ambiguous or unmatched cases) within the original 3x3-cell / 1,000 m search window.
-
-A subsequent full-swath specificity audit tested the same eight-field fingerprints against every eligible pixel in each of the 21 referenced L1B/GEO source-swath groups, without the 3x3-cell or 1,000 m spatial restriction. Eligible pixels required finite in-range geolocation, GEO quality flag 0, L1B DNB QA 0, and non-fill values in all eight geometry fields; each group contained approximately 13.0-13.13 million eligible pixels. At the native packed-value tolerance of 0.5 raw units, all 452 targets had exactly one full-swath match, and that match was the same raw GEO row/column selected by the original local search (452/452). This establishes empirical full-swath uniqueness at native stored precision for these source swaths; it does not prove the internal L2G selection rule.
-
-The eight fields are not eight statistically independent observations. All are stored as int16 with scale_factor 0.01; 0.5 raw units therefore enforces exact equality of packed values. Relaxing the tolerance to 1 raw unit (0.01 degrees for angular fields and 0.01 percentage point for Moon_Illumination_Fraction) produced multiple full-swath candidates for 36/452 targets; at 2 raw units, 348/452 were multiple; at 5 raw units, 450/452 were multiple. In a fixed, evenly spaced 32-target leave-one-field-out sensitivity sample, omitting Sensor_Azimuth produced multiple candidates for 11/32 targets, while omitting any one of the other seven fields left all 32 unique. This indicates redundancy among the geometry fields and particular discriminating value in Sensor_Azimuth in that sample; it is not an exhaustive field-importance analysis. A same-day, same-platform alternate-swath negative control was then run on a complete set of all 452 residual-tail targets. Each target was compared against every available local GEO swath from the same UTC date and platform except its true source swath; each alternate GEO was paired to its L1B file by product/date/HHMM. This yielded 14 alternate swaths and 528 target-control comparisons, with approximately 13.0-13.13 million eligible QA0/non-fill pixels per swath. At exact equality of all eight native packed geometry values (zero raw-unit tolerance), there were 0 false matches in 528 comparisons. This is a useful falsification result for the fixed sample and local inventory, not a universal false-match probability; only alternate swaths available in the local Oct 17-20 inventory were tested.
-
-The reproducible audit is `scripts/audit_a1_l1b_geometry_fingerprint_negative_controls_oct17_20.py`; its machine-readable result and per-input SHA-256 inventory are in `docs/release_candidate_2026_11/evidence/A1_L1B_GEOMETRY_NEGATIVE_CONTROL_OCT17_20.json`, with a readable summary beside it. Accordingly, describe the combined evidence as a native-precision, full-swath geometry fingerprint with strong empirical source-pixel lineage and a clean, bounded alternate-swath negative control, not as eight independent confirmations or proof of the L2G algorithm.
-
-
-The geometry-identified L1B radiance agrees with A1 within 1e-4 nW/(cm^2 sr) for 449/452 cells. The remaining three identified L1B values are negative while the corresponding A1 values are zero; after applying a non-negative floor for this diagnostic comparison, all 452 agree within 1e-4, with a maximum absolute difference of 6.26e-6. The floor is consistent with the product's non-negative valid range, but the internal clipping operation is not explicitly documented in the available User Guide and remains an inference.
-
-The geometry-identified source pixel differs from the V7 nearest-centre proxy in all 452 cells. Its geolocation centre falls in the same A1 cell for 205 cases and in an adjacent A1 cell for 247. It is farther from the A1 cell centre than the nearest-centre proxy in 402 cases and closer in 50; its sensor zenith is lower/equal/higher in 190/23/239 cases. This explains why a nearest-centre proxy can produce large residuals even when the geometry-identified source radiance agrees with A1. It does not reconstruct the full L2G selection ranking: the NPP_PTDN intermediate pointer was not available, and these results do not prove the exact cloud/quality/geometry decision logic. No radiance correction or production-data change is justified.
-
-Prerequisites: the verified 17-20 October 2026 A1, full-resolution GEO and L1B granules under `data/raw/new_study_2026/`, the Syria ADM0 boundary at `data/raw/boundaries/unzipped/syr_admin0.shp`, and the upstream V7 collocation and selected-swath inventory JSONs named by the scripts. (1) Run `scripts/analyze_a1_l1b_neighbor_pixel_forensics_oct17_20_v1.py` to create `A1_L1B_NEIGHBOR_PIXEL_MATCH_FORENSICS_OCT17_20_V1.json`; this is the direct input to the fingerprint step. (2) Run `scripts/analyze_a1_l1b_source_geometry_fingerprint_oct17_20_v1.py` to generate the 452-cell geometry-fingerprint JSON/CSV/Markdown. (3) Run `scripts/analyze_a1_l1b_selected_vs_nearest_center_oct17_20_v1.py` to compare identified source pixels with the V7 nearest-centre proxy. (4) Run `scripts/match_a1_l1b_geometry_for_case_control_sample_oct17_20_v1.py` only for the separate 452-case/452-control geometry-matched sample; it also consumes the fingerprint JSON from step 2. The public Git repository excludes the raw granules, boundary and generated evidence JSONs, so a public clone alone cannot execute this chain without separately obtaining those inputs. Evidence: `A1_L1B_NEIGHBOR_PIXEL_MATCH_FORENSICS_OCT17_20_V1.json`, `A1_L1B_SOURCE_GEOMETRY_FINGERPRINT_OCT17_20_V1.json` and `A1_L1B_SELECTED_VS_NEAREST_CENTER_OCT17_20_V1.json`.
 
 ## 3. October 2026 acquisition integrity
 - New-study local directory: **238 files / 8.91 GB**.
@@ -213,7 +195,7 @@ Each row lists a study/evidence directory, file count and bytes. README/summary 
 
 **Disposition:** the local project has multiple distinct, evidence-backed research streams. This register corrects the misleading impression that the project consists only of the 29-month monthly release. The overall release state remains PARTIALLY_COMPLETE.
 
-- Final project-wide closure report (public narrative): [FINAL_CLOSURE_REPORT_2026_12_09.md](release_candidate_2026_11/FINAL_CLOSURE_REPORT_2026_12_09.md). The detailed local evidence-store copy remains under data/readiness/project_closure_2026_11/.
+- Final project-wide closure report: data/readiness/project_closure_2026_11/FINAL_CLOSURE_REPORT_2026_12_09.md.
 
 
 ## 7. MOD-resolution geolocation and cloud-mask follow-up (17-20 October 2026)
@@ -297,7 +279,7 @@ The authoritative scientific-gate decisions and final closure linkage are consol
 
 The October 17–20 A1/L1B V7 diagnostic is registered above as within-platform source-radiance lineage evidence using HDF-EOS upper/left cell-edge registration. Its 2,603,262 unique Syria cells, 99.484% near-exact share (absolute error <=0.0001 nW/(cm² sr)), and 303.745 maximum-error tail are specific to this four-day sample. The independent public MVCM case-control analysis is a distinct product from the original A1 VCM inputs and does not establish source-pixel selection causality. See outputs/new_study_2026/A1_PUBLIC_CLDMSK_CASE_CONTROL_INTERPRETATION_OCT17_20_V1.md.
 
-The earlier full-suite technical checkpoint recorded 963 passed tests, 0 failed, 0 errors and 16 warnings. It was followed by the authoritative local artifact manifest v456, which contains 5,229 verified entries (see the final closure report). Project status remains PARTIALLY_COMPLETE; this does not imply operational certification or ministry approval.
+The current recorded technical checkpoint is 963 passed tests, 0 failed, 0 errors and 16 warnings; authoritative artifact manifest v455 contains 5,219 verified entries. Project status remains PARTIALLY_COMPLETE; this does not imply operational certification or ministry approval.
 
 
 ## 9 December 2026 — regression-test correction
@@ -305,26 +287,11 @@ The earlier full-suite technical checkpoint recorded 963 passed tests, 0 failed,
 The focused regression set passed **46 tests with 0 failures and 1 third-party deprecation warning**. A stale test assertion that pinned the closure pointer to historical manifest v452 was replaced with a pointer-driven check. The October 2026 study README now explicitly distinguishes the 157 files in the seven original acquisition groups from the 170-file total including 13 public MVCM comparison granules, and records the 17 earlier-manifest VCM entries as LICENSE_REQUIRED while retaining the 39-file original pointer inventory limitation.
 
 
-### Exact A1 Granule-index to DNB-pointer validation (17–20 October)
+## Closure reconciliation addendum — 10 December 2026
 
-A separate read-only audit re-opened the 14 A1 granules represented by the 452-row geometry-fingerprint sample and checked each row's stored `granule_index` against the exact basename at that zero-based position in the same granule's `InputPointer_DNB` attribute. All **452/452** rows matched exactly; there were **0 mismatches**, and all 14 A1 inputs were uniquely located and opened. The reproducible script is `scripts/audit_a1_granule_index_to_dnb_pointer_oct17_20.py`; its JSON/Markdown evidence and per-input SHA-256 values are in `docs/release_candidate_2026_11/evidence/A1_GRANULE_INDEX_DNB_POINTER_VALIDATION_OCT17_20.*`.
-
-This confirms the direct A1 `Granule` → `InputPointer_DNB` filename relationship for the fixed geometry-fingerprint sample. It does not explain why L2G selected that swath or identify the internal within-swath pixel-selection rule. The separate 1–8 October `UTC_Time` versus `InputPointer_L2G_DNB` nearest-HHMM analysis uses a different pointer attribute and compares pixel-time medians with filename acquisition tokens; it is only a timing diagnostic and must not be interpreted as a contradictory validation of the `InputPointer_DNB` index. The unavailable `NPP_PTDN`, `NPP_DNBN` and `NPP_CMN` intermediates still prevent full reconstruction of the internal L2G lineage. No production data or radiance values were changed.
+Registered 10 December evidence: V7 A1/L1B edge-coordinate-corrected source comparison; 29-month MERRA-2 dust subsets and seasonality-controlled residual analysis; Deep Blue/Dark Target eight-date comparison; UTC_Time six-minute swath inference and v4 residual stratification; researcher-guidance execution. Project-wide disposition and claim boundaries are in data/readiness/project_closure_2026_11/FINAL_PROJECT_CLOSURE_RECONCILIATION_2026_12_10.md. MERRA-2 monthly spatial access is now successful through CMR DAP4, superseding earlier monthly no-download wording. Release remains PARTIALLY_COMPLETE; no production correction or raw-data modification.
 
 
-### Selected-pixel QA and geometry parity (17–20 October)
+### Independent-validation source inventory refresh — 10 December 2026
 
-A read-only audit of the fixed 452-cell residual-tail sample compared each geometry-fingerprint-selected L1B pixel with the V7 nearest-centre proxy. Both candidates have `L1B QA=0` and `geolocation_quality=0` in **452/452** cases; the A1 `QF_DNB` value is also zero in **452/452**. Thus the available L1B QA and geolocation-quality flags do not distinguish the selected source pixel from the nearest-centre proxy in this sample. The selected pixel is a different raw pixel in all 452 cases. Selected-minus-nearest sensor zenith has median **+0.01°** (range **−0.07° to +0.06°**). The selected pixel's distance from the A1 grid centre has median **230.3 m**, compared with **181.2 m** for the nearest-centre proxy. This is consistent with the V7 nearest-centre proxy not being the upstream source pixel, but does not identify the L2G selection rule.
-
-The A1 output `QF_Cloud_Mask` screen on these same 452 residual-tail cells reports 1 snow/ice flag, 0 shadow flags, and 8 cirrus flags; cloud-confidence codes are 435 confident-clear, 3 probably-clear, 0 probably-cloudy, and 14 confident-cloudy; cloud-mask quality is 346 medium and 106 high. This is the gridded A1 output mask, not the original `VNP35_L2`/`VJ135_L2` VCM input mask named in A1 provenance. The source VCM files are not locally available, so these output-mask counts cannot establish why L2G selected a pixel.
-
-Reproducible audit: `scripts/audit_a1_selected_pixel_qa_geometry_parity_oct17_20.py`; JSON/Markdown evidence: `docs/release_candidate_2026_11/evidence/A1_SELECTED_PIXEL_QA_GEOMETRY_PARITY_OCT17_20.*`. The audit records SHA-256 for its three input artifacts. The sample is a fixed residual-tail diagnostic, not a representative sample of all Syrian A1 cells. No production values or radiance corrections were changed.
-
-
-### Exact upstream VCM acquisition gate (17–20 October)
-
-Re-opened all **16 A1 granules** for DOY 290–293 and extracted their comma-delimited `InputPointer` attributes. This yields **39 unique exact VCM inputs**: 22 `VNP35_L2` and 17 `VJ135_L2`. All 39 exact filenames are present in the existing LAADS HEAD inventory with HTTP 200 and known Content-Length. Their combined expected payload is **190,620,669 bytes (190.621 MB decimal)**. At the time of this audit, the project volume had **1,310,007,296 bytes (1.310 GB decimal)** free, enough for this exact subset with a 15% reserve.
-
-This corrects the overly broad 462-file acquisition estimate for the narrower VCM-only question: storage is not the immediate blocker for these 39 files. **GET authorization remains unverified**: HEAD 200 does not establish product-term acceptance, and the prior LAADS readiness record documents a `LICENSE_REQUIRED` gate for `VNP35_L2`/`VJ135_L2`. No GET was attempted and no download was started. Do not treat the independent public CLDMSK product as a substitute for these A1-declared inputs.
-
-Reproducible audit: `scripts/audit_a1_vcm_exact_input_acquisition_readiness_oct17_20.py`; JSON/Markdown evidence: `docs/release_candidate_2026_11/evidence/A1_VCM_EXACT_INPUT_ACQUISITION_READINESS_OCT17_20.*`. The audit reads local A1 pointer attributes and the saved HEAD inventory only; it performs no network request.
+The refreshed v2 inventory (data/readiness/project_closure_2026_11/independent_validation_source_inventory_2026_12_10_v2.json and matching Markdown) records 3,234 raster-format files across the four scanned data roots. It explicitly classifies 18 VIIRS Deep Blue AERDB NetCDFs, 18 VIIRS Dark Target AERDT NetCDFs and 13 public CLDMSK NetCDFs that the 6 December v1 inventory did not yet include. The 6 December v1 remains a historical snapshot; the current source inventory has zero unclassified raster files. Full suite after the correction: 977 passed, 0 failed, 0 errors, 16 warnings in 135.74 seconds.

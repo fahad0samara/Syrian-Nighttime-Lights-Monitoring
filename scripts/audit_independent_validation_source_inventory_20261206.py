@@ -16,8 +16,8 @@ except ModuleNotFoundError:  # Direct execution or import by file path
 
 ROOT = Path(__file__).resolve().parents[1]
 CLOSURE = ROOT / "data" / "readiness" / "project_closure_2026_11"
-JSON_OUT = CLOSURE / "independent_validation_source_inventory_2026_12_06_v1.json"
-MD_OUT = CLOSURE / "independent_validation_source_inventory_2026_12_06_v1.md"
+JSON_OUT = CLOSURE / "independent_validation_source_inventory_2026_12_10_v2.json"
+MD_OUT = CLOSURE / "independent_validation_source_inventory_2026_12_10_v2.md"
 SCANNED_ROOTS = (
     "data/raw",
     "data/interim",
@@ -38,12 +38,23 @@ RASTER_EXTENSIONS = {
     ".vrt",
 }
 PRODUCT_PREFIXES = (
+    "AERDB_L2_VIIRS",
+    "AERDT_L2_VIIRS",
+    "CLDMSK_L2_VIIRS",
     "VNP46A3",
     "VNP02DNB",
     "VNP46A1",
     "VNP46A2",
+    "VJ146A3",
     "VJ146A1",
     "VJ146A2",
+    "VJ102DNB",
+    "VJ103DNB",
+    "VNP03DNB",
+    "VJ103MOD",
+    "VNP03MOD",
+    "VJ246A2",
+    "GHS_BUILT_S",
     "MOD10A1F",
     "MOD10A1",
     "MOD10CM",
@@ -157,9 +168,9 @@ def build_inventory() -> dict:
         }
     return {
         "audit": "Complete local geospatial source-file inventory for independent dust/snow/platform evidence",
-        "date": "2026-12-06",
-        "version": 1,
-        "supersedes": "data/readiness/project_closure_2026_11/independent_validation_source_inventory_2026_12_05_v3.json",
+        "date": "2026-12-10",
+        "version": 2,
+        "supersedes": "data/readiness/project_closure_2026_11/independent_validation_source_inventory_2026_12_06_v1.json",
         "method": "Read-only recursive file-extension inventory and SHA-256 comparison of one same-name .part/final pair; incorporates the separately acquired AERONET regional ground-reference evidence; no network or data acquisition during this inventory run.",
         "scanned_roots": roots,
         "data_external_exists": (ROOT / "data/external").exists(),
@@ -172,12 +183,23 @@ def build_inventory() -> dict:
             "second_aerosol_or_dust_raster_product_found": any(
                 item["product_prefix"]
                 not in {
+                    "AERDB_L2_VIIRS",
+                    "AERDT_L2_VIIRS",
+                    "CLDMSK_L2_VIIRS",
                     "VNP46A3",
                     "VNP02DNB",
                     "VNP46A1",
                     "VNP46A2",
+                    "VJ146A3",
                     "VJ146A1",
                     "VJ146A2",
+                    "VJ102DNB",
+                    "VJ103DNB",
+                    "VNP03DNB",
+                    "VJ103MOD",
+                    "VNP03MOD",
+                    "VJ246A2",
+                    "GHS_BUILT_S",
                     "MOD10A1F",
                     "MOD10A1",
                     "MOD10CM",

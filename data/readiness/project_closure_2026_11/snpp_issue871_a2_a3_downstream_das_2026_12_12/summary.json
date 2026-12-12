@@ -1,0 +1,128 @@
+{
+  "VNP46A2": {
+    "granules": 104,
+    "das_retrieved": 104,
+    "inputpointer_present": 104,
+    "pge_versions": {
+      "2.0.5": 104
+    },
+    "process_versions": {
+      "": 104
+    },
+    "unique_input_refs": 104,
+    "input_ref_product_counts": {
+      "VNP46A1": 104
+    },
+    "input_refs_matching_issue_window_inventory": 90,
+    "input_refs_outside_issue_window_inventory": 14,
+    "unique_ancillary_refs": 208,
+    "ancillary_product_counts": {
+      "VNP04LGA": 104,
+      "VNPLG09GA": 104
+    }
+  },
+  "VNP46A3": {
+    "granules": 4,
+    "das_retrieved": 4,
+    "inputpointer_present": 4,
+    "pge_versions": {
+      "2.0.5": 4
+    },
+    "process_versions": {
+      "002": 4
+    },
+    "unique_input_refs": 238,
+    "input_ref_product_counts": {
+      "VNP46A1": 120,
+      "VNP46A2": 118
+    },
+    "input_refs_matching_issue_window_inventory": 186,
+    "input_refs_outside_issue_window_inventory": 52,
+    "unique_ancillary_refs": 0,
+    "ancillary_product_counts": {}
+  },
+  "inventory": {
+    "a1_granules": 92,
+    "a2_granules": 104,
+    "a3_granules": 4,
+    "issue_window": "2024-08-13 through 2024-09-28 for A1/A2; A3 monthly composites for August and September 2024"
+  },
+  "interpretation": "Authenticated metadata-only DAS retrieval. A2 InputPointer links daily A2 granules to daily A1 and ancillary inputs. A3 InputPointer links the two monthly A3 periods to daily A1 and A2 granules. Inventory joins distinguish issue-window granules from additional monthly inputs outside the Issue 871 A1 window. This establishes named processing dependencies, not radiometric contribution or causal impact.",
+  "preservation": {
+    "science_payloads_downloaded": 0,
+    "raw_or_production_data_modified": false,
+    "correction_applied": false,
+    "token_logged": false,
+    "metadata_das_files": 108
+  },
+  "crosswalk_reconciliation": {
+    "a2": {
+      "granules": 104,
+      "das_retrieved": 104,
+      "pge_version": "2.0.5 for 104/104",
+      "process_version": "not exposed in these A2 DAS responses",
+      "unique_A1_input_refs": 104,
+      "A1_refs_matching_issue_window_inventory": 90,
+      "A1_refs_outside_issue_window_inventory": 14,
+      "ancillary_input_refs": {
+        "VNP04LGA": 104,
+        "VNPLG09GA": 104
+      }
+    },
+    "a3": {
+      "granules": 4,
+      "das_retrieved": 4,
+      "pge_version": "2.0.5 for 4/4",
+      "process_version": "002 for 4/4",
+      "unique_A1_input_refs": 120,
+      "unique_A2_input_refs": 118,
+      "A1_refs_matching_issue_window_inventory": 92,
+      "A1_refs_outside_issue_window_inventory": 28,
+      "A2_refs_matching_issue_window_inventory": 94,
+      "A2_refs_outside_issue_window_inventory": 24,
+      "A2_inventory_granules_not_consumed_by_AugSep_A3": 10,
+      "local_HDF_vs_DAS_exact_InputPointer_sets": 4,
+      "local_HDF_checks": [
+        {
+          "granule": "VNP46A3.A2024214.h21v05.002.2025119201530.h5",
+          "local_input_refs": 62,
+          "das_input_refs": 62,
+          "exact_set_match": true
+        },
+        {
+          "granule": "VNP46A3.A2024214.h22v05.002.2025119201559.h5",
+          "local_input_refs": 62,
+          "das_input_refs": 62,
+          "exact_set_match": true
+        },
+        {
+          "granule": "VNP46A3.A2024245.h21v05.002.2025139151955.h5",
+          "local_input_refs": 57,
+          "das_input_refs": 57,
+          "exact_set_match": true
+        },
+        {
+          "granule": "VNP46A3.A2024245.h22v05.002.2025139152020.h5",
+          "local_input_refs": 57,
+          "das_input_refs": 57,
+          "exact_set_match": true
+        }
+      ]
+    },
+    "issue871_A1_to_SDR_LUT_chain": {
+      "A1_granules_in_issue_inventory": 92,
+      "A1_granules_directly_named_by_AugSep_A3": 92,
+      "all_issue_window_A1_granules_consumed_by_A3": true,
+      "unique_SDR_granules_linked_to_these_A1_inputs": 210,
+      "SDR_granules_naming_older_LUT_v3_1_0_35_20240809": 146,
+      "SDR_granules_naming_later_LUT_v3_1_0_36_20240913": 64,
+      "interpretation": "All 92 A1 granules in the Issue 871 A1 inventory are explicitly listed in the August/September monthly A3 InputPointer sets. Their 210 linked SDR metadata records include 146 using the older LUT family and 64 using the later LUT family. This establishes input lineage into the monthly composites, not the per-pixel radiometric contribution or causal effect."
+    },
+    "preservation": {
+      "science_payloads_downloaded": 0,
+      "raw_or_production_data_modified": false,
+      "correction_applied": false,
+      "metadata_DAS_files": 108
+    }
+  }
+}

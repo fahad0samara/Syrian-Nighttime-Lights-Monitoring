@@ -20,8 +20,8 @@ def load_module():
 
 def test_inventory_is_import_safe_and_fail_closed():
     module = load_module()
-    assert module.JSON_OUT.name.endswith("2026_12_06_v1.json")
-    assert module.MD_OUT.name.endswith("2026_12_06_v1.md")
+    assert module.JSON_OUT.name.endswith("2026_12_10_v2.json")
+    assert module.MD_OUT.name.endswith("2026_12_10_v2.md")
     assert (
         "Refusing to overwrite independent-validation source inventory evidence"
         in SCRIPT.read_text(encoding="utf-8")
@@ -31,26 +31,40 @@ def test_inventory_is_import_safe_and_fail_closed():
 def test_local_source_inventory_reconciles_product_counts_and_missing_roots():
     module = load_module()
     data = module.build_inventory()
-    assert data["raster_file_count"] == 3010
+    assert data["raster_file_count"] == 3234
     assert data["raster_product_prefix_counts"] == {
+        "AERDB_L2_VIIRS": 18,
+        "AERDT_L2_VIIRS": 18,
+        "CLDMSK_L2_VIIRS": 13,
+        "GHS_BUILT_S": 10,
         "MCD19A2": 234,
         "MOD10A1": 2,
         "MOD10A1F": 2646,
         "MOD10CM": 29,
-        "VJ146A1": 6,
-        "VJ146A2": 6,
-        "VNP02DNB": 5,
-        "VNP46A1": 16,
-        "VNP46A2": 8,
-        "VNP46A3": 58,
+        "VJ102DNB": 17,
+        "VJ103DNB": 8,
+        "VJ103MOD": 8,
+        "VNP03DNB": 9,
+        "VNP03MOD": 9,
+        "VJ146A1": 30,
+        "VJ146A2": 26,
+        "VJ146A3": 2,
+        "VJ246A2": 4,
+        "VNP02DNB": 27,
+        "VNP46A1": 40,
+        "VNP46A2": 24,
+        "VNP46A3": 60,
     }
-    assert data["scanned_roots"]["data/raw"]["file_count"] == 3509
+    assert data["scanned_roots"]["data/raw"]["file_count"] == 3799
     assert data["scanned_roots"]["data/raw"]["extension_counts"][".gz"] == 120
-    assert data["scanned_roots"]["data/raw"]["extension_counts"][".h5"] == 94
-    assert data["scanned_roots"]["data/raw"]["extension_counts"][".json"] == 323
+    assert data["scanned_roots"]["data/raw"]["extension_counts"][".h5"] == 186
+    assert data["scanned_roots"]["data/raw"]["extension_counts"][".nc"] == 127
+    assert "UNCLASSIFIED" not in data["raster_product_prefix_counts"]
+    assert data["scanned_roots"]["data/raw"]["extension_counts"][".json"] == 374
     assert data["scanned_roots"]["data/raw"]["extension_counts"][".csv"] == 4
     assert data["scanned_roots"]["data/raw"]["extension_counts"][".txt"] == 4
     assert data["scanned_roots"]["data/raw"]["extension_counts"][".bak"] == 1
+    assert data["scanned_roots"]["data/raw"]["extension_counts"][".gpkg"] == 2
     assert data["scanned_roots"]["data/processed"]["file_count"] == 676
     assert data["scanned_roots"]["data/quality_assessment"]["file_count"] == 19
     assert data["scanned_roots"]["data/interim"]["exists"] is True
@@ -60,7 +74,7 @@ def test_local_source_inventory_reconciles_product_counts_and_missing_roots():
         ".json": 2,
     }
     assert data["data_external_exists"] is False
-    assert data["independent_reference_inventory"]["noaa20_vj146a3_granules_found"] == 0
+    assert data["independent_reference_inventory"]["noaa20_vj146a3_granules_found"] == 2
     assert (
         data["independent_reference_inventory"][
             "second_aerosol_or_dust_raster_product_found"

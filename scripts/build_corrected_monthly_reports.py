@@ -1,4 +1,4 @@
-from pathlib import Path
+﻿from pathlib import Path
 import os
 import shutil
 import re
@@ -6,7 +6,7 @@ import hashlib
 import json
 import datetime
 
-ROOT = Path(r".")
+ROOT = Path(r"C:\Users\fahad\OneDrive\Desktop\Syrian Nighttime Lights Monitoring")
 trees = ["data/processed/spatial_pilot", "data/processed/viirs"]
 out = ROOT / "data/readiness/project_closure_2026_11/corrected_monthly_reports"
 
@@ -88,7 +88,7 @@ def _build_into(output_dir: Path) -> None:
                 rel = src.relative_to(ROOT)
                 dest = output_dir / rel
                 dest.parent.mkdir(parents=True, exist_ok=True)
-                banner = "> CORRECTED COPY — Original historical report preserved. QA/Num wording corrected where applicable. Any PROCESSED_AND_VALIDATED status is historical processing/technical status only, not scientific or causal validation and not ministry approval.\n\n"
+                banner = "> CORRECTED COPY â€” Original historical report preserved. QA/Num wording corrected where applicable. Any PROCESSED_AND_VALIDATED status is historical processing/technical status only, not scientific or causal validation and not ministry approval.\n\n"
                 dest.write_text(banner + updated, encoding="utf-8")
                 items.append(
                     {
@@ -134,7 +134,7 @@ def main() -> None:
             raise FileExistsError(
                 f"Refusing to overwrite existing corrected-report directory: {out}"
             )
-        os.rename(staging, out)
+        os.replace(staging, out)
     except BaseException:
         shutil.rmtree(staging, ignore_errors=True)
         raise
